@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tc">
+  <title id="tc">Marché de l'emploi TI au Québec, fin 2026 : chômage 5,7 %, embauche en programmation 1,9 %, chômage des immigrants récents 10,0 %</title>
+  <defs>
+    <linearGradient id="bgc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#16324f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="400" fill="url(#bgc)"/>
+  <!-- Contenu gardé dans la zone centrale (130 à 870) pour résister au recadrage -->
+  <text x="500" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#ffffff">Marché de l'emploi TI au Québec</text>
+  <text x="500" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#a7f3d0">Portrait de fin 2026</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="260" y="248" font-size="58" font-weight="700" fill="#5eead4">5,7 %</text>
+    <text x="260" y="284" font-size="20" fill="#f1f5f9">chômage</text><text x="260" y="310" font-size="20" fill="#f1f5f9">au Québec</text>
+    <text x="500" y="248" font-size="58" font-weight="700" fill="#93c5fd">1,9 %</text>
+    <text x="500" y="284" font-size="20" fill="#f1f5f9">embauche</text><text x="500" y="310" font-size="20" fill="#f1f5f9">en programmation</text>
+    <text x="740" y="248" font-size="58" font-weight="700" fill="#fcd34d">10,0 %</text>
+    <text x="740" y="284" font-size="20" fill="#f1f5f9">chômage des</text><text x="740" y="310" font-size="20" fill="#f1f5f9">immigrants récents</text>
+  </g>
+  <g opacity="0.14" stroke="#ffffff" fill="none" stroke-linecap="round">
+    <path d="M140 372 Q500 318 860 372" stroke-width="4"/>
+    <line x1="140" y1="372" x2="860" y2="372" stroke-width="3"/>
+  </g>
+</svg>

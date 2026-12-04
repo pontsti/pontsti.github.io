@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1040" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tm dm">
+  <title id="tm">Le marché de l'emploi TI au Québec, fin 2026</title>
+  <desc id="dm">Trois chiffres clés. Chômage au Québec : 5,7 % en octobre 2026, contre 6,7 % au Canada. Taux d'embauche en programmation au Canada : 1,9 % en 2026, contre 5,8 % en 2021. Chômage des immigrants arrivés depuis 5 ans ou moins au Québec : 10,0 % en 2025, contre 4,6 % pour les personnes nées au Canada.</desc>
+  <defs>
+    <linearGradient id="bgm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#16324f"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1040" fill="url(#bgm)"/>
+
+  <text x="48" y="92" font-family="Georgia, serif" font-size="46" font-weight="700" fill="#ffffff">Le marché de l'emploi</text>
+  <text x="48" y="146" font-family="Georgia, serif" font-size="46" font-weight="700" fill="#ffffff">TI au Québec</text>
+  <text x="48" y="194" font-family="Arial, sans-serif" font-size="27" fill="#a7f3d0">Fin 2026 : trois chiffres clés</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="48" y="236" width="624" height="220" rx="18" fill="#ffffff" fill-opacity="0.07"/>
+    <rect x="48" y="236" width="8" height="220" rx="4" fill="#5eead4"/>
+    <text x="84" y="330" font-size="80" font-weight="700" fill="#ffffff">5,7 %</text>
+    <text x="372" y="300" font-size="27" fill="#f1f5f9">Taux de chômage</text>
+    <text x="372" y="334" font-size="27" fill="#f1f5f9">au Québec</text>
+    <text x="84" y="392" font-size="25" font-weight="700" fill="#5eead4">Canada : 6,7 %</text>
+    <text x="84" y="428" font-size="22" fill="#cbd5e1">Octobre 2026</text>
+
+    <rect x="48" y="480" width="624" height="220" rx="18" fill="#ffffff" fill-opacity="0.07"/>
+    <rect x="48" y="480" width="8" height="220" rx="4" fill="#93c5fd"/>
+    <text x="84" y="574" font-size="80" font-weight="700" fill="#ffffff">1,9 %</text>
+    <text x="372" y="544" font-size="27" fill="#f1f5f9">Taux d'embauche</text>
+    <text x="372" y="578" font-size="27" fill="#f1f5f9">en programmation</text>
+    <text x="84" y="636" font-size="25" font-weight="700" fill="#93c5fd">En 2021 : 5,8 %</text>
+    <text x="84" y="672" font-size="22" fill="#cbd5e1">Canada, 2026</text>
+
+    <rect x="48" y="724" width="624" height="220" rx="18" fill="#ffffff" fill-opacity="0.07"/>
+    <rect x="48" y="724" width="8" height="220" rx="4" fill="#fcd34d"/>
+    <text x="84" y="818" font-size="80" font-weight="700" fill="#ffffff">10,0 %</text>
+    <text x="372" y="788" font-size="27" fill="#f1f5f9">Chômage des</text>
+    <text x="372" y="822" font-size="27" fill="#f1f5f9">immigrants récents</text>
+    <text x="84" y="880" font-size="25" font-weight="700" fill="#fcd34d">Nés au Canada : 4,6 %</text>
+    <text x="84" y="916" font-size="22" fill="#cbd5e1">Québec, 2025 (5 ans ou moins)</text>
+  </g>
+
+  <text x="48" y="996" font-family="Arial, sans-serif" font-size="21" fill="#cbd5e1">Sources : Statistique Canada, ISQ</text>
+  <text x="672" y="996" text-anchor="end" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff">Ponts <tspan fill="#5eead4">TI</tspan></text>
+</svg>
