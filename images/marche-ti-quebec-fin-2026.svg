@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
   <title id="t">Le marché de l'emploi TI au Québec, fin 2026</title>
-  <desc id="d">Trois chiffres clés. Chômage au Québec : 5,7 % en octobre 2026, contre 6,7 % au Canada. Taux d'embauche en programmation au Canada : 1,9 % en 2026, contre 5,8 % en 2021. Chômage des immigrants arrivés depuis 5 ans ou moins au Québec : 10,0 % en 2025, contre 4,6 % pour les personnes nées au Canada.</desc>
+  <desc id="d">Trois chiffres clés. Chômage au Québec : 5,3 % en novembre 2026, contre 6,4 % au Canada. Taux d'embauche en programmation au Canada : 1,9 % en 2026, contre 5,8 % en 2021. Chômage des immigrants arrivés depuis 5 ans ou moins au Québec : 10,0 % en 2025, contre 4,6 % pour les personnes nées au Canada.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1b2a"/>
@@ -19,11 +19,11 @@
     <!-- Carte 1 -->
     <rect x="80" y="200" width="330" height="270" rx="18" fill="#ffffff" fill-opacity="0.07"/>
     <rect x="80" y="200" width="330" height="6" rx="3" fill="#5eead4"/>
-    <text x="110" y="290" font-size="72" font-weight="700" fill="#ffffff">5,7 %</text>
+    <text x="110" y="290" font-size="72" font-weight="700" fill="#ffffff">5,3 %</text>
     <text x="110" y="335" font-size="23" fill="#f1f5f9">Taux de chômage</text>
     <text x="110" y="363" font-size="23" fill="#f1f5f9">au Québec</text>
-    <text x="110" y="408" font-size="20" font-weight="700" fill="#5eead4">Canada : 6,7 %</text>
-    <text x="110" y="445" font-size="18" fill="#cbd5e1">Octobre 2026</text>
+    <text x="110" y="408" font-size="20" font-weight="700" fill="#5eead4">Canada : 6,4 %</text>
+    <text x="110" y="445" font-size="18" fill="#cbd5e1">Novembre 2026</text>
 
     <!-- Carte 2 -->
     <rect x="435" y="200" width="330" height="270" rx="18" fill="#ffffff" fill-opacity="0.07"/>
