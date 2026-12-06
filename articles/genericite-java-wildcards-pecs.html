@@ -284,7 +284,7 @@
         <h2>1. Pourquoi la généricité existe en Java</h2>
 
         <p>
-            Avant Java 5 (2004), les collections (<code>List</code>, <code>Set</code>, <code>Map</code>) ne portaient aucune information sur le type de leurs éléments. Tout était stocké comme un <code>Object</code> — la classe mère de toutes les classes Java — et récupéré avec un <strong>transtypage forcé</strong> (<em>cast</em>). Si le type était mauvais, le programme plantait à <strong>l'exécution</strong> (<em>runtime</em>), parfois des semaines après l'écriture du code.
+            Avant Java 5 (2004), les collections (<code>List</code>, <code>Set</code>, <code>Map</code>) ne portaient aucune information sur le type de leurs éléments. Tout était stocké comme un <code>Object</code> — la classe mère de toutes les classes Java — et récupéré avec un <strong>transtypage forcé</strong> (<em lang="en">cast</em>). Si le type était mauvais, le programme plantait à <strong>l'exécution</strong> (<em lang="en">runtime</em>), parfois des semaines après l'écriture du code.
         </p>
 
         <div class="code-block" tabindex="0" role="region" aria-label="Exemple de code Java 1">
@@ -299,7 +299,7 @@ Rapport r = (Rapport) rapports.get(<span class="str">1</span>); <span class="err
         </div>
 
         <p>
-            Les <strong>génériques</strong> (<em>Generics</em>), introduits en Java 5, ont réglé ce problème. On déclare le type entre chevrons <code>&lt; &gt;</code>, et le <strong>compilateur</strong> (<em>compiler</em> — le programme qui transforme votre code Java en bytecode) vérifie la cohérence à la <strong>compilation</strong> (<em>compile time</em>). Les erreurs sont détectées avant même de lancer le programme.
+            Les <strong>génériques</strong> (<em lang="en">Generics</em>), introduits en Java 5, ont réglé ce problème. On déclare le type entre chevrons <code>&lt; &gt;</code>, et le <strong>compilateur</strong> (<em lang="en">compiler</em> — le programme qui transforme votre code Java en bytecode) vérifie la cohérence à la <strong>compilation</strong> (<em lang="en">compile time</em>). Les erreurs sont détectées avant même de lancer le programme.
         </p>
 
         <div class="code-block" tabindex="0" role="region" aria-label="Exemple de code Java 2">
@@ -377,7 +377,7 @@ liste.add(<span class="kw">new</span> Facture());        <span class="err">// �
         <h2>3. L'invariance : pourquoi <code>List&lt;Facture&gt;</code> ≠ <code>List&lt;Document&gt;</code></h2>
 
         <p>
-            Prenons une hiérarchie classique : <code>Facture extends Document</code>, et <code>FactureAvoir extends Facture</code>. En Java orienté objet, une <code>Facture</code> peut être utilisée partout où un <code>Document</code> est attendu — c'est l'<strong>héritage</strong> (<em>inheritance</em>) et le principe de <strong>substitution</strong>.
+            Prenons une hiérarchie classique : <code>Facture extends Document</code>, et <code>FactureAvoir extends Facture</code>. En Java orienté objet, une <code>Facture</code> peut être utilisée partout où un <code>Document</code> est attendu — c'est l'<strong>héritage</strong> (<em lang="en">inheritance</em>) et le principe de <strong>substitution</strong>.
         </p>
 
         <p>
@@ -389,7 +389,7 @@ liste.add(<span class="kw">new</span> Facture());        <span class="err">// �
         </div>
 
         <p>
-            La généricité Java est <strong>invariante</strong> (<em>invariant</em>) : il n'existe aucune relation de sous-typage entre <code>List&lt;Facture&gt;</code> et <code>List&lt;Document&gt;</code>, même si <code>Facture extends Document</code>. Voici pourquoi c'est une protection nécessaire :
+            La généricité Java est <strong>invariante</strong> (<em lang="en">invariant</em>) : il n'existe aucune relation de sous-typage entre <code>List&lt;Facture&gt;</code> et <code>List&lt;Document&gt;</code>, même si <code>Facture extends Document</code>. Voici pourquoi c'est une protection nécessaire :
         </p>
 
         <div class="code-block" tabindex="0" role="region" aria-label="Exemple de code Java 5">
@@ -511,11 +511,11 @@ Facture f = liste.get(<span class="str">0</span>); <span class="err">// ✗ comp
         <h2>5. La règle PECS — la clé pour ne plus jamais hésiter</h2>
 
         <p>
-            Joshua Bloch, dans <em>Effective Java</em>, a résumé les deux cas en une formule mémnémotechnique (aide-mémoire) : <strong>PECS — Producer Extends, Consumer Super</strong>. La seule question à se poser : est-ce que la collection <em>produit</em> des données (vous lisez dedans) ou les <em>consomme</em> (vous y écrivez) ?
+            Joshua Bloch, dans <em lang="en">Effective Java</em>, a résumé les deux cas en une formule mémnémotechnique (aide-mémoire) : <strong>PECS — <span lang="en">Producer Extends, Consumer Super</span></strong>. La seule question à se poser : est-ce que la collection <em>produit</em> des données (vous lisez dedans) ou les <em>consomme</em> (vous y écrivez) ?
         </p>
 
         <div class="pecs-box">
-            <h3>PECS — Producer Extends, Consumer Super (Producteur Étend, Consommateur Super)</h3>
+            <h3>PECS — <span lang="en">Producer Extends, Consumer Super</span> (Producteur Étend, Consommateur Super)</h3>
             <div class="pecs-half ext">
                 <strong><code>? extends T</code> → Producer (producteur)</strong>
                 <p>Vous <strong>lisez</strong> depuis cette liste.<br>Elle produit des <code>T</code> pour vous.</p>
@@ -607,7 +607,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
                     </marker>
                 </defs>
             </svg>
-            <p class="diagram-caption"><strong>extends</strong> (borne supérieure, <em>upper bound</em>) — Facture et ce qui est en dessous · <strong>super</strong> (borne inférieure, <em>lower bound</em>) — Facture et ce qui est au-dessus</p>
+            <p class="diagram-caption"><strong>extends</strong> (borne supérieure, <em lang="en">upper bound</em>) — Facture et ce qui est en dessous · <strong>super</strong> (borne inférieure, <em lang="en">lower bound</em>) — Facture et ce qui est au-dessus</p>
         </div>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -634,14 +634,14 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
                     </tr>
                     <tr>
                         <td><code>List&lt;? extends T&gt;</code></td>
-                        <td>Borne supérieure<br><small><em>upper bound</em></small></td>
+                        <td>Borne supérieure<br><small><em lang="en">upper bound</em></small></td>
                         <td class="yes">✓ T garanti</td>
                         <td class="no">✕ interdit</td>
                         <td>Vous <strong>lisez</strong> depuis la liste (Producer)</td>
                     </tr>
                     <tr>
                         <td><code>List&lt;? super T&gt;</code></td>
-                        <td>Borne inférieure<br><small><em>lower bound</em></small></td>
+                        <td>Borne inférieure<br><small><em lang="en">lower bound</em></small></td>
                         <td class="no">Object seulement</td>
                         <td class="yes">✓ T et sous-types</td>
                         <td>Vous <strong>écrivez</strong> dans la liste (Consumer)</td>
@@ -661,7 +661,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         <h2>8. Ce que ça change avec l'IA</h2>
 
         <p>
-            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais dans un contexte métier plus complexe — hiérarchies profondes, génériques imbriqués (<em>nested generics</em>) — l'IA peut confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. L'erreur est silencieuse : le code compile, mais son comportement est fragile.
+            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais dans un contexte métier plus complexe — hiérarchies profondes, génériques imbriqués (<em lang="en">nested generics</em>) — l'IA peut confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. L'erreur est silencieuse : le code compile, mais son comportement est fragile.
         </p>
 
         <div class="info-box">
