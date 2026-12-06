@@ -422,3 +422,37 @@ nav.toc { position: static; border: 0; box-shadow: none; z-index: auto; backgrou
 nav.toc a { display: inline; padding: 2px 0; min-height: 0; min-width: 0; border-radius: 0; font-size: inherit; font-weight: 400; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 nav.toc a:hover, nav.toc a:focus { background: none; transform: none; color: var(--accent-dark); }
 nav.toc li { padding: 2px 0; }
+
+/* ═══ Vérification accessibilité du 5 décembre 2026 ═══ */
+/* Symboles décoratifs ajoutés par la feuille de style : silencieux pour les lecteurs d'écran
+   (sinon ils annoncent « flèche droite », « plus », « moins »). L'état ouvert/fermé des FAQ
+   est déjà annoncé par l'élément <details>. */
+.read-more::after { content: "→"; content: "→" / ""; }
+.related-link::before { content: "→"; content: "→" / ""; }
+details.faq-item summary.faq-question::after, .ressource-accordion summary::after { content: "+"; content: "+" / ""; }
+details.faq-item[open] summary.faq-question::after, .ressource-accordion[open] summary::after { content: "−"; content: "−" / ""; }
+/* Mode « contraste élevé » de Windows : le pont du logo reste visible */
+@media (forced-colors: active) {
+    .logo-icon path, .logo-icon line { stroke: CanvasText; }
+    .logo-icon circle { fill: CanvasText; }
+}
+
+/* ═══ Revue IHM selon les repères 2025-2026 (W3C, Europe, Asie) ═══ */
+/* Aucun texte sous 14 px : les petites étiquettes et le pied de page étaient à 11-13 px,
+   trop petits pour les personnes malvoyantes (recommandation des guides « grand texte »
+   pour personnes âgées en Chine et en Corée, et de la recherche en lisibilité). */
+footer p, footer p[style] { font-size: var(--text-sm) !important; }
+.seo-intro, .cred-item { font-size: 0.9rem !important; }
+.article-badge, .cert-badge, .priority-high, .priority-med, .priority-low,
+.code-block .lang-label, .cv-section-label { font-size: 0.875rem !important; }
+.cv-row-content span, .diagram-caption, .ressource-content li a span,
+.pecs-half p[style] { font-size: 0.9rem !important; }
+.code-block .lang-label { opacity: 1; }
+/* Cibles tactiles : au moins 24 px (WCAG 2.2, critère 2.5.8), 44 px pour les liens principaux */
+.read-more { min-height: 44px; }
+nav.breadcrumb a, .breadcrumb a { display: inline-block; padding: 4px 2px; min-height: 24px; }
+/* Code et petites notes : jamais sous 14 px */
+code { font-size: max(0.9em, 14px); }
+small { font-size: max(0.85em, 14px); }
+/* Lien « Lire l'article » de la carte « Mon parcours » : cible tactile de 44 px */
+.parcours-item a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
