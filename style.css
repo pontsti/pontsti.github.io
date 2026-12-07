@@ -456,3 +456,20 @@ code { font-size: max(0.9em, 14px); }
 small { font-size: max(0.85em, 14px); }
 /* Lien « Lire l'article » de la carte « Mon parcours » : cible tactile de 44 px */
 .parcours-item a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+
+/* ═══ Accueil classé par besoin (décembre 2026) ═══
+   - Regrouper les articles selon le but du lecteur (« odeur d'information », Pirolli et Card) :
+     on trouve plus vite quand les catégories correspondent à ce qu'on cherche.
+   - Photos décoratives retirées (principe de cohérence de Mayer) : une étiquette de thème
+     en texte dit la même chose, se lit avec un lecteur d'écran et charge plus vite. */
+.group-nav { font-size: var(--text-base); margin-bottom: var(--space-6); }
+.group-nav a { display: inline-block; padding: 8px 2px; }
+.article-group { margin-top: var(--space-8); scroll-margin-top: 90px; }
+.article-group:first-of-type { margin-top: var(--space-4); }
+.group-title { display: block; font-size: var(--text-xl); margin: 0 0 var(--space-2); padding-bottom: var(--space-2); border-bottom: 2px solid var(--border); }
+.group-intro { margin-bottom: var(--space-4); }
+.card-theme { display: inline-block; align-self: flex-start; margin: 0 0 var(--space-3); padding: 4px 12px; border-radius: 20px; background: var(--accent-light); color: var(--accent-dark); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+.article-card h4.article-title { font-family: var(--font-heading); }
+.btn-group-more { display: flex; margin: var(--space-4) auto 0; border: 2px solid var(--accent); background: var(--bg); color: var(--accent-dark); cursor: pointer; font: inherit; font-weight: 600; min-height: 48px; }
+.btn-group-more:hover { background: var(--accent-light); color: var(--accent-dark); }
+@media (forced-colors: active) { .card-theme { border: 1px solid CanvasText; } }
