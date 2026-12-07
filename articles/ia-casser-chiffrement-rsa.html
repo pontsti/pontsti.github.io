@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 
     <title>L'IA peut-elle casser un chiffrement RSA ? Ce que dit la science en 2026 | Ponts TI</title>
-    <meta name="description" content="Clé publique, clé privée, RSA expliqué pas à pas avec un exemple chiffré. L'IA peut-elle casser RSA ? Où en est l'informatique quantique en 2026 ? Et ce que cela change pour l'emploi en cybersécurité au Québec.">
+    <meta name="description" content="Clé publique, clé privée, RSA expliqué pas à pas avec un exemple chiffré. L'IA peut-elle casser RSA ? Où en est l'informatique quantique à la fin de 2026 ? Et ce que cela change pour l'emploi en cybersécurité au Québec.">
     <meta name="keywords" content="RSA chiffrement expliqué, clé publique clé privée, IA casser RSA, algorithme de Shor, cryptographie post-quantique, qubits RSA-2048, PassGAN mots de passe IA, cybersécurité emploi Québec, reconversion cybersécurité Montréal, Centre canadien pour la cybersécurité CPQ">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -57,7 +57,7 @@
       "author": {"@type": "Person", "name": "Hilal Goutas", "url": "https://pontsti.github.io/"},
       "publisher": {"@type": "Person", "name": "Hilal Goutas"},
       "datePublished": "2026-10-22",
-      "dateModified": "2026-10-22",
+      "dateModified": "2026-12-07",
       "url": "https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html",
       "inLanguage": "fr-CA",
       "keywords": "RSA, clé publique, clé privée, IA, algorithme de Shor, cryptographie post-quantique, PassGAN, cybersécurité Québec"
@@ -76,6 +76,15 @@
     .tag-tendance { color:#1a5fb4; font-weight:600; }
     .tag-incertain { color:#c64600; font-weight:600; }
     .tag-opinion { color:#6b4fbb; font-weight:600; }
+    .detail-box { background: var(--bg-alt); border-radius: 12px; padding: var(--space-4) var(--space-5); margin: var(--space-5) 0; }
+    .detail-box summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); min-height: 44px; display: flex; align-items: center; }
+    .detail-box ul { margin: var(--space-2) 0 var(--space-3) 1.2em; }
+    .detail-box p:last-child { margin-bottom: 0; }
+    .en-bref ul { margin: 0; padding-left: 1.2em; }
+    .en-bref li { margin: 0.35em 0; color: var(--text); }
+    .numbered-list { padding-left: 1.4em; margin: var(--space-4) 0; }
+    .numbered-list li { margin: 0.6em 0; color: var(--text-light); }
+    .sources-note { font-size: var(--text-sm); color: var(--text-muted); }
     </style>
 </head>
 <body class="article-page">
@@ -143,7 +152,8 @@
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
                 <time datetime="2026-10-22">Octobre 2026</time>
-                <span class="read-time">12 min</span>
+                <span>Mis à jour le <time datetime="2026-12-07">7 décembre 2026</time></span>
+                <span class="read-time">11 min</span>
             </div>
 
             <div class="share-buttons">
@@ -164,375 +174,353 @@
 
             <div class="article-full">
 
+                <div class="info-box en-bref">
+                    <p class="box-title">En bref</p>
+                    <ul>
+                        <li><strong>Ce que l'article explique :</strong> comment fonctionne RSA, pourquoi l'IA ne sait pas le casser, et pourquoi l'ordinateur quantique est la vraie menace.</li>
+                        <li><strong>Pour qui :</strong> toute personne curieuse de cybersécurité, en particulier en reconversion. Aucune connaissance en mathématiques n'est nécessaire.</li>
+                        <li><strong>À retenir :</strong> votre meilleure protection aujourd'hui reste simple : un gestionnaire de mots de passe et l'authentification multifacteur.</li>
+                    </ul>
+                </div>
+
                 <p>
-                    <strong>Réponse courte : non.</strong> À ma connaissance, en octobre 2026, aucune publication sérieuse
-                    ne montre qu'une IA sait retrouver une clé privée RSA. La vraie menace pour RSA vient de
-                    l'informatique quantique, pas de l'IA. Et l'IA change surtout la donne ailleurs :
-                    hameçonnage, mots de passe faibles, failles de configuration.
+                    <strong>Réponse courte : non.</strong> En décembre 2026, aucune publication sérieuse ne montre
+                    qu'une IA sait retrouver une clé privée RSA. La vraie menace pour RSA, c'est l'ordinateur quantique.
                 </p>
 
                 <p>
-                    Je me suis posé cette question récemment, et j'ai creusé. Je ne suis pas cryptographe.
-                    Ce qui suit est ce que j'en retiens, sources datées à l'appui. Quand une information
-                    est incertaine, je le dis.
+                    L'IA change surtout la sécurité ailleurs : des courriels frauduleux plus crédibles,
+                    des mots de passe faibles devinés plus vite, des erreurs de configuration repérées plus tôt.
                 </p>
 
-                <ul class="feature-list">
-                    <li>Comment fonctionnent la clé publique et la clé privée</li>
-                    <li>Comment RSA protège vos données, avec un petit exemple chiffré</li>
-                    <li>Ce que l'IA peut (et ne peut pas) faire contre RSA</li>
-                    <li>Pourquoi l'informatique quantique change le calendrier</li>
-                    <li>Ce que l'IA change vraiment pour les mots de passe et la sécurité</li>
-                    <li>Ce que cela signifie pour l'emploi en cybersécurité au Québec</li>
-                </ul>
+                <p>
+                    Je ne suis pas cryptographe. Cet article rassemble ce que disent les sources, avec leur date.
+                    Quand une information est incertaine, je le dis.
+                </p>
 
                 <!-- ═══ CLÉS ═══ -->
-                <h2>Clé publique et clé privée : l'idée du cadenas</h2>
+                <h2>Clé publique, clé privée : l'idée du cadenas</h2>
 
                 <p>
-                    RSA est un système de <strong>chiffrement asymétrique</strong> : il utilise deux clés
-                    différentes, liées mathématiquement.
+                    RSA est un système de <strong>chiffrement asymétrique</strong>.
+                    Cela veut dire qu'il utilise deux clés différentes, liées par les mathématiques.
                 </p>
                 <p>Imaginez un cadenas ouvert que vous distribuez à tout le monde.</p>
                 <ul class="feature-list">
-                    <li><strong>La clé publique, c'est ce cadenas ouvert.</strong> N'importe qui peut l'utiliser pour fermer une boîte contenant un message. Vous pouvez la publier sans risque.</li>
-                    <li><strong>La clé privée, c'est la seule clé qui ouvre ce cadenas.</strong> Vous seul la possédez. Vous ne la partagez jamais.</li>
+                    <li><strong>La clé publique, c'est ce cadenas ouvert.</strong> N'importe qui peut s'en servir pour fermer une boîte qui contient un message. Vous pouvez la publier sans risque.</li>
+                    <li><strong>La clé privée, c'est la seule clé qui ouvre ce cadenas.</strong> Vous seul l'avez. Vous ne la partagez jamais.</li>
                 </ul>
                 <p>
-                    Quelqu'un vous envoie un message ? Il le ferme avec votre cadenas public. Seule votre clé
-                    privée peut l'ouvrir. Même la personne qui l'a envoyé ne peut plus le relire.
+                    Quelqu'un veut vous envoyer un message secret ? Il le ferme avec votre cadenas public.
+                    Ensuite, seule votre clé privée peut l'ouvrir. Même l'expéditeur ne peut plus le relire.
                 </p>
                 <p>
-                    Le système fonctionne aussi dans l'autre sens, pour la <strong>signature numérique</strong>.
-                    Vous « signez » un document avec votre clé privée. Tout le monde peut vérifier, avec votre
-                    clé publique, que la signature vient bien de vous.
+                    Le système marche aussi dans l'autre sens : c'est la <strong>signature numérique</strong>.
+                    Vous signez un document avec votre clé privée. Tout le monde peut vérifier, avec votre clé publique,
+                    que la signature vient bien de vous.
                 </p>
                 <p>
-                    C'est ce mécanisme qui sert, entre autres, quand votre navigateur affiche un cadenas sur
-                    un site en HTTPS (le protocole de navigation web sécurisé).
+                    Sur le Web, RSA sert surtout à cela : signer les certificats qui prouvent l'identité d'un site.
+                    C'est une partie de ce qui se passe quand votre navigateur affiche un cadenas.
                 </p>
 
                 <!-- ═══ RSA ═══ -->
-                <h2>Comment RSA fonctionne vraiment</h2>
+                <h2>Comment RSA fonctionne, avec de petits nombres</h2>
 
                 <p>
-                    La sécurité de RSA repose sur une asymétrie simple : <strong>multiplier deux nombres
-                    premiers est facile, retrouver ces deux nombres à partir du résultat est extrêmement
-                    difficile.</strong> Retrouver ces nombres s'appelle la <strong>factorisation</strong>.
+                    Toute la sécurité de RSA repose sur une idée simple.
+                    <strong>Multiplier deux nombres premiers est facile. Retrouver ces deux nombres à partir du résultat est très difficile.</strong>
+                    Retrouver les nombres de départ s'appelle la <strong>factorisation</strong>.
                 </p>
                 <p>
-                    RSA a été publié en 1977 par Rivest, Shamir et Adleman (d'où son nom). Pour comprendre,
-                    prenons de tout petits nombres. Pas besoin d'être fort en maths : il suffit de savoir
-                    multiplier et diviser.
+                    RSA a été publié en 1977 par Rivest, Shamir et Adleman, d'où son nom.
+                    Pour le comprendre, prenons de tout petits nombres. Il suffit de savoir multiplier et diviser.
                 </p>
 
-                <h3>Une seule notion à connaître : le « reste »</h3>
+                <h3>Une seule notion à connaître : le reste</h3>
                 <p>
-                    Pensez à une horloge. Il est 10 h ; dans 5 heures, il sera 3 h, pas 15 h. L'horloge
-                    « fait le tour » à 12. Les mathématiciens écrivent : 15 <strong>modulo</strong> 12 = 3.
+                    Pensez à une horloge. Il est 10 h. Dans 5 heures, il sera 3 h, pas 15 h :
+                    l'horloge recommence à zéro après 12. Les mathématiciens écrivent : 15 <strong>modulo</strong> 12 = 3.
                 </p>
-                <p>En pratique, « modulo » veut simplement dire : <strong>on divise et on garde le reste.</strong></p>
+                <p>« Modulo » veut simplement dire : <strong>on divise, et on garde le reste.</strong></p>
                 <ul class="feature-list">
-                    <li>15 modulo 12 : <span class="calc">15 = 1 × 12 + 3</span>, le reste est <strong>3</strong>.</li>
-                    <li>343 modulo 55 : <span class="calc">343 = 6 × 55 + 13</span>, le reste est <strong>13</strong>.</li>
+                    <li>15 modulo 12 : <span class="calc">15 = 1 × 12 + 3</span>. Le reste est <strong>3</strong>.</li>
+                    <li>343 modulo 55 : <span class="calc">343 = 6 × 55 + 13</span>. Le reste est <strong>13</strong>.</li>
                 </ul>
-                <p>
-                    RSA, c'est une horloge géante. Au lieu de faire le tour à 12, elle fait le tour à un
-                    nombre énorme.
-                </p>
+                <p>RSA, c'est une horloge géante. Au lieu de recommencer après 12, elle recommence après un nombre immense.</p>
 
-                <h3>L'histoire : Alice veut envoyer un secret à Bob</h3>
+                <h3>Alice veut envoyer un secret à Bob</h3>
                 <p>Alice veut envoyer le nombre <strong>7</strong> à Bob. Personne d'autre ne doit pouvoir le lire.</p>
 
-                <p><strong>Étape 1 — Bob fabrique ses clés, chez lui, en secret.</strong></p>
-                <div class="table-wrap">
+                <p><strong>Étape 1 : Bob fabrique ses clés, chez lui.</strong></p>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau : fabrication des clés de Bob">
                     <table>
                         <thead>
-                            <tr><th>Ce que fait Bob</th><th>Dans notre exemple</th><th>Public ou secret ?</th></tr>
+                            <tr><th scope="col">Ce que fait Bob</th><th scope="col">Dans l'exemple</th><th scope="col">Public ou secret ?</th></tr>
                         </thead>
                         <tbody>
                             <tr><td>Il choisit deux nombres premiers</td><td>5 et 11</td><td>Secret</td></tr>
-                            <tr><td>Il les multiplie : c'est la taille de son « horloge »</td><td>5 × 11 = <strong>55</strong></td><td>Public</td></tr>
+                            <tr><td>Il les multiplie : c'est la taille de son horloge</td><td>5 × 11 = <strong>55</strong></td><td>Public</td></tr>
                             <tr><td>Il calcule un nombre caché : (5 − 1) × (11 − 1)</td><td>4 × 10 = <strong>40</strong></td><td>Secret</td></tr>
-                            <tr><td>Il choisit un exposant public</td><td><strong>3</strong></td><td>Public</td></tr>
-                            <tr><td>Il cherche le nombre d tel que 3 × d donne un reste de 1 quand on divise par 40</td><td>d = <strong>27</strong>, car 3 × 27 = 81 = 2 × 40 + 1</td><td>Secret : c'est la <strong>clé privée</strong></td></tr>
+                            <tr><td>Il choisit un exposant public, qui n'a aucun diviseur commun avec 40</td><td><strong>3</strong></td><td>Public</td></tr>
+                            <tr><td>Il cherche le nombre d tel que 3 × d, divisé par 40, laisse un reste de 1</td><td>d = <strong>27</strong>, car 3 × 27 = 81 = 2 × 40 + 1</td><td>Secret : c'est la <strong>clé privée</strong></td></tr>
                         </tbody>
                     </table>
                 </div>
                 <p>Bob publie sa <strong>clé publique : (55, 3)</strong>. Il garde <strong>27</strong> pour lui.</p>
 
-                <p><strong>Étape 2 — Alice chiffre son message avec la clé publique.</strong></p>
-                <p>Elle multiplie 7 par lui-même 3 fois (l'exposant public) : <span class="calc">7 × 7 × 7 = 343</span>.</p>
-                <p>Puis elle prend le reste de la division par 55 : <span class="calc">343 = 6 × 55 + 13</span>.</p>
+                <p><strong>Étape 2 : Alice chiffre son message avec la clé publique.</strong></p>
+                <p>Elle calcule 7 à la puissance 3 : <span class="calc">7 × 7 × 7 = 343</span>.</p>
+                <p>Puis elle garde le reste de la division par 55 : <span class="calc">343 = 6 × 55 + 13</span>.</p>
                 <p>Elle envoie <strong>13</strong> à Bob. C'est le message chiffré.</p>
 
-                <p><strong>Étape 3 — Bob déchiffre avec sa clé privée.</strong></p>
+                <p><strong>Étape 3 : Bob déchiffre avec sa clé privée.</strong></p>
                 <p>
-                    Il fait la même opération, mais avec 27 au lieu de 3 : il multiplie 13 par lui-même
-                    27 fois, en gardant le reste de la division par 55. Le résultat est <strong>7</strong>.
-                    Il retrouve le message d'Alice.
+                    Il fait la même opération, avec 27 au lieu de 3 : il calcule 13 à la puissance 27,
+                    puis garde le reste de la division par 55. Le résultat est <strong>7</strong>. Il retrouve le message d'Alice.
                 </p>
                 <p>
-                    Ce n'est pas de la magie : les nombres 3 et 27 ont été choisis pour « s'annuler » l'un
-                    l'autre sur l'horloge de 55. Ce qu'on fait avec 3, on le défait avec 27.
+                    Ce n'est pas de la magie : 3 et 27 ont été choisis pour s'annuler l'un l'autre sur l'horloge de 55.
+                    Ce qu'on fait avec 3, on le défait avec 27.
+                </p>
+
+                <details class="detail-box">
+                    <summary>Pour les curieux : comment Bob calcule 13 à la puissance 27 sans nombre géant</summary>
+                    <p>On garde le reste à chaque étape, en mettant au carré :</p>
+                    <ul>
+                        <li>13 × 13 = 169, reste <strong>4</strong> (c'est 13 à la puissance 2)</li>
+                        <li>4 × 4 = 16, reste <strong>16</strong> (puissance 4)</li>
+                        <li>16 × 16 = 256, reste <strong>36</strong> (puissance 8)</li>
+                        <li>36 × 36 = 1 296, reste <strong>31</strong> (puissance 16)</li>
+                    </ul>
+                    <p>
+                        Comme 27 = 16 + 8 + 2 + 1, on multiplie 31 × 36 × 4 × 13, en gardant toujours le reste de la division par 55.
+                        Résultat : <strong>7</strong>.
+                    </p>
+                </details>
+
+                <p><strong>Étape 4 : que voit un espion ?</strong></p>
+                <p>
+                    L'espion voit passer 55, 3 et 13. Pour retrouver 7, il lui faut 27.
+                    Pour calculer 27, il lui faut 40. Et pour calculer 40, il lui faut 5 et 11.
+                </p>
+                <p>Tout se joue donc sur une question : <strong>peut-on retrouver 5 et 11 à partir de 55 ?</strong></p>
+                <ul class="feature-list">
+                    <li>Avec 55, un enfant y arrive en quelques secondes.</li>
+                    <li>Avec une vraie clé de <strong>2048 bits</strong>, le nombre compte environ <strong>617 chiffres</strong>. Aucun ordinateur classique connu ne sait retrouver ses deux facteurs dans un délai utile.</li>
+                </ul>
+                <p>
+                    Pour donner un ordre de grandeur : le plus grand nombre de ce type factorisé publiquement avec des ordinateurs classiques
+                    compte 250 chiffres (RSA-250, en 2020). Il a fallu d'énormes moyens de calcul. On est encore très loin de 617 chiffres.
                 </p>
 
                 <div class="info-box">
-                    <h3>Pour les curieux : comment Bob calcule 13 multiplié 27 fois par lui-même ?</h3>
-                    <p>On ne calcule jamais le nombre géant. On garde le reste à chaque étape :</p>
+                    <p class="box-title">Dans la vraie vie, RSA est un peu différent</p>
                     <p>
-                        <span class="calc">13 × 13 = 169</span> → reste <strong>4</strong> ·
-                        <span class="calc">4 × 4 = 16</span> → reste <strong>16</strong> ·
-                        <span class="calc">16 × 16 = 256</span> → reste <strong>36</strong> ·
-                        <span class="calc">36 × 36 = 1 296</span> → reste <strong>31</strong>
-                    </p>
-                    <p>
-                        Cela donne 13 puissance 2, 4, 8 et 16. Comme 27 = 16 + 8 + 2 + 1, on multiplie
-                        31 × 36 × 4 × 13, toujours en gardant le reste. Résultat : <strong>7</strong>.
+                        L'exemple ci-dessus est volontairement simplifié. En pratique, l'exposant public vaut presque toujours 65 537,
+                        et le message est « emballé » avec des données aléatoires avant d'être chiffré (on appelle cela le remplissage).
+                        Sans cet emballage, RSA serait vulnérable. Enfin, RSA ne chiffre presque jamais un long message directement :
+                        il sert à signer, ou à protéger une clé plus courte qui chiffre ensuite les données.
                     </p>
                 </div>
-
-                <p><strong>Étape 4 — Que voit un espion ?</strong></p>
-                <p>
-                    L'espion intercepte tout ce qui circule : 55, 3 et 13. Pour retrouver 7, il lui faut 27.
-                    Pour calculer 27, il lui faut 40. Et pour calculer 40, il lui faut 5 et 11.
-                </p>
-                <p>Toute la sécurité tient donc à une question : <strong>peut-on retrouver 5 et 11 à partir de 55 ?</strong></p>
-                <ul class="feature-list">
-                    <li>Avec 55, un enfant y arrive en quelques secondes.</li>
-                    <li>Avec une vraie clé de <strong>2048 bits</strong>, n est un nombre d'environ <strong>617 chiffres</strong>. Aucun ordinateur classique connu ne sait retrouver ses deux facteurs dans un délai utile.</li>
-                </ul>
-                <p>
-                    C'est tout le principe : chiffrer est facile pour tout le monde ; déchiffrer est facile
-                    seulement pour celui qui connaît le secret de fabrication.
-                </p>
-                <p>
-                    <span class="tag-fait">Fait établi :</span> le plus grand nombre de type RSA factorisé
-                    publiquement par des méthodes classiques est RSA-250 (250 chiffres), en 2020, au prix
-                    d'énormes ressources de calcul. On reste très loin des 617 chiffres de RSA-2048.
-                </p>
 
                 <!-- ═══ IA vs RSA ═══ -->
-                <h2>L'IA peut-elle casser RSA sans la clé privée ?</h2>
+                <h2>L'IA peut-elle casser RSA ?</h2>
 
                 <p>
-                    <strong>Aujourd'hui, rien ne l'indique.</strong> Casser RSA sans la clé privée revient à
-                    factoriser n. Or, je n'ai trouvé aucune publication montrant qu'un modèle d'IA y parvient
+                    <strong>Aujourd'hui, rien ne l'indique.</strong> La seule façon générale connue de casser RSA sans la clé privée,
+                    c'est de factoriser le grand nombre public. Aucune publication ne montre qu'un modèle d'IA y parvient
                     pour des clés de taille réelle.
                 </p>
-                <p>Des chercheurs ont bien essayé. Quelques exemples :</p>
+                <p>Des chercheurs ont essayé. Par exemple :</p>
                 <ul class="feature-list">
-                    <li>Des réseaux de neurones ont été entraînés sur des <strong>semi-premiers</strong> (produits de deux nombres premiers) de 10 à 20 bits seulement (<a href="https://conservancy.umn.edu/items/ead03766-68bc-4c27-aa06-bb4d30708781" target="_blank" rel="noopener">Université du Minnesota</a>). C'est des milliards de fois plus petit que RSA-2048.</li>
-                    <li>Une prépublication de 2023 rapporte un classificateur qui « devine » une propriété des facteurs mieux que le hasard. L'auteur reconnaît lui-même qu'il est peu probable d'en tirer une méthode de factorisation pratique et à grande échelle (<a href="https://arxiv.org/pdf/2308.12290" target="_blank" rel="noopener">arXiv 2308.12290</a>).</li>
+                    <li>Des réseaux de neurones ont été entraînés sur des nombres de 10 à 20 bits seulement (<a href="https://conservancy.umn.edu/items/ead03766-68bc-4c27-aa06-bb4d30708781" target="_blank" rel="noopener">Université du Minnesota</a>). C'est minuscule à côté de 2048 bits.</li>
+                    <li>Une prépublication de 2023 décrit un modèle qui devine une propriété des facteurs un peu mieux que le hasard. Son auteur juge lui-même peu probable d'en tirer une méthode pratique (<a href="https://arxiv.org/pdf/2308.12290" target="_blank" rel="noopener">arXiv 2308.12290</a>).</li>
                 </ul>
                 <p>
-                    Pourquoi l'IA bute-t-elle sur ce problème ? Les modèles d'apprentissage automatique
-                    repèrent des <strong>régularités statistiques</strong> dans des données. Or, un bon
-                    chiffrement est conçu justement pour ne laisser aucune régularité exploitable.
-                    Il n'y a pas de « motif » à apprendre.
+                    Pourquoi l'IA bute-t-elle ici ? Un modèle d'apprentissage automatique apprend des régularités dans des données.
+                    Or un bon chiffrement est conçu pour ne laisser aucune régularité exploitable. Il n'y a pas de motif à apprendre.
                 </p>
                 <p>
-                    Les IA génératives comme ChatGPT ou Claude produisent du texte et du code. Elles peuvent
-                    expliquer RSA ou écrire un programme de factorisation classique. Mais elles ne résolvent
-                    pas le problème mathématique plus vite qu'un algorithme classique.
+                    Une IA comme ChatGPT ou Claude peut expliquer RSA ou écrire un programme de factorisation classique.
+                    Mais elle ne résout pas le problème mathématique plus vite que les meilleurs algorithmes connus.
                 </p>
-                <div class="quote-box">
-                    L'absence de preuve n'est pas une preuve d'absence. La recherche avance vite, et une
-                    percée mathématique reste toujours possible. Mais aucune ne vient de l'IA à ce jour,
-                    à ma connaissance.
-                </div>
 
-                <h3>Ce que l'IA peut faire contre RSA… indirectement</h3>
-                <p>RSA est rarement attaqué par les mathématiques. On l'attaque <strong>par ses mises en œuvre</strong> :</p>
+                <h3>Une nuance : l'IA aide déjà les chercheurs</h3>
+                <p>
+                    L'IA peut aider des chercheurs à explorer des idées mathématiques. Fin novembre 2026, l'entreprise Anthropic
+                    a publié quatre articles théoriques en cryptographie. Le résultat principal, trouvé avec l'aide de modèles Claude
+                    non publiés, est un algorithme <strong>quantique</strong> pour certains problèmes mathématiques derrière les nouvelles
+                    normes « post-quantiques » (présentées plus bas). Il ne concerne pas RSA.
+                </p>
+                <p>
+                    Selon Anthropic et les experts consultés par les médias, ce résultat n'a pas de conséquence pratique :
+                    il ne devient plus rapide que pour des clés beaucoup plus grandes que celles utilisées en réalité.
+                    Avant cette annonce, des rumeurs non fondées affirmaient que l'IA avait cassé un ancien chiffrement.
+                    Ce n'est pas ce que disent les articles publiés.
+                </p>
+
+                <h3>Ce que l'IA peut faire contre RSA, de façon indirecte</h3>
+                <p>RSA est rarement attaqué par les mathématiques. On l'attaque plutôt par la façon dont il est mis en place :</p>
                 <ul class="feature-list">
-                    <li>clés générées avec un mauvais générateur aléatoire ;</li>
-                    <li>clés trop courtes (512 ou 1024 bits) encore en service ;</li>
-                    <li>clés privées laissées dans du code, un dépôt Git ou un serveur mal configuré ;</li>
-                    <li><strong>attaques par canal auxiliaire</strong> : déduire la clé en mesurant le temps de calcul ou la consommation électrique d'un appareil.</li>
+                    <li>des clés fabriquées avec un mauvais générateur de nombres aléatoires ;</li>
+                    <li>des clés trop courtes (512 ou 1024 bits) encore en service ;</li>
+                    <li>des clés privées oubliées dans du code, un dépôt Git ou un serveur mal configuré ;</li>
+                    <li>des <strong>attaques par canal auxiliaire</strong> : deviner la clé en mesurant le temps de calcul ou la consommation électrique d'un appareil.</li>
                 </ul>
                 <p>
-                    C'est sur ce terrain que l'IA peut aider un attaquant : analyser plus vite du code, repérer
-                    des erreurs de configuration ou traiter des mesures de canaux auxiliaires. La clé n'est pas
-                    « cassée » : elle est <strong>contournée</strong> ou <strong>volée</strong>.
+                    Sur ce terrain, l'IA peut aider un attaquant à aller plus vite : lire du code, repérer une erreur de configuration,
+                    analyser des mesures. La clé n'est pas « cassée » : elle est <strong>contournée</strong> ou <strong>volée</strong>.
                 </p>
 
                 <!-- ═══ QUANTIQUE ═══ -->
-                <h2>La vraie menace : l'informatique quantique</h2>
+                <h2>La vraie menace : l'ordinateur quantique</h2>
 
                 <p>
-                    <strong>Un ordinateur quantique suffisamment puissant pourrait casser RSA. Ce n'est pas une
-                    hypothèse, c'est un résultat mathématique connu depuis 1994.</strong> Cette année-là,
-                    Peter Shor a publié un algorithme qui factorise les grands nombres en un temps raisonnable
-                    sur une telle machine.
+                    <strong>Un ordinateur quantique assez puissant pourrait casser RSA.</strong> Ce n'est pas une hypothèse :
+                    c'est un résultat mathématique connu depuis 1994. Cette année-là, Peter Shor a publié un algorithme qui factorise
+                    les grands nombres rapidement sur une telle machine.
                 </p>
                 <p>
-                    Un <strong>qubit</strong> est l'unité de calcul d'un ordinateur quantique. Les qubits
-                    « physiques » font des erreurs ; il en faut beaucoup pour obtenir un calcul fiable.
-                    La question est donc : combien de qubits faut-il pour casser RSA-2048 ?
+                    Le même algorithme menace aussi la <strong>cryptographie à courbes elliptiques</strong>, l'autre grande famille de clés publiques,
+                    très utilisée pour sécuriser les connexions Web. Par contre, le chiffrement « symétrique » comme AES
+                    (une seule clé partagée) est beaucoup moins touché : des clés plus longues suffisent à le protéger.
                 </p>
-                <p>Les estimations baissent vite, surtout grâce à de meilleurs algorithmes et à une meilleure correction d'erreurs :</p>
+                <p>
+                    Un <strong>qubit</strong> est l'unité de calcul d'un ordinateur quantique. Les qubits physiques font des erreurs,
+                    donc il en faut beaucoup pour obtenir un calcul fiable. La question est : combien en faut-il pour casser RSA-2048 ?
+                    Les estimations baissent vite :
+                </p>
 
-                <div class="table-wrap">
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau : estimations du nombre de qubits pour casser RSA-2048">
                     <table>
                         <thead>
-                            <tr><th>Date</th><th>Auteurs</th><th>Qubits physiques estimés</th><th>Durée du calcul</th><th>Statut</th></tr>
+                            <tr><th scope="col">Date</th><th scope="col">Équipe</th><th scope="col">Qubits physiques estimés</th><th scope="col">Durée estimée du calcul</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Mars 2026</td><td>Cain et coll. (Oratomic, Caltech)</td><td>Environ 11 000 à 14 000 (atomes neutres)</td><td>Environ 97 jours</td><td>Prépublication</td></tr>
-                            <tr><td>Février 2026</td><td>Webster et coll. (<a href="https://arxiv.org/pdf/2602.11457" target="_blank" rel="noopener">Iceberg Quantum</a>)</td><td>Moins de 100 000</td><td>Environ un mois</td><td>Prépublication, révisée en mai 2026</td></tr>
-                            <tr><td>Mai 2025</td><td><a href="https://arxiv.org/abs/2505.15917v1" target="_blank" rel="noopener">Gidney (Google Quantum AI)</a></td><td>Moins d'un million</td><td>Moins d'une semaine</td><td>Prépublication</td></tr>
-                            <tr><td>2019</td><td>Gidney et Ekerå</td><td>Environ 20 millions</td><td>Environ 8 heures</td><td>Publié en 2021 (revue <em>Quantum</em>)</td></tr>
+                            <tr><td>Octobre 2026</td><td><a href="https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/" target="_blank" rel="noopener">Alice &amp; Bob</a></td><td>Environ 22 600 (qubits « chat »)</td><td>Environ 3 jours</td></tr>
+                            <tr><td>Mars 2026</td><td><a href="https://arxiv.org/abs/2603.28627" target="_blank" rel="noopener">Cain et coll. (Oratomic, Caltech)</a></td><td>Environ 11 000 à 13 000 (atomes neutres)</td><td>De plusieurs mois à beaucoup plus, selon la configuration</td></tr>
+                            <tr><td>Février 2026</td><td><a href="https://arxiv.org/abs/2602.11457" target="_blank" rel="noopener">Webster et coll. (Iceberg Quantum)</a></td><td>Moins de 100 000</td><td>Non précisée dans le résumé</td></tr>
+                            <tr><td>Mai 2025</td><td><a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">Gidney (Google Quantum AI)</a></td><td>Moins d'un million</td><td>Moins d'une semaine</td></tr>
+                            <tr><td>2019</td><td>Gidney et Ekerå</td><td>Environ 20 millions</td><td>Environ 8 heures</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p style="font-size: var(--text-sm); color: var(--text-muted);">
-                    Sources du tableau : articles cités, et la synthèse de
-                    <a href="https://quantumsentinel.uk/when-will-quantum-computers-break-rsa-2029-2035/" target="_blank" rel="noopener">Quantum Sentinel (octobre 2026)</a>.
-                </p>
 
                 <div class="warning-box">
                     <p>
-                        <strong>Attention à bien lire ces chiffres.</strong> Ce sont des estimations théoriques,
-                        pas des attaques réalisées : aucune machine de cette taille n'existe. Les estimations de
-                        2026 reposent sur des architectures différentes et des hypothèses fortes sur la qualité
-                        du matériel (<a href="https://scottaaronson.blog/?p=9564" target="_blank" rel="noopener">Scott Aaronson, février 2026</a>).
-                        À ma connaissance, elles n'ont pas encore été validées par les pairs.
+                        <strong>Comment lire ce tableau.</strong> Ce sont des calculs théoriques, pas des attaques réelles.
+                        Les estimations de 2026 sont des prépublications : elles n'ont pas encore toutes été validées par d'autres chercheurs.
+                        Elles supposent aussi du matériel de très bonne qualité, qui n'existe pas encore à cette échelle.
                     </p>
                 </div>
 
                 <p>
-                    <strong>Et en pratique ?</strong> Les démonstrations réelles de l'algorithme de Shor restent
-                    minuscules. Le plus grand nombre factorisé ainsi est <strong>21</strong> (3 × 7), et ces
-                    expériences utilisaient des versions simplifiées dites « compilées »
-                    (<a href="https://doi.org/10.1038/s41598-021-95973-w" target="_blank" rel="noopener">Skosana et Tame, <em>Scientific Reports</em>, 2021</a> ;
-                    <a href="https://arxiv.org/pdf/1301.7007" target="_blank" rel="noopener">Smolin et coll., 2013</a>).
+                    <strong>Et en pratique ?</strong> Le plus grand ensemble d'atomes contrôlés en laboratoire compte environ 6 100 qubits
+                    (Caltech, 2025), mais ces qubits ne font pas encore les calculs corrigés d'erreurs dont Shor a besoin.
+                    Les démonstrations réelles de l'algorithme de Shor restent minuscules : le plus grand nombre factorisé ainsi est
+                    <strong>21</strong> (3 × 7), avec des versions simplifiées
+                    (<a href="https://doi.org/10.1038/s41598-021-95973-w" target="_blank" rel="noopener">Skosana et Tame, 2021</a>).
                 </p>
                 <p>
-                    Entre 21 et un nombre de 617 chiffres, l'écart reste immense. Personne ne sait dire avec
-                    certitude quand il sera comblé. Ce qui est sûr : il se réduit plus vite qu'on ne le pensait en 2019.
+                    Personne ne sait dire avec certitude quand l'écart sera comblé. Ce qui est sûr : il se réduit
+                    beaucoup plus vite qu'on ne le pensait en 2019.
                 </p>
 
                 <!-- ═══ MOTS DE PASSE ═══ -->
-                <h2>L'IA et le craquage de mots de passe : ce qui change vraiment</h2>
+                <h2>L'IA et les mots de passe : ce qui change vraiment</h2>
 
                 <p>
-                    <strong>L'IA ne « casse » pas un bon mot de passe. Elle devine mieux les mauvais.</strong>
-                    C'est une différence importante.
+                    <strong>L'IA ne casse pas un bon mot de passe. Elle devine mieux les mauvais.</strong>
                 </p>
                 <p>
-                    Un site sérieux ne stocke pas votre mot de passe en clair. Il stocke une
-                    <strong>empreinte</strong> (un <em>hachage</em>) : une transformation à sens unique.
-                    Quand une base de données fuit, l'attaquant essaie des millions de mots de passe candidats,
-                    calcule leur empreinte et compare. Le craquage, c'est donc surtout
-                    <strong>deviner dans le bon ordre</strong>.
+                    Un site sérieux ne garde pas votre mot de passe tel quel. Il garde une <strong>empreinte</strong>
+                    (on dit aussi un <em lang="en">hash</em>) : le résultat d'un calcul qu'on ne peut pas inverser.
+                    Quand une base de données est volée, l'attaquant essaie des millions de mots de passe, calcule leur empreinte
+                    et compare. Craquer un mot de passe, c'est donc surtout <strong>deviner dans le bon ordre</strong>.
                 </p>
                 <p>
-                    C'est là qu'intervient l'IA. L'outil PassGAN, par exemple, apprend à partir de vraies fuites
-                    de mots de passe comment les humains les construisent (prénom + année + « ! », etc.).
-                    Il génère ensuite des candidats réalistes.
+                    C'est là que l'IA intervient. Un outil comme PassGAN apprend, à partir de vraies fuites, comment les gens
+                    construisent leurs mots de passe (un prénom, une année, un point d'exclamation…), puis propose des essais réalistes.
                 </p>
                 <p>
-                    En 2023, une étude de l'entreprise Home Security Heroes a fait grand bruit : selon elle,
-                    PassGAN devinait 51 % des mots de passe courants en moins d'une minute
-                    (<a href="https://technewsworld.com/?p=178233" target="_blank" rel="noopener">TechNewsWorld, 2023</a>).
-                    Mais des spécialistes l'ont fortement nuancée. Selon eux, PassGAN n'allait
-                    <strong>pas plus vite que les outils classiques</strong> déjà utilisés par les attaquants
-                    (<a href="https://tomsguide.com/news/passgan-ai-can-crack-your-passwords-in-seconds-heres-how-to-protect-yourself" target="_blank" rel="noopener">Tom's Guide, 2023</a>).
+                    En 2023, une étude de l'entreprise Home Security Heroes affirmait que PassGAN devinait 51 % des mots de passe courants
+                    en moins d'une minute. Des spécialistes ont répondu que l'outil n'allait pas plus vite que les méthodes classiques
+                    déjà utilisées par les attaquants (<a href="https://tomsguide.com/news/passgan-ai-can-crack-your-passwords-in-seconds-heres-how-to-protect-yourself" target="_blank" rel="noopener">Tom's Guide, 2023</a>).
                     Ces chiffres datent de 2023 : à prendre avec prudence.
                 </p>
-                <p>Ce que j'en retiens :</p>
                 <ul class="feature-list">
-                    <li><strong>Les mots de passe courts ou « humains »</strong> (prénoms, dates, mots du dictionnaire) sont vulnérables, avec ou sans IA.</li>
-                    <li><strong>Les mots de passe longs et vraiment aléatoires</strong> ne donnent aucune prise à l'IA : il n'y a aucun motif humain à reconnaître.</li>
-                    <li><strong>La réutilisation</strong> d'un même mot de passe sur plusieurs sites reste le vrai danger : une seule fuite ouvre toutes les portes.</li>
+                    <li><strong>Les mots de passe courts ou « humains »</strong> (prénom, date, mot du dictionnaire) sont vulnérables, avec ou sans IA.</li>
+                    <li><strong>Les mots de passe longs et vraiment aléatoires</strong> ne donnent aucune prise à l'IA.</li>
+                    <li><strong>Réutiliser le même mot de passe</strong> sur plusieurs sites reste le vrai danger : une seule fuite ouvre toutes les portes.</li>
                 </ul>
 
                 <div class="info-box">
-                    <h3>Pistes concrètes</h3>
+                    <p class="box-title">Ce que vous pouvez faire dès aujourd'hui</p>
                     <p>
-                        Utilisez un gestionnaire de mots de passe qui génère des mots de passe aléatoires et uniques.
-                        Activez l'authentification multifacteur (AMF) partout où c'est possible.
-                        Préférez une longue phrase de passe à un mot court et « complexe ».
-                        Passez aux clés d'accès (<em lang="en">passkeys</em>) quand un service les propose : elles reposent
-                        justement sur une paire clé publique / clé privée.
+                        Utilisez un gestionnaire de mots de passe : il crée des mots de passe longs, aléatoires et différents pour chaque site.
+                        Activez l'authentification multifacteur partout où c'est possible.
+                        Et quand un service le propose, passez aux clés d'accès (<em lang="en">passkeys</em>) :
+                        elles fonctionnent justement avec une paire clé publique / clé privée.
                     </p>
                 </div>
 
                 <!-- ═══ ENJEUX ═══ -->
-                <h2>IA et cybersécurité : les vrais enjeux</h2>
+                <h2>Ce que l'IA change en cybersécurité</h2>
 
                 <p>
-                    <strong>L'IA ne s'attaque pas au chiffrement. Elle s'attaque à l'humain et aux erreurs de
-                    configuration.</strong> C'est aussi la conclusion des autorités canadiennes.
+                    <strong>L'IA ne s'attaque pas au chiffrement. Elle s'attaque surtout aux personnes et aux erreurs de configuration.</strong>
                 </p>
                 <p>
-                    Selon le <a href="https://www.cyber.gc.ca/fr/orientation/evaluation-cybermenaces-nationales-2025-2026" target="_blank" rel="noopener">Centre canadien pour la cybersécurité (Évaluation des cybermenaces nationales 2025-2026, octobre 2024)</a>,
-                    les technologies d'IA amplifient les menaces dans le cyberespace. Les cybercriminels s'en
-                    servent pour accroître leurs capacités. Le Centre souligne en particulier que l'IA générative
-                    rend le <strong>piratage psychologique</strong> (manipulation des personnes) plus personnalisé
-                    et plus convaincant
-                    (<a href="https://www.cyber.gc.ca/fr/orientation/cybermenaces-contre-processus-democratique-canada-mise-jour-2025" target="_blank" rel="noopener">Centre pour la cybersécurité, 2025</a>).
+                    Selon le <a href="https://www.cyber.gc.ca/fr/orientation/evaluation-cybermenaces-nationales-2025-2026" target="_blank" rel="noopener">Centre canadien pour la cybersécurité</a>
+                    (Évaluation des cybermenaces nationales 2025-2026), l'IA permet aux cybercriminels d'aller plus loin.
+                    Elle rend en particulier la manipulation des personnes plus personnalisée et plus convaincante.
                 </p>
-                <p>Concrètement, côté attaque :</p>
+                <p>Du côté des attaques :</p>
                 <ul class="feature-list">
-                    <li><strong>Hameçonnage plus crédible</strong> : des courriels sans fautes, dans un français ou un anglais naturel, adaptés à la cible.</li>
-                    <li><strong>Hypertrucages</strong> (<em lang="en">deepfakes</em>) : imitation de la voix ou du visage d'un dirigeant pour obtenir un virement.</li>
-                    <li><strong>Repérage plus rapide</strong> de failles connues ou de mauvaises configurations.</li>
+                    <li><strong>Hameçonnage plus crédible</strong> : des courriels sans fautes, bien écrits, adaptés à la personne visée.</li>
+                    <li><strong>Hypertrucages</strong> (<em lang="en">deepfakes</em>) : une fausse voix ou une fausse vidéo d'un dirigeant pour obtenir un virement.</li>
+                    <li><strong>Repérage plus rapide</strong> des failles connues et des mauvaises configurations.</li>
                 </ul>
-                <p>Mais l'IA sert aussi la défense :</p>
+                <p>Du côté de la défense, l'IA aide aussi :</p>
                 <ul class="feature-list">
-                    <li>détection d'anomalies dans les journaux d'événements (<em lang="en">logs</em>) ;</li>
-                    <li>tri des alertes dans un centre des opérations de sécurité (SOC) ;</li>
-                    <li>analyse de code pour repérer des vulnérabilités avant les attaquants.</li>
+                    <li>repérer des comportements anormaux dans les journaux d'événements ;</li>
+                    <li>trier les alertes dans un centre des opérations de sécurité ;</li>
+                    <li>analyser du code pour trouver des failles avant les attaquants.</li>
                 </ul>
                 <p>
-                    Le Centre rappelle que les bonnes pratiques de base restent efficaces : mises à jour régulières,
-                    authentification multifacteur et prudence face à l'hameçonnage
-                    (<a href="https://www.canada.ca/fr/securite-telecommunications/nouvelles/2025/12/publication-par-le-centre-pour-la-cybersecurite-de-la-vue-densemble-des-menaces-par-rancongiciel-de-2025-a-2027.html" target="_blank" rel="noopener">Centre pour la cybersécurité, janvier 2026</a>).
+                    Le Centre rappelle que les bonnes pratiques de base restent efficaces : faire les mises à jour,
+                    activer l'authentification multifacteur et se méfier des messages inattendus.
                 </p>
 
                 <!-- ═══ AGIR ═══ -->
-                <h2>⏳ Pourquoi agir dès maintenant</h2>
+                <h2>Pourquoi se préparer dès maintenant</h2>
 
                 <p>
-                    <strong>Le danger ne commence pas le jour où l'ordinateur quantique existera. Il a déjà
-                    commencé.</strong> C'est le risque « récolter maintenant, déchiffrer plus tard »
-                    (<em lang="en">harvest now, decrypt later</em>).
+                    <strong>Le danger ne commence pas le jour où l'ordinateur quantique existera.</strong>
+                    Un attaquant peut copier aujourd'hui des données chiffrées, puis attendre d'avoir une machine capable
+                    de les déchiffrer. On appelle ce risque « récolter maintenant, déchiffrer plus tard ».
+                    Pour des données qui doivent rester secrètes longtemps (dossiers médicaux, secrets industriels), le risque existe déjà.
                 </p>
                 <p>
-                    Un attaquant peut copier aujourd'hui des données chiffrées et attendre. Dans 10 ou 15 ans,
-                    s'il dispose d'une machine quantique capable, il les déchiffrera. Pour des données qui doivent
-                    rester secrètes longtemps (dossiers médicaux, secrets d'État, propriété intellectuelle),
-                    le risque est donc déjà réel.
-                </p>
-                <p>
-                    La réponse s'appelle la <strong>cryptographie post-quantique (CPQ)</strong> : de nouveaux
-                    algorithmes conçus pour résister aux ordinateurs classiques <em>et</em> quantiques.
-                    Le NIST (l'organisme américain de normalisation) a publié ses trois premières normes en août 2024.
+                    La réponse s'appelle la <strong>cryptographie post-quantique</strong> : de nouveaux algorithmes conçus pour résister
+                    aux ordinateurs classiques et quantiques. L'organisme américain de normalisation (NIST) a publié ses trois premières
+                    normes en août 2024, dont ML-KEM (pour échanger des clés) et ML-DSA (pour signer).
                 </p>
                 <p>
                     Au Canada, le Centre canadien pour la cybersécurité a publié en juin 2025 une
-                    <a href="https://www.cyber.gc.ca/fr/orientation/feuille-route-migration-vers-cryptographie-post-quantique-sein-gouvernement-canada-itsm40001" target="_blank" rel="noopener">feuille de route de migration vers la CPQ (ITSM.40.001)</a>
+                    <a href="https://www.cyber.gc.ca/fr/orientation/feuille-route-migration-vers-cryptographie-post-quantique-sein-gouvernement-canada-itsm40001" target="_blank" rel="noopener">feuille de route de migration (ITSM.40.001)</a>
                     pour les systèmes non classifiés du gouvernement fédéral :
                 </p>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>Échéance</th><th>Jalon</th></tr></thead>
-                        <tbody>
-                            <tr><td>Avril 2026</td><td>Plans initiaux de migration remis par les ministères, puis rapports annuels</td></tr>
-                            <tr><td>Fin 2031</td><td>Migration des systèmes prioritaires terminée</td></tr>
-                            <tr><td>Fin 2035</td><td>Migration de tous les autres systèmes terminée</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p style="font-size: var(--text-sm); color: var(--text-muted);">
-                    Source : <a href="https://thequantuminsider.com/2025/06/28/canada-sets-timeline-to-shield-government-systems-from-quantum-threat/" target="_blank" rel="noopener">The Quantum Insider, juin 2025</a>.
-                    Le Royaume-Uni et les États-Unis visent aussi 2035.
-                </p>
+                <ul class="feature-list">
+                    <li><strong>avril 2026</strong> : plans de migration remis par les ministères ;</li>
+                    <li><strong>fin 2031</strong> : migration des systèmes prioritaires terminée ;</li>
+                    <li><strong>fin 2035</strong> : migration de tous les autres systèmes terminée.</li>
+                </ul>
                 <p>
-                    Ce calendrier vise le fédéral, mais il donne un signal clair aux banques, assureurs et
-                    entreprises : la migration prendra des années. Le Bureau du surintendant des institutions
-                    financières (BSIF) recommande d'ailleurs une migration progressive, fondée sur les risques
+                    Ce calendrier vise le gouvernement fédéral. Mais il donne un signal clair aux banques, aux assureurs et aux entreprises :
+                    la migration prendra des années. Le Bureau du surintendant des institutions financières recommande d'ailleurs
+                    une migration progressive, selon les risques
                     (<a href="https://www.osfi-bsif.gc.ca/fr/risques/gestion-du-risque-lie-technologies-du-cyberrisque/page-bulletin-sur-risque-lie-technologies/phases-preparation-technologie-quantique-calendrier-mise-en-oeuvre" target="_blank" rel="noopener">BSIF</a>).
                 </p>
 
@@ -540,87 +528,70 @@
                 <h2>Et pour l'emploi en cybersécurité au Québec ?</h2>
 
                 <p>
-                    <strong>Les perspectives officielles sont bonnes, mais l'entrée dans le métier demande de la
-                    préparation.</strong> Je préfère vous dire les deux.
+                    <strong>Les perspectives officielles sont bonnes, mais entrer dans le métier demande de la préparation.</strong>
                 </p>
-                <p>Ce que disent les sources publiques :</p>
                 <ul class="feature-list">
-                    <li>Selon le <a href="https://www.guichetemplois.gc.ca/rapportmarche/perspectives-profession/296427/QC" target="_blank" rel="noopener">Guichet-Emplois du gouvernement du Canada</a>, les perspectives sont <strong>« bonnes »</strong> pour les spécialistes de la cybersécurité (CNP 21220) au Québec pour 2025-2027. La croissance de l'emploi devrait créer plusieurs postes.</li>
-                    <li>Selon <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/choosing-career/jobs-future/exploring-job-future-1/21220-cybersecurity-specialists" target="_blank" rel="noopener">Québec.ca</a>, le salaire horaire médian est de <strong>48,08 $</strong> (moyenne 2022-2024), pour une fourchette de 30 $ à 71,43 $.</li>
+                    <li>Selon <a href="https://www.guichetemplois.gc.ca/rapportmarche/perspectives-profession/296427/QC" target="_blank" rel="noopener">Guichet-Emplois</a>, les perspectives sont <strong>« bonnes »</strong> pour les spécialistes de la cybersécurité (CNP 21220) au Québec pour 2025-2027 (mise à jour du 10 décembre 2025).</li>
+                    <li>Selon <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/choosing-career/jobs-future/exploring-job-future-1/21220-cybersecurity-specialists" target="_blank" rel="noopener">Québec.ca</a>, le salaire horaire médian est de <strong>48,08 $</strong> (moyenne 2022-2024).</li>
                 </ul>
                 <p>Ce que j'observe, et qui relève de la tendance plutôt que du fait établi :</p>
                 <ul class="feature-list">
                     <li>Beaucoup d'offres demandent déjà de l'expérience. Les postes vraiment juniors sont plus rares et plus disputés.</li>
-                    <li>L'IA automatise une partie des tâches de premier niveau (tri d'alertes, analyse simple). Les rôles qui demandent du jugement, de la communication et une bonne compréhension des systèmes résistent mieux.</li>
-                    <li>La migration post-quantique va créer des besoins pendant des années : inventorier où se trouve la cryptographie dans une organisation, prioriser, tester, migrer.</li>
+                    <li>L'IA automatise une partie des tâches de premier niveau, comme le tri d'alertes. Les rôles qui demandent du jugement et de la communication résistent mieux.</li>
+                    <li>La migration post-quantique va créer des besoins pendant des années : trouver où se cache la cryptographie dans une organisation, prioriser, tester, migrer.</li>
                 </ul>
 
-                <h3>Compétences à développer si vous êtes en reconversion</h3>
-                <ol class="feature-list" style="list-style: none;">
-                    <li><strong>Les fondations</strong> : réseaux (TCP/IP, DNS), Linux, Windows et Active Directory. Sans elles, le reste ne tient pas.</li>
+                <h3>Les compétences à développer si vous êtes en reconversion</h3>
+                <ol class="numbered-list">
+                    <li><strong>Les bases</strong> : réseaux (TCP/IP, DNS), Linux, Windows et Active Directory. Sans elles, le reste ne tient pas.</li>
                     <li><strong>Un langage de script</strong> : Python ou PowerShell, pour automatiser et analyser.</li>
-                    <li><strong>La gestion des identités et des accès</strong> (IAM) et l'infonuagique (<em lang="en">cloud</em>) : c'est là que beaucoup d'erreurs de configuration se produisent.</li>
-                    <li><strong>Les bases de la cryptographie appliquée</strong> : certificats, TLS, gestion des clés. Comprendre ce qu'est l'<strong>agilité cryptographique</strong> (pouvoir changer d'algorithme facilement) devient un atout.</li>
-                    <li><strong>Utiliser l'IA comme outil de travail</strong>, de façon critique : vérifier ses réponses, connaître ses limites, protéger les données qu'on lui confie.</li>
+                    <li><strong>La gestion des identités et des accès</strong>, et l'infonuagique (<em lang="en">cloud</em>) : beaucoup d'erreurs de configuration s'y produisent.</li>
+                    <li><strong>La cryptographie appliquée</strong> : certificats, TLS, gestion des clés. Savoir changer facilement d'algorithme (on parle d'<strong>agilité cryptographique</strong>) devient un atout.</li>
+                    <li><strong>L'IA comme outil de travail</strong>, utilisée avec esprit critique : vérifier ses réponses et protéger les données qu'on lui confie.</li>
                     <li><strong>La communication</strong> : savoir expliquer un risque à un gestionnaire, en français et en anglais.</li>
                 </ol>
                 <p>
-                    Si votre parcours vous a déjà fragilisé, sachez ceci : on n'entre pas en cybersécurité en un jour.
-                    Un projet personnel documenté (un laboratoire maison, un écrit sur ce que vous avez appris)
+                    On n'entre pas en cybersécurité en un jour. Un projet personnel bien documenté, comme un petit laboratoire à la maison,
                     vaut souvent plus qu'une longue liste de certifications.
                 </p>
 
                 <!-- ═══ RÉSUMÉ ═══ -->
-                <h2>En résumé : fait, tendance, opinion</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>Type</th><th>Affirmation</th></tr></thead>
-                        <tbody>
-                            <tr><td><span class="tag-fait">Fait établi</span></td><td>RSA repose sur la difficulté de factoriser de très grands nombres.</td></tr>
-                            <tr><td><span class="tag-fait">Fait établi</span></td><td>L'algorithme de Shor (1994) casserait RSA sur un ordinateur quantique assez puissant.</td></tr>
-                            <tr><td><span class="tag-fait">Fait établi</span></td><td>Les démonstrations réelles de Shor n'ont factorisé que de très petits nombres, comme 21.</td></tr>
-                            <tr><td><span class="tag-fait">Fait établi</span></td><td>Le Canada vise 2031 (systèmes prioritaires) et 2035 (tous les systèmes) pour la migration post-quantique du fédéral.</td></tr>
-                            <tr><td><span class="tag-tendance">Tendance</span></td><td>Les estimations de qubits nécessaires baissent rapidement (de 20 millions en 2019 à moins de 100 000 dans des prépublications de 2026).</td></tr>
-                            <tr><td><span class="tag-tendance">Tendance</span></td><td>L'IA rend l'hameçonnage et le piratage psychologique plus efficaces.</td></tr>
-                            <tr><td><span class="tag-incertain">Incertain</span></td><td>La date à laquelle un ordinateur quantique pourra réellement casser RSA-2048.</td></tr>
-                            <tr><td><span class="tag-opinion">Mon opinion</span></td><td>L'IA ne menace pas les mathématiques de RSA ; elle renforce surtout les attaques qui contournent le chiffrement.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h2>En résumé</h2>
+                <ul class="feature-list">
+                    <li>RSA repose sur la difficulté de factoriser de très grands nombres. C'est un fait établi.</li>
+                    <li>Aucune IA ne sait aujourd'hui casser RSA. L'IA aide surtout les attaques qui contournent le chiffrement : hameçonnage, mots de passe faibles, erreurs de configuration.</li>
+                    <li>Un ordinateur quantique assez puissant pourrait casser RSA et les courbes elliptiques. Les estimations du matériel nécessaire baissent vite, mais la date reste incertaine.</li>
+                    <li>La cryptographie post-quantique existe déjà. Le Canada vise 2031 puis 2035 pour la migration du gouvernement fédéral.</li>
+                </ul>
                 <p>
-                    Si ce sujet vous intéresse pour votre carrière, commencez petit : sécurisez vos propres comptes
-                    (gestionnaire de mots de passe, AMF), puis montez un petit laboratoire pour comprendre les
-                    certificats et TLS. C'est concret, et cela se raconte en entrevue.
+                    Si le sujet vous intéresse pour votre carrière, commencez petit : sécurisez vos propres comptes,
+                    puis montez un petit laboratoire pour comprendre les certificats et TLS. C'est concret, et cela se raconte en entrevue.
                 </p>
 
                 <!-- ═══ SOURCES ═══ -->
                 <h2>Sources</h2>
-                <p style="font-size: var(--text-sm); color: var(--text-muted);">Consultées le 22 octobre 2026.</p>
+                <p class="sources-note">Vérifiées le 7 décembre 2026.</p>
                 <ul class="feature-list">
                     <li>Centre canadien pour la cybersécurité — <a href="https://www.cyber.gc.ca/fr/orientation/feuille-route-migration-vers-cryptographie-post-quantique-sein-gouvernement-canada-itsm40001" target="_blank" rel="noopener">Feuille de route pour la migration vers la cryptographie post-quantique (ITSM.40.001)</a>, juin 2025</li>
                     <li>Centre canadien pour la cybersécurité — <a href="https://www.cyber.gc.ca/fr/orientation/evaluation-cybermenaces-nationales-2025-2026" target="_blank" rel="noopener">Évaluation des cybermenaces nationales 2025-2026</a>, octobre 2024</li>
-                    <li>Centre canadien pour la cybersécurité — <a href="https://www.cyber.gc.ca/fr/orientation/cybermenaces-contre-processus-democratique-canada-mise-jour-2025" target="_blank" rel="noopener">Cybermenaces contre le processus démocratique du Canada : mise à jour 2025</a></li>
-                    <li>Centre de la sécurité des télécommunications — <a href="https://www.canada.ca/fr/securite-telecommunications/nouvelles/2025/12/publication-par-le-centre-pour-la-cybersecurite-de-la-vue-densemble-des-menaces-par-rancongiciel-de-2025-a-2027.html" target="_blank" rel="noopener">Vue d'ensemble des menaces par rançongiciel 2025-2027</a>, janvier 2026</li>
                     <li>BSIF — <a href="https://www.osfi-bsif.gc.ca/fr/risques/gestion-du-risque-lie-technologies-du-cyberrisque/page-bulletin-sur-risque-lie-technologies/phases-preparation-technologie-quantique-calendrier-mise-en-oeuvre" target="_blank" rel="noopener">Phases de préparation à la technologie quantique</a></li>
-                    <li>The Quantum Insider — <a href="https://thequantuminsider.com/2025/06/28/canada-sets-timeline-to-shield-government-systems-from-quantum-threat/" target="_blank" rel="noopener">Canada Sets Timeline to Shield Government Systems from Quantum Threat</a>, juin 2025</li>
-                    <li>Gidney, C. — <a href="https://arxiv.org/abs/2505.15917v1" target="_blank" rel="noopener">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, arXiv, mai 2025</li>
-                    <li>Webster et coll. (Iceberg Quantum) — <a href="https://arxiv.org/pdf/2602.11457" target="_blank" rel="noopener">The Pinnacle Architecture</a>, arXiv, février 2026</li>
-                    <li>Aaronson, S. — <a href="https://scottaaronson.blog/?p=9564" target="_blank" rel="noopener">On reducing the cost of breaking RSA-2048 to 100,000 physical qubits</a>, février 2026</li>
-                    <li>Quantum Sentinel — <a href="https://quantumsentinel.uk/when-will-quantum-computers-break-rsa-2029-2035/" target="_blank" rel="noopener">When Will Quantum Computers Break RSA?</a>, octobre 2026</li>
-                    <li>Skosana, U. et Tame, M. — <a href="https://doi.org/10.1038/s41598-021-95973-w" target="_blank" rel="noopener">Demonstration of Shor's factoring algorithm for N = 21 on IBM quantum processors</a>, <em>Scientific Reports</em>, 2021</li>
-                    <li>Smolin, J. et coll. — <a href="https://arxiv.org/pdf/1301.7007" target="_blank" rel="noopener">Pretending to factor large numbers on a quantum computer</a>, arXiv, 2013</li>
+                    <li>Gidney, C. — <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, arXiv, mai 2025</li>
+                    <li>Webster et coll. (Iceberg Quantum) — <a href="https://arxiv.org/abs/2602.11457" target="_blank" rel="noopener">The Pinnacle Architecture</a>, arXiv, février 2026 (révisé en mai 2026)</li>
+                    <li>Cain et coll. (Oratomic, Caltech) — <a href="https://arxiv.org/abs/2603.28627" target="_blank" rel="noopener">prépublication sur l'algorithme de Shor avec des atomes neutres</a>, arXiv, mars 2026 ; résumé de <a href="https://physicsworld.com/a/new-findings-shorten-the-road-to-cryptographically-relevant-quantum-computers/" target="_blank" rel="noopener">Physics World</a>, mai 2026</li>
+                    <li>Alice &amp; Bob — <a href="https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048/" target="_blank" rel="noopener">estimation de 22 593 qubits pour RSA-2048</a> (prépublication IACR ePrint 2026/2665), The Quantum Insider, octobre 2026</li>
+                    <li>Annonce d'Anthropic sur la cryptographie à base de réseaux — <a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera</a>, 1<sup>er</sup> décembre 2026 ; <a href="https://techtarget.com/news/anthropics-ai-quantum-findings-put-future-encryption-under-scrutiny/876011" target="_blank" rel="noopener">TechTarget</a>, décembre 2026</li>
+                    <li>Skosana, U. et Tame, M. — <a href="https://doi.org/10.1038/s41598-021-95973-w" target="_blank" rel="noopener">Demonstration of Shor's factoring algorithm for N = 21 on IBM quantum processors</a>, <em lang="en">Scientific Reports</em>, 2021</li>
                     <li><a href="https://arxiv.org/pdf/2308.12290" target="_blank" rel="noopener">Integer Factorisation, Fermat &amp; Machine Learning on a Classical Computer</a>, arXiv, 2023</li>
                     <li>Université du Minnesota — <a href="https://conservancy.umn.edu/items/ead03766-68bc-4c27-aa06-bb4d30708781" target="_blank" rel="noopener">ML-based Attack on Digitally Authenticated RSA Algorithm</a></li>
-                    <li>TechNewsWorld — <a href="https://technewsworld.com/?p=178233" target="_blank" rel="noopener">étude Home Security Heroes sur PassGAN</a>, 2023</li>
                     <li>Tom's Guide — <a href="https://tomsguide.com/news/passgan-ai-can-crack-your-passwords-in-seconds-heres-how-to-protect-yourself" target="_blank" rel="noopener">PassGAN AI can crack your passwords in seconds</a>, 2023</li>
-                    <li>Guichet-Emplois — <a href="https://www.guichetemplois.gc.ca/rapportmarche/perspectives-profession/296427/QC" target="_blank" rel="noopener">Perspectives d'emploi, analyste en cybersécurité au Québec</a></li>
+                    <li>Guichet-Emplois — <a href="https://www.guichetemplois.gc.ca/rapportmarche/perspectives-profession/296427/QC" target="_blank" rel="noopener">Perspectives d'emploi, analyste en cybersécurité au Québec</a>, 2025-2027</li>
                     <li>Québec.ca — <a href="https://www.quebec.ca/en/employment/learn-trade-occupation/choosing-career/jobs-future/exploring-job-future-1/21220-cybersecurity-specialists" target="_blank" rel="noopener">21220 Spécialistes de la cybersécurité</a></li>
                 </ul>
 
                 <div class="cta-box">
                     <h3>Vous êtes en reconversion et la cybersécurité vous attire ?</h3>
                     <p>Écrivez-moi. Je serai heureux d'échanger sur votre parcours. Je lis tous les messages.</p>
-                    <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Cybersécurité - Ponts TI">goutas.hilal@gmail.com</a></p>
+                    <p><a href="mailto:goutas.hilal@gmail.com?subject=Question%20-%20Cybers%C3%A9curit%C3%A9%20-%20Ponts%20TI">goutas.hilal@gmail.com</a></p>
                 </div>
             </div>
 
