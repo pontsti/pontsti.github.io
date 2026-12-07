@@ -1,7 +1,7 @@
 /* Ponts TI — confort de lecture (décembre 2026)
    1) Articles : réglage de la taille du texte, mémorisé dans le navigateur.
       Les études montrent que la taille de texte idéale varie d'une personne à l'autre.
-   2) Accueil : on affiche d'abord les 6 articles les plus récents (moins de choix à la fois). */
+   2) Accueil : dans chaque groupe, les 4 articles les plus récents d'abord (moins de choix à la fois). */
 (function () {
   var meta = document.querySelector('.article-page .article-meta');
   if (meta && document.querySelector('.article-full')) {
@@ -37,25 +37,31 @@
     apply(saved);
   }
 
-  var grid = document.querySelector('#articles .articles-grid');
-  if (grid) {
-    var cards = grid.querySelectorAll('.article-card');
-    var shown = 6;
-    if (cards.length > shown) {
-      for (var i = shown; i < cards.length; i++) cards[i].hidden = true;
-      var more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'btn btn-more';
-      more.textContent = 'Voir les ' + (cards.length - shown) + ' autres articles';
-      more.addEventListener('click', function () {
-        for (var j = shown; j < cards.length; j++) cards[j].hidden = false;
-        var link = cards[shown].querySelector('a');
-        more.remove();
-        if (link) link.focus();
-      });
-      grid.parentNode.insertBefore(more, grid.nextSibling);
-    }
-  }
+  /* Accueil : dans chaque groupe d'articles, on montre d'abord les 4 plus récents
+     (moins de choix à la fois : loi de Hick), avec un bouton pour voir les autres. */
+  document.querySelectorAll('#articles .article-group').forEach(function (group) {
+    var cards = group.querySelectorAll('.article-card');
+    var shown = 4;
+    if (cards.length <= shown) return;
+    for (var i = shown; i < cards.length; i++) cards[i].hidden = true;
+    var title = group.querySelector('.group-title');
+    var name = title ? title.textContent.trim().toLowerCase() : '';
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn btn-group-more';
+    var n = cards.length - shown;
+    var txt = n === 1 ? "Voir l'autre article" : 'Voir les ' + n + ' autres articles';
+    more.textContent = txt;
+    if (name) more.setAttribute('aria-label', txt + ' : ' + name);
+    more.addEventListener('click', function () {
+      for (var j = shown; j < cards.length; j++) cards[j].hidden = false;
+      var link = cards[shown].querySelector('a');
+      more.remove();
+      if (link) link.focus();
+    });
+    var grid = group.querySelector('.articles-grid');
+    grid.parentNode.insertBefore(more, grid.nextSibling);
+  });
 
   /* Sommaire automatique pour les articles longs (4 sections ou plus) :
      aide à voir la structure d'un coup d'œil et à aller directement à une partie. */
