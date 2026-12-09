@@ -8,10 +8,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>Nos engagements : charte éditoriale et accessibilité | Ponts TI</title>
     <meta name="description" content="Comment Ponts TI écrit ses articles (sources officielles, faits séparés des opinions) et rend son site accessible aux personnes aveugles et malvoyantes (WCAG 2.2 AA).">
@@ -84,14 +81,13 @@
 </header>
     
     <nav aria-label="Navigation principale">
-    <ul><li><a href="index.html#apropos">À propos</a></li>
-<li><a href="index.html#pourquoi-ponts">Pourquoi « Ponts »</a></li>
-<li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
-<li><a href="index.html#articles">Articles</a></li>
-<li><a href="ressources.html" >Liens utiles</a></li>
-<li><a href="index.html#faq">Questions</a></li>
-<li><a href="index.html#contact">Contact</a></li>
-</ul>
+    <ul>
+            <li><a href="index.html#articles">Articles</a></li>
+            <li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="ressources.html">Liens utiles</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
 </nav>
     
     <main id="main" class="container">
@@ -102,7 +98,7 @@
 
             <div class="article-meta">
                 <span>Par <strong>Hilal Goutas</strong></span>
-                <time datetime="2026-12-05">Mis à jour le 5 décembre 2026</time>
+                <time datetime="2026-12-08">Mis à jour le 8 décembre 2026</time>
             </div>
 
             <div class="article-full">
@@ -140,11 +136,11 @@
                     Le site vise à respecter les <strong>Règles pour l'accessibilité des contenus Web (WCAG) 2.2, niveau AA</strong>,
                     la norme du W3C. Depuis 2025, cette version est aussi une norme internationale
                     ISO (ISO/IEC 40500:2025), et c'est sur elle que s'appuie la nouvelle norme européenne
-                    EN 301 549 (version 4.1.1, septembre 2026). Le but : que les personnes aveugles ou malvoyantes,
-                    ou qui naviguent uniquement au clavier, puissent lire et utiliser chaque page.
+                    EN 301 549 (version 4.1.1, septembre 2026). Le but : que chaque personne puisse lire et utiliser chaque page, quel que soit son handicap :
+                    visuel, moteur, auditif, cognitif ou lié au mouvement.
                 </p>
 
-                <h3>Ce qui est en place</h3>
+                <h3>Pour les personnes aveugles ou malvoyantes</h3>
                 <ul class="feature-list">
                     <li><strong>Lecteurs d'écran</strong> (par exemple NVDA, JAWS ou VoiceOver) : titres dans un ordre logique, textes alternatifs qui décrivent le message des images, zones de la page identifiées (menu, contenu, pied de page), icônes décoratives rendues silencieuses.</li>
                     <li><strong>Navigation au clavier</strong> : un lien « Aller au contenu » au tout début de chaque page, et un contour bien visible sur l'élément sélectionné.</li>
@@ -158,11 +154,21 @@
                     <li><strong>Mots anglais bien prononcés</strong> : les termes techniques en anglais sont signalés comme tels, pour que le lecteur d'écran les prononce en anglais.</li>
                     <li><strong>Fichiers PDF annoncés</strong> : les liens vers un PDF portent la mention « (PDF) », car ces documents sont souvent difficiles à lire avec un lecteur d'écran.</li>
                     <li><strong>Symboles décoratifs silencieux</strong> : les flèches et les signes + et − ne sont pas lus à voix haute.</li>
+                    <li><strong>Contraste élevé</strong> : si votre appareil demande plus de contraste, les textes secondaires et les bordures deviennent plus foncés.</li>
+                </ul>
+
+                <h3>Pour les autres situations de handicap</h3>
+                <ul class="feature-list">
+                    <li><strong>Handicap moteur</strong> : tout se fait au clavier ou avec un seul doigt. Les boutons mesurent au moins 44 px et les liens isolés au moins 24 px. Rien ne demande de glisser, de faire un geste précis ou d'agir dans un temps limité.</li>
+                    <li><strong>Handicap cognitif ou difficultés de lecture</strong> : phrases courtes, termes techniques expliqués, un menu de 5 entrées identique sur toutes les pages, des articles classés par besoin, et un sommaire en tête des articles longs. Le texte commence dès le haut de la page, sans distraction.</li>
+                    <li><strong>Surdité ou malentendance</strong> : le site ne contient ni son ni vidéo. Si une vidéo est ajoutée un jour, elle aura des sous-titres et une transcription.</li>
+                    <li><strong>Épilepsie et troubles de l'équilibre</strong> : rien ne clignote. Si votre appareil demande de réduire les animations, plus rien ne bouge, même au survol.</li>
+                    <li><strong>Connexion lente ou forfait limité</strong> : pages légères, polices hébergées sur le site, aucune photo décorative à télécharger.</li>
                 </ul>
 
                 <h3>Comment cela a été vérifié</h3>
                 <p>
-                    Le 5 décembre 2026, les 22 pages du site ont été testées avec <strong>axe-core</strong>,
+                    Le 8 décembre 2026, les 22 pages du site ont été testées avec <strong>axe-core</strong>,
                     un outil de test automatique d'accessibilité très utilisé. Aucune erreur n'a été détectée.
                     Le zoom à 400 %, la navigation au clavier, la taille des zones à toucher sur téléphone
                     et ce que lit un lecteur d'écran ont aussi été vérifiés sur toutes les pages.
@@ -176,7 +182,7 @@
                 </p>
                 <ul class="feature-list">
                     <li>Certains anciens articles contiennent encore des phrases longues. Ils seront simplifiés au fil des mises à jour.</li>
-                    <li>Les photos d'illustration viennent du site Unsplash. Elles ont un texte alternatif, mais elles dépendent d'un site externe.</li>
+                    <li>Le site n'a pas encore été testé par des personnes vivant avec un handicap moteur ou cognitif. Vos retours sont précieux.</li>
                 </ul>
 
                 <div class="cta-box">

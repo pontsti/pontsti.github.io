@@ -8,10 +8,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- ══════════════════════════════════════════════════
          SEO PRIMAIRE
@@ -19,7 +16,6 @@
     ══════════════════════════════════════════════════ -->
     <title>Ponts TI | Aide bénévole emploi informatique Québec — CV, entrevue, intégration</title>
     <meta name="description" content="Aide bénévole pour trouver un emploi en informatique au Québec. Révision CV format québécois, préparation entrevue TI, conseils marché Montréal. Pour toute personne qui veut intégrer le marché TI : nouveaux arrivants, PVTistes, reconversion, débutants. Par un analyste TI à Montréal.">
-    <meta name="keywords" content="emploi informatique Québec, emploi TI Montréal, aide immigrant TI Québec, CV développeur format québécois, entrevue technique Montréal, reconversion informatique Québec, PVT informatique Canada, immigrant Algérie TI Québec, immigrant Maroc emploi informatique, trouver emploi TI sans expérience canadienne, salaire développeur Montréal, marché travail informatique Québec 2026, mentor TI bénévole Montréal, généricité Java wildcards PECS, recyclage ordinateur Québec, certifications TI valeur, vibe coding Québec, IA développeur entrevue Montréal, GitHub Copilot Cursor emploi TI, IA chiffrement RSA, cryptographie post-quantique, emploi cybersécurité Québec">
     <meta name="author" content="Hilal Goutas — Analyste informatique, Montréal">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://pontsti.github.io/">
@@ -159,7 +155,7 @@
           "@type": "BlogPosting",
           "headline": "CV en informatique : vous avez les compétences, mais votre CV ne le montre pas",
           "url": "https://pontsti.github.io/articles/cv-mettre-en-valeur-competences.html",
-          "image": "https://images.unsplash.com/photo-1698047681432-006d2449c631?w=1200&q=80",
+          "image": "https://pontsti.github.io/og-image.png",
           "datePublished": "2026-11-22",
           "dateModified": "2026-11-22",
           "author": {
@@ -198,7 +194,7 @@
           "@type": "BlogPosting",
           "headline": "Aurons-nous encore besoin les uns des autres, avec l'IA ?",
           "url": "https://pontsti.github.io/articles/ia-avons-nous-encore-besoin-des-autres.html",
-          "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
+          "image": "https://pontsti.github.io/og-image.png",
           "datePublished": "2026-09-19",
           "dateModified": "2026-09-19",
           "author": {
@@ -259,8 +255,8 @@
           "@type": "BlogPosting",
           "headline": "Généricité Java : wildcards, PECS et invariance expliqués",
           "url": "https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html",
-          "datePublished": "2026-05-01",
-          "dateModified": "2026-05-01",
+          "datePublished": "2026-05-07",
+          "dateModified": "2026-05-07",
           "author": {
             "@type": "Person",
             "name": "Hilal Goutas"
@@ -295,8 +291,8 @@
           "@type": "BlogPosting",
           "headline": "Certifications TI : vraie valeur ou effet de mode ?",
           "url": "https://pontsti.github.io/articles/certifications-ti-valeur-ou-mode.html",
-          "datePublished": "2026-03-01",
-          "dateModified": "2026-03-01",
+          "datePublished": "2026-03-21",
+          "dateModified": "2026-03-21",
           "author": {
             "@type": "Person",
             "name": "Hilal Goutas"
@@ -307,8 +303,8 @@
           "@type": "BlogPosting",
           "headline": "Gérer les tensions avec les clients en mode agile",
           "url": "https://pontsti.github.io/articles/gestion-tensions-clients-agile.html",
-          "datePublished": "2026-02-01",
-          "dateModified": "2026-02-01",
+          "datePublished": "2026-02-21",
+          "dateModified": "2026-02-21",
           "author": {
             "@type": "Person",
             "name": "Hilal Goutas"
@@ -625,12 +621,10 @@
 
     <nav aria-label="Navigation principale">
         <ul>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#pourquoi-ponts">Pourquoi « Ponts »</a></li>
-            <li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="#articles">Articles</a></li>
+            <li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="ressources.html">Liens utiles</a></li>
-            <li><a href="#faq">Questions</a></li>
+            <li><a href="#apropos">À propos</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -901,11 +895,6 @@
                 </div>
             </div>
 
-            <div class="info-box" style="margin-top: var(--space-8);">
-                <h3>Portrait du marché TI Québec 2026</h3>
-                <p>Mis à jour le 5 décembre 2026 : situation de l'emploi, prévisions 2027, impact réel de l'IA, formations TI en demande et emploi des nouveaux arrivants. Basé sur des sources officielles datées (Statistique Canada, ISQ, ministère de l'Emploi).</p>
-                <p><a href="articles/marche-ti-quebec-2026.html" class="read-more">Consulter le portrait complet</a></p>
-            </div>
         </section>
 
         <!-- ═══════════════ FAQ ═══════════════ -->
