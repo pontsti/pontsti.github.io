@@ -105,3 +105,61 @@
     }
   });
 })();
+
+/* Page Liens utiles : recherche dans les liens (décembre 2026).
+   Sans JavaScript, la boîte reste cachée et toutes les catégories restent utilisables. */
+(function () {
+  var box = document.querySelector('.link-search');
+  if (!box) return;
+  var input = document.getElementById('filtre-liens');
+  var status = document.getElementById('filtre-statut');
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.ressource-accordion'));
+  if (!input || !groups.length) return;
+  box.hidden = false;
+  function norm(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  var data = groups.map(function (g) {
+    var title = g.querySelector('summary h2');
+    return { el: g, title: norm(title ? title.textContent : ''), items: Array.prototype.slice.call(g.querySelectorAll('.ressource-content li')).map(function (li) { return { el: li, text: norm(li.textContent) }; }) };
+  });
+  var timer;
+  function apply() {
+    var q = norm(input.value.trim());
+    var total = 0;
+    data.forEach(function (g) {
+      if (!q) { g.el.hidden = false; g.el.open = false; g.items.forEach(function (it) { it.el.hidden = false; }); return; }
+      var all = g.title.indexOf(q) !== -1, n = 0;
+      g.items.forEach(function (it) { var ok = all || it.text.indexOf(q) !== -1; it.el.hidden = !ok; if (ok) n++; });
+      g.el.hidden = n === 0; g.el.open = n > 0; total += n;
+    });
+    if (!q) { status.textContent = ''; return; }
+    status.textContent = total === 0 ? 'Aucun lien trouvé. Essayez un autre mot.' : (total === 1 ? '1 lien trouvé.' : total + ' liens trouvés.');
+  }
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 250); });
+})();
+
+/* Mode sombre au choix (décembre 2026) — bonnes pratiques :
+   - clair par défaut (choix de Hilal) ; le thème choisi est appliqué dans le <head> avant l'affichage (pas de flash) ;
+   - bouton au même endroit sur toutes les pages (en haut, WCAG 3.2.3) ;
+   - le texte du bouton dit l'action ; pas d'aria-pressed quand le texte change (W3C, motif « bouton bascule ») ;
+   - choix mémorisé et synchronisé entre les onglets ouverts. */
+(function () {
+  var root = document.documentElement;
+  var header = document.querySelector('header.header .container');
+  if (!header) return;
+  var moon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var sun = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var bar = document.createElement('div'); bar.className = 'theme-bar';
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'theme-toggle';
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function render() { b.innerHTML = (isDark() ? sun + '<span>Désactiver le mode sombre</span>' : moon + '<span>Activer le mode sombre</span>'); }
+  function set(dark) {
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('pt-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    render();
+  }
+  b.addEventListener('click', function () { set(!isDark()); });
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'pt-theme') { if (e.newValue === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme'); render(); }
+  });
+  render(); bar.appendChild(b); header.insertBefore(bar, header.firstChild);
+})();
