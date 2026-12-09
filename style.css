@@ -506,3 +506,55 @@ small { font-size: max(0.85em, 14px); }
 @media (prefers-reduced-motion: reduce) {
     .article-card:hover, .related-link:hover, .share-btn:hover, .contact-btn:hover, .btn:hover, nav a:hover, .linkedin-link:hover { transform: none; }
 }
+
+/* ═══ Recherche (Liens utiles) et mode sombre au choix — décembre 2026 ═══ */
+.link-search { margin: 0 0 var(--space-6); }
+.link-search label { display: block; font-weight: 600; color: var(--text); margin-bottom: var(--space-2); }
+.link-search input { width: 100%; max-width: 480px; min-height: 48px; padding: var(--space-2) var(--space-4); font: inherit; color: var(--text); background: var(--bg); border: 2px solid var(--text-muted); border-radius: 8px; }
+.link-search-help { font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-2) 0 0; }
+.link-search-status { font-weight: 600; color: var(--text); margin: var(--space-2) 0 0; min-height: 1.5em; }
+.ressource-accordion[hidden], .ressource-content li[hidden] { display: none; }
+:root { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+    html[data-theme="dark"] { --text: #e8eaed; --text-light: #cfd4da; --text-muted: #a9b1bb; --bg: #14181e; --bg-alt: #1c222a; --accent: #8cc0ff; --accent-dark: #b5d6ff; --accent-light: #1f3248; --border: #3d4754; --warning: #ffb27a; }
+    html[data-theme="dark"] .info-box { background: var(--accent-light); }
+    html[data-theme="dark"] .warning-box { background: #3a2a14; }
+    html[data-theme="dark"] .ressources-note { background: var(--accent-light); }
+    html[data-theme="dark"] .read-time { background: var(--accent-light); color: var(--accent-dark); }
+    html[data-theme="dark"] .btn, html[data-theme="dark"] .contact-email, html[data-theme="dark"] .article-badge, html[data-theme="dark"] .share-email { color: #0d1b2a; }
+    html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .contact-email:hover, html[data-theme="dark"] .share-email:hover { color: #0d1b2a; }
+    html[data-theme="dark"] .back-top { color: var(--bg); }
+    html[data-theme="dark"] .section:hover { box-shadow: none; }
+    html[data-theme="dark"] *:focus-visible { outline-color: #8cc0ff; box-shadow: 0 0 0 6px var(--bg); }
+    html[data-theme="dark"] .article-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+@media (prefers-contrast: more) {
+    html[data-theme="dark"] { --text-light: #f1f3f5; --text-muted: #d5dae0; --border: #8a96a3; }
+}
+/* Mode sombre : encadrés propres à certains articles (couleurs fixes claires à l'origine) */
+/* Mode sombre : seulement si la personne le choisit (bouton « Mode sombre » en bas de page) */
+    html[data-theme="dark"] .article-card .article-badge { color: #0d1b2a; }
+    html[data-theme="dark"] .cv-do { background: #14301f; border-color: #2f6b45; }
+    html[data-theme="dark"] .cv-dont { background: #3a1a1a; border-color: #7a3434; }
+    html[data-theme="dark"] .priority-high { background: #3a2a14; color: #ffc79a; }
+    html[data-theme="dark"] .priority-med { background: var(--accent-light); color: var(--accent-dark); }
+    html[data-theme="dark"] .cv-row-num { color: #0d1b2a; }
+    html[data-theme="dark"] .yes { color: #6ee7a0; }
+    html[data-theme="dark"] .no { color: #ff9b9b; }
+    html[data-theme="dark"] .stat-card.warning { background: #3a2a14; }
+/* Mode sombre : seulement si la personne le choisit (bouton « Mode sombre » en bas de page) */
+    html[data-theme="dark"] .compare-table .yes { color: #6ee7a0; }
+    html[data-theme="dark"] .compare-table .no { color: #ff9b9b; }
+    html[data-theme="dark"] .cv-do h3, html[data-theme="dark"] .cv-do h4 { color: #8fe0a8; }
+    html[data-theme="dark"] .cv-dont h3, html[data-theme="dark"] .cv-dont h4 { color: #ffaaaa; }
+
+
+html[data-theme="dark"] .btn.btn-group-more, html[data-theme="dark"] .btn.btn-group-more:hover { color: var(--accent-dark); }
+html[data-theme="dark"] .seo-intro { background: var(--bg-alt); color: var(--text-muted); border-bottom-color: var(--border); }
+html[data-theme="dark"] .seo-intro strong { color: var(--text-light); }
+
+/* Bouton du mode sombre : en haut de chaque page, au même endroit partout */
+.theme-bar { display: flex; justify-content: flex-end; margin: calc(-1 * var(--space-4)) 0 var(--space-2); }
+.theme-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid rgba(255,255,255,0.55); border-radius: 22px; background: transparent; color: #fff; font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+.theme-toggle:hover { background: rgba(255,255,255,0.1); }
+@media (forced-colors: active) { .theme-toggle { border: 1px solid ButtonText; } }
+@media print { .theme-bar { display: none; } }

@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
     
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
@@ -153,6 +155,7 @@
                     <li><strong>Fichiers PDF annoncés</strong> : les liens vers un PDF portent la mention « (PDF) », car ces documents sont souvent difficiles à lire avec un lecteur d'écran.</li>
                     <li><strong>Symboles décoratifs silencieux</strong> : les flèches et les signes + et − ne sont pas lus à voix haute.</li>
                     <li><strong>Contraste élevé</strong> : si votre appareil demande plus de contraste, les textes secondaires et les bordures deviennent plus foncés.</li>
+                    <li><strong>Mode sombre</strong> : le site est clair par défaut. Un bouton en haut de chaque page permet d'activer ou de désactiver le mode sombre ; votre choix est mémorisé, sans flash de couleur au chargement.</li>
                 </ul>
 
                 <h3>Pour les autres situations de handicap</h3>

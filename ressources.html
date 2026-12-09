@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
     
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
@@ -110,6 +112,13 @@
                 <span class="tag">Cégeps</span>
                 <span class="tag">Universités</span>
                 <span class="tag">Formation</span>
+            </div>
+
+            <div class="link-search" hidden>
+                <label for="filtre-liens">Rechercher un lien</label>
+                <input type="search" id="filtre-liens" autocomplete="off" spellcheck="false" aria-describedby="filtre-aide">
+                <p id="filtre-aide" class="link-search-help">Par exemple : Laval, francisation, AEC, université. La liste se met à jour pendant que vous tapez.</p>
+                <p id="filtre-statut" class="link-search-status" role="status" aria-live="polite"></p>
             </div>
 
             <!-- Recherche d'emploi -->
