@@ -286,6 +286,8 @@ tr:nth-child(even) { background: var(--bg-alt); }
 .ressource-content li a span { color: var(--text-muted); font-size: 0.85rem; }
 .ressources-note { background: linear-gradient(135deg, var(--accent-light) 0%, #f0f8ff 100%); padding: var(--space-5); border-radius: 12px; margin-top: var(--space-6); font-size: var(--text-sm); color: var(--text-light); border-left: 4px solid var(--accent); }
 .ressources-note strong { color: var(--accent-dark); }
+.ressources-date { font-size: var(--text-sm); color: var(--text-muted); margin-top: calc(-1 * var(--space-2)); }
+.ressource-intro { font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-4) 0 0; }
 
 @media print { nav, .back-top, .share-buttons, .btn, .badge { display: none !important; } .section { border: 1px solid #ccc; } }
 
