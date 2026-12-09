@@ -9,8 +9,8 @@
 
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-    <title>Généricité Java : wildcards, PECS et invariance expliqués | Ponts TI</title>
-    <meta name="description" content="Comprendre la généricité Java : ? extends T, ? super T, la règle PECS, l'invariance, le type paramétré et le contrat à l'instanciation. Guide pédagogique complet avec exemples réels, diagrammes et tous les termes expliqués.">
+    <title>Généricité Java : wildcards et règle PECS | Ponts TI</title>
+    <meta name="description" content="Comprendre ? extends T, ? super T, la règle PECS et l'invariance en Java, avec des exemples concrets, des schémas et chaque terme expliqué simplement.">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html">
@@ -18,15 +18,13 @@
     <link rel="alternate" hreflang="fr-CA" href="https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html">
     <link rel="alternate" hreflang="fr" href="https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html">
     <link rel="alternate" hreflang="x-default" href="https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html">
-    <meta name="geo.region" content="CA-QC">
-    <meta name="geo.placename" content="Montréal, Québec, Canada">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html">
-    <meta property="og:title" content="Généricité Java : wildcards, PECS et invariance expliqués | Ponts TI">
-    <meta property="og:description" content="Comprendre ? extends T et ? super T en Java. La règle PECS, l'invariance, le type paramétré — guide pédagogique complet avec exemples réels.">
+    <meta property="og:title" content="Généricité Java : wildcards et règle PECS | Ponts TI">
+    <meta property="og:description" content="Comprendre ? extends T, ? super T, la règle PECS et l'invariance en Java, avec des exemples concrets, des schémas et chaque terme expliqué simplement.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
     <meta property="og:image" content="https://pontsti.github.io/og-image.png">
@@ -36,8 +34,8 @@
     <meta property="article:tag" content="Généricité">
     <meta property="article:tag" content="Développement logiciel">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Généricité Java : wildcards, PECS et invariance expliqués | Ponts TI">
-    <meta name="twitter:description" content="Comprendre ? extends T et ? super T en Java. La règle PECS, l'invariance — guide pédagogique complet.">
+    <meta name="twitter:title" content="Généricité Java : wildcards et règle PECS | Ponts TI">
+    <meta name="twitter:description" content="Comprendre ? extends T, ? super T, la règle PECS et l'invariance en Java, avec des exemples concrets, des schémas et chaque terme expliqué simplement.">
     <meta name="twitter:image" content="https://pontsti.github.io/og-image.png">
     <meta name="theme-color" content="#0d1b2a">
 
