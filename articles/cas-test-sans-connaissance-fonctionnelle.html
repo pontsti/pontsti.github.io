@@ -8,14 +8,10 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <title>Écrire des cas de test sans connaissance fonctionnelle : ma façon de faire | Ponts TI</title>
     <meta name="description" content="Comment écrire des cas de test sur un projet inconnu, sans documentation fonctionnelle : s'appuyer sur l'équipe, être honnête sur les lacunes, et en tenir compte dans l'estimation des délais.">
-    <meta name="keywords" content="cas de test sans documentation, tests logiciels Québec, estimation délai test, analyste assurance qualité, reverse engineering test, IA génération cas de test, dossier fonctionnel manquant, communication équipe agile">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html">
@@ -38,7 +34,7 @@
     <meta property="og:description" content="Comment écrire des cas de test sur un projet inconnu, sans documentation fonctionnelle : s'appuyer sur l'équipe, être honnête sur les lacunes, et en tenir compte dans l'estimation des délais.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80">
+    <meta property="og:image" content="https://pontsti.github.io/og-image.png">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Écrire des cas de test sans connaissance fonctionnelle : ma façon de faire | Ponts TI">
@@ -64,7 +60,7 @@
         "name": "Hilal Goutas"
       },
       "keywords": "cas de test, documentation fonctionnelle manquante, estimation délai, communication équipe, reverse engineering, assurance qualité",
-      "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80"
+      "image": "https://pontsti.github.io/og-image.png"
     }
     </script>
 
@@ -112,14 +108,13 @@
 </header>
 
     <nav aria-label="Navigation principale">
-    <ul><li><a href="../index.html#apropos">À propos</a></li>
-<li><a href="../index.html#pourquoi-ponts">Pourquoi « Ponts »</a></li>
-<li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
-<li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
-<li><a href="../ressources.html">Liens utiles</a></li>
-<li><a href="../index.html#faq">Questions</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
-</ul>
+    <ul>
+            <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
+            <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../index.html#apropos">À propos</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
 </nav>
 
     <main id="main" class="container">
@@ -133,20 +128,7 @@
                 <span class="read-time">4 min</span>
             </div>
 
-            <div class="share-buttons">
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html" target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager sur LinkedIn">
-                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="mailto:?subject=Article Ponts TI - Cas de test sans connaissance fonctionnelle&body=Je te partage cet article : https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
-                    Courriel
-                </a>
-            </div>
 
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80"
-                 alt="Carnet de notes et documents de travail sur un bureau — analyse et prise de notes pour comprendre un projet"
-                 class="article-hero-img" loading="eager" decoding="async" width="1200" height="600">
-            <p class="article-img-credit">Photo: Unsplash (libre de droits)</p>
 
             <div class="article-full">
                 <p>
@@ -230,6 +212,19 @@
                     <p>Écrivez-moi, j'aime échanger sur ces réalités du métier.</p>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Cas de test sans documentation - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
+            </div>
+
+            <div class="share-end">
+                <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
+                <div class="share-buttons">
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html" target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager sur LinkedIn">
+                                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="mailto:?subject=Article Ponts TI - Cas de test sans connaissance fonctionnelle&body=Je te partage cet article : https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                                Courriel
+                            </a>
+                        </div>
             </div>
 
             <div class="related-box">

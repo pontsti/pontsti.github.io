@@ -8,13 +8,10 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <title>L'IA peut-elle casser un chiffrement RSA ? Ce que dit la science en 2026 | Ponts TI</title>
     <meta name="description" content="Clé publique, clé privée, RSA expliqué pas à pas avec un exemple chiffré. L'IA peut-elle casser RSA ? Où en est l'informatique quantique à la fin de 2026 ? Et ce que cela change pour l'emploi en cybersécurité au Québec.">
-    <meta name="keywords" content="RSA chiffrement expliqué, clé publique clé privée, IA casser RSA, algorithme de Shor, cryptographie post-quantique, qubits RSA-2048, PassGAN mots de passe IA, cybersécurité emploi Québec, reconversion cybersécurité Montréal, Centre canadien pour la cybersécurité CPQ">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html">
@@ -126,14 +123,12 @@
 
     <nav aria-label="Navigation principale">
     <ul>
-        <li><a href="../index.html#apropos">À propos</a></li>
-        <li><a href="../index.html#pourquoi-ponts">Pourquoi « Ponts »</a></li>
-        <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
-        <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
-        <li><a href="../ressources.html">Liens utiles</a></li>
-        <li><a href="../index.html#faq">Questions</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
+            <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
+            <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../index.html#apropos">À propos</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
 </nav>
 
     <main id="main" class="container">
@@ -156,21 +151,7 @@
                 <span class="read-time">11 min</span>
             </div>
 
-            <div class="share-buttons">
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html" target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager sur LinkedIn">
-                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="mailto:?subject=Article Ponts TI - L'IA peut-elle casser RSA ?&body=Je te partage cet article : https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html" class="share-btn share-email" aria-label="Partager par courriel">
-                    <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
-                    Courriel
-                </a>
-            </div>
 
-            <img src="../images/ia-chiffrement-rsa.svg"
-                 alt="Illustration : un cadenas RSA-2048 entre l'intelligence artificielle, bloquée, et l'informatique quantique, avec une clé publique et une clé privée"
-                 class="article-hero-img svg-hero" loading="eager" decoding="async" width="800" height="420">
-            <p class="article-img-credit">Illustration : Ponts TI</p>
 
             <div class="article-full">
 
@@ -187,6 +168,10 @@
                     <strong>Réponse courte : non.</strong> En décembre 2026, aucune publication sérieuse ne montre
                     qu'une IA sait retrouver une clé privée RSA. La vraie menace pour RSA, c'est l'ordinateur quantique.
                 </p>
+            <img src="../images/ia-chiffrement-rsa.svg"
+                 alt="Illustration : un cadenas RSA-2048 entre l'intelligence artificielle, bloquée, et l'informatique quantique, avec une clé publique et une clé privée"
+                 class="article-hero-img svg-hero" loading="eager" decoding="async" width="800" height="420">
+            <p class="article-img-credit">Illustration : Ponts TI</p>
 
                 <p>
                     L'IA change surtout la sécurité ailleurs : des courriels frauduleux plus crédibles,
@@ -593,6 +578,20 @@
                     <p>Écrivez-moi. Je serai heureux d'échanger sur votre parcours. Je lis tous les messages.</p>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question%20-%20Cybers%C3%A9curit%C3%A9%20-%20Ponts%20TI">goutas.hilal@gmail.com</a></p>
                 </div>
+            </div>
+
+            <div class="share-end">
+                <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
+                <div class="share-buttons">
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html" target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager sur LinkedIn">
+                                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="mailto:?subject=Article Ponts TI - L'IA peut-elle casser RSA ?&body=Je te partage cet article : https://pontsti.github.io/articles/ia-casser-chiffrement-rsa.html" class="share-btn share-email" aria-label="Partager par courriel">
+                                <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                                Courriel
+                            </a>
+                        </div>
             </div>
 
             <div class="related-box">
