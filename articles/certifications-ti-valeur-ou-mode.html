@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,7 +37,7 @@
       "headline": "Certifications TI : vraie valeur ou effet de mode ?",
       "url": "https://pontsti.github.io/articles/certifications-ti-valeur-ou-mode.html",
       "datePublished": "2026-03-21",
-      "dateModified": "2026-03-21",
+      "dateModified": "2026-12-09",
       "author": {
         "@type": "Person",
         "name": "Hilal Goutas",
@@ -117,205 +119,163 @@
             <h1>Certifications TI : vraie valeur ou effet de mode ?</h1>
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
-                <time datetime="2026-03">Mars 2026</time>
-                <span class="read-time">7 min</span>
+                <time datetime="2026-12-09">Mis à jour le 9 décembre 2026</time>
+                <span class="read-time">5 min</span>
             </div>
             <div class="article-full">
                 <p>
-                    AWS, Azure, GCP, CISSP, PMP, Scrum Master &mdash; la liste des certifications disponibles
-                    s'allonge chaque ann&eacute;e. Et avec elle, une question revient souvent dans mes &eacute;changes
-                    avec des personnes qui cherchent un emploi TI au Qu&eacute;bec :
-                    <strong>est-ce que &ccedil;a vaut vraiment la peine ?</strong>
+                    « Est-ce que je devrais passer une certification ? » C'est une des questions
+                    qu'on me pose le plus souvent. La personne hésite. L'examen coûte cher,
+                    la préparation prend des semaines, et elle ne sait pas si ça l'aidera vraiment.
                 </p>
                 <p>
-                    C'est une question honn&ecirc;te. Je vais essayer d'y r&eacute;pondre honn&ecirc;tement &mdash;
-                    sans rien vendre, et sans non plus tout rejeter.
+                    Je ne vends aucune certification. Voici ce que disent les données,
+                    ce que j'observe, et comment décider selon votre situation.
                 </p>
-                <h2>Ce qu'une certification apporte r&eacute;ellement</h2>
+
+                <h2>Une certification, c'est quoi exactement ?</h2>
                 <p>
-                    Les certifications ne sont pas inutiles. Elles ont un r&ocirc;le pr&eacute;cis &mdash;
-                    &agrave; condition de comprendre lequel.
-                </p>
-                <ul class="feature-list">
-                    <li>
-                        <strong>Un signal lisible pour les recruteurs.</strong> Un recruteur parcourt souvent un CV tr&egrave;s rapidement avant de d&eacute;cider
-                        s'il le lit en d&eacute;tail. Une certification
-                        reconnue comme AWS Solutions Architect ou CISSP agit comme un filtre rapide.
-                        Ce n'est pas une preuve de comp&eacute;tence &mdash; c'est un signal de cr&eacute;dibilit&eacute; initiale.
-                    </li>
-                    <li>
-                        <strong>Un cadre d'apprentissage structur&eacute;.</strong> Pr&eacute;parer une certification oblige
-                        &agrave; couvrir un domaine de fa&ccedil;on syst&eacute;matique. En cybers&eacute;curit&eacute; ou en infonuagique,
-                        cela peut combler des lacunes que l'exp&eacute;rience quotidienne ne couvre pas toujours.
-                    </li>
-                    <li>
-                        <strong>Un avantage dans les secteurs r&eacute;glement&eacute;s.</strong> Banque, assurances,
-                        sant&eacute;, secteur public qu&eacute;b&eacute;cois &mdash; ces environnements valorisent formellement les
-                        certifications. Dans certains appels d'offres gouvernementaux, elles sont m&ecirc;me
-                        requises contractuellement.
-                    </li>
-                    <li>
-                        <strong>Un acc&eacute;l&eacute;rateur dans une reconversion.</strong> Pour quelqu'un qui n'a pas
-                        encore d'exp&eacute;rience canadienne, une certification r&eacute;cente peut compenser partiellement
-                        l'absence de r&eacute;f&eacute;rences locales &mdash; surtout en infonuagique et en cybers&eacute;curit&eacute;.
-                    </li>
-                </ul>
-                <h2>Ce que je questionne</h2>
-                <div class="warning-box">
-                    <p>
-                        <strong>Une certification ne mesure pas la capacit&eacute; &agrave; r&eacute;soudre un probl&egrave;me r&eacute;el
-                        en production.</strong> Elle mesure la capacit&eacute; &agrave; r&eacute;ussir un examen. Ce n'est pas
-                        la m&ecirc;me chose &mdash; et sur le terrain, cette diff&eacute;rence se voit rapidement.
-                    </p>
-                </div>
-                <p>
-                    Certaines certifications s'obtiennent apr&egrave;s quelques semaines de bachotage intensif,
-                    sans avoir jamais manipul&eacute; le produit en conditions r&eacute;elles. Les professionnels qui
-                    recrutent le savent. Ils testent concr&egrave;tement pendant l'entrevue.
+                    C'est un examen organisé par une entreprise ou un organisme. Par exemple,
+                    Amazon pour AWS, Microsoft pour Azure, ou l'organisme ISC2 pour la sécurité.
+                    Si vous réussissez, vous recevez un titre qui dit : « cette personne connaît ce sujet ».
                 </p>
                 <p>
-                    Il y a aussi un risque que j'observe dans le secteur : <strong>filtrer uniquement
-                    sur les certifications risque d'&eacute;carter des profils atypiques</strong> &mdash; autodidactes,
-                    personnes en reconversion, parcours internationaux &mdash; qui apportent souvent
-                    la diversit&eacute; de pens&eacute;e dont les &eacute;quipes ont besoin.
+                    Une certification n'est pas un diplôme. Elle porte sur un sujet précis,
+                    et beaucoup doivent être renouvelées après quelques années.
                 </p>
-                <div class="info-box">
-                    <h3>Ce que la recherche dit</h3>
-                    <p>
-                        Les travaux de Daniel Kahneman sur les biais cognitifs montrent que les recruteurs
-                        ont tendance &agrave; valoriser les signaux familiers. Les certifications standardis&eacute;es
-                        peuvent renforcer ce biais &mdash; au d&eacute;triment de candidats comp&eacute;tents mais atypiques.
-                    </p>
-                </div>
-                <h2>Valeur par certification &mdash; march&eacute; qu&eacute;b&eacute;cois (2025-2026)</h2>
+
+                <h2>Est-ce que les employeurs y font attention ?</h2>
                 <p>
-                    Toutes les certifications ne se valent pas. Voici une lecture bas&eacute;e sur les offres
-                    d'emploi TI publi&eacute;es au Qu&eacute;bec (Jobillico, LinkedIn, Guichet-Emplois) :
+                    Oui, surtout en cybersécurité. En 2025, l'ISC2 a interrogé 929 gestionnaires
+                    qui recrutent en cybersécurité, dans six pays dont le Canada.
+                    89 % d'entre eux se disaient prêts à considérer un débutant
+                    qui a seulement une certification de premier niveau.
+                    Presque autant (90 %) considéreraient quelqu'un qui a seulement de l'expérience en informatique.
                 </p>
-                <div style="overflow-x: auto;">
-                    <table class="cert-table" aria-label="Valeur comparative des certifications TI sur le marché québécois 2025-2026">
+                <p>
+                    Autrement dit, une certification peut ouvrir une porte, comme l'expérience.
+                    Mais ces chiffres viennent d'un organisme qui délivre lui-même des certifications.
+                    Ils portent sur la cybersécurité seulement, et pas spécifiquement sur le Québec.
+                    Je n'ai pas trouvé de donnée officielle québécoise sur ce sujet.
+                </p>
+
+                <h2>Qu'est-ce qu'une certification ne prouve pas ?</h2>
+                <p>
+                    Une certification prouve que vous avez réussi un examen.
+                    Elle ne prouve pas que vous savez régler un vrai problème, sous pression,
+                    dans un système que vous ne connaissez pas.
+                </p>
+                <p>
+                    C'est ce que j'observe : en entrevue, les équipes techniques posent des questions concrètes.
+                    Quelqu'un qui a appris par cœur pour l'examen a souvent du mal à y répondre.
+                    J'ai travaillé 13 ans en TI à Montréal. J'ai vu des personnes certifiées
+                    avoir de la difficulté en entrevue technique, et des autodidactes sans certification
+                    convaincre une équipe par leur façon de raisonner.
+                </p>
+
+                <h2>Combien ça coûte ?</h2>
+                <p>
+                    Voici le prix de l'examen seulement, sans la formation. Si vous échouez,
+                    il faut en général payer de nouveau pour repasser l'examen.
+                </p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Prix et conditions de quelques certifications">
+                    <table class="cert-table">
+                        <caption class="sr-only">Prix de l'examen et expérience demandée pour quelques certifications, décembre 2026</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Certification</th>
-                                <th scope="col">Valeur march&eacute; QC</th>
-                                <th scope="col">Contexte recommand&eacute;</th>
+                                <th scope="col">Prix de l'examen</th>
+                                <th scope="col">Expérience demandée</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>AWS Solutions Architect / Developer</strong></td>
-                                <td><span class="cert-badge high">&Eacute;lev&eacute;e</span></td>
-                                <td>Infonuagique, PME tech, migration cloud</td>
+                                <td><strong>AWS, niveau de base</strong> (<span lang="en">Cloud Practitioner</span>)</td>
+                                <td>100 $ US</td>
+                                <td>Aucune</td>
                             </tr>
                             <tr>
-                                <td><strong>Azure AZ-104 / AZ-305</strong></td>
-                                <td><span class="cert-badge high">&Eacute;lev&eacute;e</span></td>
-                                <td>Environnements Microsoft, secteur public, grandes entreprises</td>
+                                <td><strong>AWS, niveau intermédiaire</strong> (<span lang="en">Associate</span>)</td>
+                                <td>150 $ US</td>
+                                <td>Aucune obligatoire</td>
                             </tr>
                             <tr>
-                                <td><strong>CISSP / CompTIA Security+</strong></td>
-                                <td><span class="cert-badge high">&Eacute;lev&eacute;e</span></td>
-                                <td>Cybers&eacute;curit&eacute;, secteurs r&eacute;glement&eacute;s (banque, sant&eacute;, d&eacute;fense)</td>
+                                <td><strong>Microsoft Azure</strong> (AZ-900, AZ-104…)</td>
+                                <td>Selon le pays : voir la page de l'examen</td>
+                                <td>Aucune obligatoire</td>
                             </tr>
                             <tr>
-                                <td><strong>CKA / CKAD (Kubernetes)</strong></td>
-                                <td><span class="cert-badge high">&Eacute;lev&eacute;e</span></td>
-                                <td>DevOps, conteneurisation, infrastructure cloud-native</td>
+                                <td><strong>CompTIA Security+</strong></td>
+                                <td>439 $ US depuis juin 2026</td>
+                                <td>Aucune obligatoire</td>
                             </tr>
                             <tr>
-                                <td><strong>AZ-900 (Azure Fondamentaux)</strong></td>
-                                <td><span class="cert-badge medium">Entr&eacute;e</span></td>
-                                <td>Premier pas &mdash; utile pour d&eacute;butants en cloud et reconversion</td>
-                            </tr>
-                            <tr>
-                                <td><strong>PMP (Project Management)</strong></td>
-                                <td><span class="cert-badge medium">Moyenne</span></td>
-                                <td>Gestion de projets TI, grandes organisations, secteur public</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Scrum Master / SAFe</strong></td>
-                                <td><span class="cert-badge context">Contextuelle</span></td>
-                                <td>Valeur variable selon la maturit&eacute; Agile de l'organisation</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Google Cloud (GCP)</strong></td>
-                                <td><span class="cert-badge medium">Moyenne</span></td>
-                                <td>IA / ML, donn&eacute;es &mdash; moins r&eacute;pandu qu'AWS/Azure au Qu&eacute;bec</td>
+                                <td><strong>CISSP</strong> (sécurité, niveau avancé)</td>
+                                <td>749 $ US</td>
+                                <td>5 ans d'expérience en sécurité</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <p style="font-size: var(--text-sm); color: var(--text-muted);">
-                    Sources : Jobillico, LinkedIn Jobs, Guichet-Emplois Canada &mdash; analyse des offres TI Qu&eacute;bec, 2025-2026.
-                </p>
-                <h2>Ce que je crois</h2>
                 <p>
-                    J'ai travaill&eacute; en TI &agrave; Montr&eacute;al pendant 13 ans. J'ai vu des profils certifi&eacute;s peiner
-                    en entrevue technique. Et j'ai vu des autodidactes sans certifications impressionner
-                    des &eacute;quipes enti&egrave;res par leur fa&ccedil;on de raisonner.
+                    Le CISSP n'est pas fait pour les débutants. Sans les 5 ans d'expérience,
+                    vous pouvez passer l'examen, mais vous recevez seulement un titre d'« associé »
+                    en attendant d'avoir l'expérience.
                 </p>
-                <div class="quote-box">
-                    Les fondamentaux durent. Les cadriciels passent.
-                    Un ing&eacute;nieur qui comprend profond&eacute;ment les syst&egrave;mes distribu&eacute;s
-                    s'adaptera &agrave; AWS, Azure ou GCP. L'inverse n'est pas toujours vrai.
-                </div>
-                <p>
-                    Ce que je vois comme durable : la capacit&eacute; &agrave; lire une architecture, &agrave; d&eacute;composer
-                    un probl&egrave;me, &agrave; communiquer clairement avec une &eacute;quipe technique et non-technique.
-                    Ces comp&eacute;tences-l&agrave; ne p&eacute;riment pas.
-                </p>
-                <h2>Certifications : selon votre situation</h2>
-                <p>Ce n'est pas un choix binaire. Voici comment j'y r&eacute;fl&eacute;chirais :</p>
+
+                <h2>Alors, est-ce que ça vaut la peine pour vous ?</h2>
+                <p>Ça dépend de votre situation. Voici comment j'y réfléchirais.</p>
                 <ul class="feature-list">
                     <li>
-                        <strong>Vous cherchez un premier emploi TI sans exp&eacute;rience canadienne.</strong>
-                        Une certification en infonuagique (AWS, AZ-104) ou en cybers&eacute;curit&eacute; (CompTIA
-                        Security+) peut vous aider &agrave; franchir le premier filtre de pr&eacute;s&eacute;lection.
-                        C'est une d&eacute;cision tactique, pas une fin en soi.
+                        <strong>Vous cherchez un premier emploi en TI au Québec.</strong>
+                        Une certification de base en infonuagique (le « cloud ») ou en sécurité
+                        peut aider votre CV à passer le premier tri. Voyez-la comme un outil, pas comme un but.
                     </li>
                     <li>
-                        <strong>Vous &ecirc;tes d&eacute;j&agrave; en poste et voulez progresser.</strong>
-                        &Eacute;valuez d'abord ce que le march&eacute; que vous ciblez valorise vraiment.
-                        Une certification n'a de sens que si elle est align&eacute;e avec votre direction
-                        professionnelle r&eacute;elle.
+                        <strong>Vous avez déjà un emploi et voulez progresser.</strong>
+                        Regardez d'abord les offres d'emploi du poste que vous visez.
+                        Si la certification y revient souvent, elle peut valoir l'effort. Sinon, attendez.
                     </li>
                     <li>
-                        <strong>Votre budget est limit&eacute;.</strong> Les examens co&ucirc;tent 300 &agrave; 700 $ USD,
-                        plus la pr&eacute;paration. Il existe des alternatives s&eacute;rieuses : un portfolio GitHub
-                        document&eacute;, des contributions open source, des formations gratuites sur Coursera
-                        ou edX. Ces preuves de comp&eacute;tence valent souvent autant aux yeux des bons recruteurs.
+                        <strong>Votre budget est serré.</strong>
+                        Commencez par les formations gratuites, comme
+                        <a href="https://learn.microsoft.com/fr-ca/training/" target="_blank" rel="noopener">Microsoft Learn</a>.
+                        Un projet personnel bien expliqué sur GitHub montre aussi ce que vous savez faire, sans frais.
                     </li>
                     <li>
-                        <strong>Votre parcours est atypique ou international.</strong> Une certification
-                        ne remplacera pas votre histoire. Ce qui compte, c'est comment vous racontez
-                        votre trajectoire &mdash; et ce que vous &ecirc;tes capable de d&eacute;montrer concr&egrave;tement.
+                        <strong>Vous avez un parcours atypique ou international.</strong>
+                        Une certification ne remplace pas votre histoire.
+                        Ce qui compte, c'est d'expliquer clairement votre parcours et ce que vous savez faire.
                     </li>
                 </ul>
-                <h2>L'alternative qu'on oublie souvent</h2>
+
+                <h2>Et un portfolio, ça sert à quoi ?</h2>
                 <p>
-                    En pr&eacute;parant cet article, je me suis rappel&eacute; une conversation. Quelqu'un avait
-                    pass&eacute; trois certifications en six mois &mdash; et peinait &agrave; d&eacute;crocher un entretien.
-                    Quelqu'un d'autre, sans aucune certification mais avec un portfolio GitHub soign&eacute;
-                    et une fa&ccedil;on claire de parler de ses projets, a obtenu un poste en moins de deux mois.
+                    En préparant cet article, je me suis rappelé une conversation.
+                    Une personne avait passé trois certifications en six mois, et n'obtenait pas d'entrevue.
+                    Une autre n'avait aucune certification, mais un portfolio GitHub soigné
+                    et une façon claire de parler de ses projets. Elle a trouvé un poste en moins de deux mois.
                 </p>
                 <p>
-                    Ce n'est pas une r&egrave;gle universelle. Mais &ccedil;a rappelle que les certifications
-                    sont un outil parmi d'autres &mdash; pas une garantie.
+                    Ce n'est pas une règle. Mais un projet personnel avec des explications claires
+                    montre comment vous pensez, pas seulement ce que vous avez mémorisé.
                 </p>
-                <div class="info-box">
-                    <h3>Ce qu'un bon portfolio d&eacute;montre</h3>
-                    <p>
-                        Un projet personnel avec un README clair, des choix d'architecture expliqu&eacute;s
-                        et du code lisible montre <strong>comment vous pensez</strong> &mdash; pas seulement
-                        ce que vous avez m&eacute;moris&eacute;. C'est une preuve de comp&eacute;tence op&eacute;rationnelle que
-                        les recruteurs techniques reconnaissent imm&eacute;diatement.
-                    </p>
-                </div>
+
                 <div class="cta-box">
                     <h3>Une question sur les certifications ou votre parcours ?</h3>
                     <p>Je lis chaque message et j'y r&eacute;ponds d&egrave;s que je le peux.</p>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Certifications TI - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
+
+                <h2>Mes sources</h2>
+                <p>Vérifiées le 9 décembre 2026.</p>
+                <ul class="feature-list">
+                    <li>Employeurs en cybersécurité : ISC2, <a href="https://www.isc2.org/Insights/2025/06/ISC2-Research-Organizations-Must-Amend-Early-Career-Hiring-Practices" target="_blank" rel="noopener" lang="en">2025 Cybersecurity Hiring Trends Report</a>, 11 juin 2025 (929 gestionnaires, 6 pays dont le Canada).</li>
+                    <li>Prix AWS : Amazon Web Services, <a href="https://aws.amazon.com/certification/policies/before-testing/" target="_blank" rel="noopener">politique des examens</a>, consulté le 9 décembre 2026.</li>
+                    <li>Prix Microsoft : <a href="https://learn.microsoft.com/fr-ca/credentials/certifications/azure-administrator/" target="_blank" rel="noopener">page de l'examen AZ-104</a> (prix selon le pays).</li>
+                    <li>CISSP, prix et expérience : ISC2, <a href="https://www.isc2.org/landing/cissp-one-constant" target="_blank" rel="noopener">page CISSP</a> ; prix rapporté par CSO Online.</li>
+                    <li>Security+ : prix rapporté par HackerDNA (source non officielle), qui cite la boutique CompTIA après la hausse du 1<sup>er</sup> juin 2026. Vérifiez le prix canadien sur <a href="https://www.comptia.org/" target="_blank" rel="noopener">comptia.org</a>.</li>
+                </ul>
             </div>
             <div class="share-end">
                 <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
