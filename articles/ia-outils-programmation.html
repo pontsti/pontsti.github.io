@@ -13,7 +13,7 @@
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>L'IA pour programmer : Java et analyse de logs | Ponts TI</title>
-    <meta name="description" content="Utiliser les assistants d'IA pour programmer : Copilot, Claude et Cursor, cas pratiques en Java, analyse de journaux et limites à connaître.">
+    <meta name="description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/ia-outils-programmation.html">
@@ -31,14 +31,14 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pontsti.github.io/articles/ia-outils-programmation.html">
     <meta property="og:title" content="L'IA pour programmer : Java et analyse de logs | Ponts TI">
-    <meta property="og:description" content="Utiliser les assistants d'IA pour programmer : Copilot, Claude et Cursor, cas pratiques en Java, analyse de journaux et limites à connaître.">
+    <meta property="og:description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
     <meta property="og:image" content="https://pontsti.github.io/og-image.png">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="L'IA pour programmer : Java et analyse de logs | Ponts TI">
-    <meta name="twitter:description" content="Utiliser les assistants d'IA pour programmer : Copilot, Claude et Cursor, cas pratiques en Java, analyse de journaux et limites à connaître.">
+    <meta name="twitter:description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
     
     <meta name="theme-color" content="#0d1b2a">
     
@@ -48,7 +48,7 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "L'IA en TI : outils de programmation, Java et analyse de logs",
-      "description": "Guide pratique sur l'IA appliquée au développement : GitHub Copilot, Claude, Cursor. Cas pratiques Java, analyse de logs avec IA, limites à connaître. Par un professionnel TI à Montréal.",
+      "description": "L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.",
       "image": "https://pontsti.github.io/og-image.png",
       "author": {
         "@type": "Person",
@@ -60,7 +60,7 @@
         "name": "Hilal Goutas"
       },
       "datePublished": "2026-01-14",
-      "dateModified": "2026-01-14",
+      "dateModified": "2026-12-11",
       "url": "https://pontsti.github.io/articles/ia-outils-programmation.html",
       "inLanguage": "fr-CA"
     }
@@ -127,170 +127,148 @@
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
                 <time datetime="2026-01">Janvier 2026</time>
-                <span class="read-time">8 min</span>
+                <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                <span class="read-time">5 min</span>
             </div>
+
+            
             
             
             
             <div class="article-full">
                 <p>
-                    L'intelligence artificielle transforme notre métier de développeur. GitHub Copilot, Claude, 
-                    Cursor, Cody — ces outils ne sont plus des gadgets, mais des assistants quotidiens. 
+                    L'intelligence artificielle transforme notre métier de développeur. GitHub Copilot, Claude, Cursor :
+                    ces outils ne sont plus des gadgets, mais des assistants quotidiens.
                     Voici mon expérience après plus d'un an d'utilisation.
                 </p>
-
-                <h2>Les outils IA pour le développement</h2>
-                
                 <p>
-                    Les assistants de code IA ont beaucoup évolué. Ils transforment la façon dont on développe. 
-                    Je les utilise quotidiennement.
+                    Au programme : les outils, ce qu'ils font bien en Java et pour lire des journaux d'événements (les logs),
+                    leurs limites réelles, et la façon dont je les utilise.
                 </p>
 
-                <h3>Principaux outils disponibles</h3>
-                
+                <h2>Quels outils existent&nbsp;?</h2>
+                <p>
+                    Ces outils évoluent très vite : noms, prix et fonctions changent plusieurs fois par année.
+                    Voici les principaux, en décembre 2026 :
+                </p>
                 <ul class="feature-list">
-                    <li><strong>GitHub Copilot</strong> — Intégration dans VS Code et les EDI JetBrains. Bon pour l'autocomplétion contextuelle.</li>
-                    <li><strong>Claude (Anthropic)</strong> — Conversations sur l'architecture, revue de code, explication de concepts.</li>
-                    <li><strong>Cursor</strong> — EDI basé sur VS Code avec IA intégrée. Utile pour le remaniement de code.</li>
-                    <li><strong>Cody (Sourcegraph)</strong> — Efficace pour naviguer dans de grandes bases de code.</li>
-                    <li><strong>Amazon CodeWhisperer</strong> — Optimisé pour les services AWS.</li>
+                    <li><strong>GitHub Copilot</strong> : intégré à VS Code et aux environnements JetBrains. Bon pour compléter le code pendant qu'on tape.</li>
+                    <li><strong>Claude (Anthropic)</strong> : utile pour discuter d'architecture, relire du code, expliquer un concept. Il existe aussi en version « agent » dans le terminal (Claude Code).</li>
+                    <li><strong>Cursor</strong> : un éditeur basé sur VS Code, avec l'IA intégrée. Utile pour remanier du code sur plusieurs fichiers.</li>
+                    <li><strong>Amazon Q Developer</strong> : l'ancien CodeWhisperer, renommé en avril 2024, pensé pour les services AWS.</li>
                 </ul>
-
-                <h2>L'IA et Java : cas pratiques</h2>
-                
                 <p>
-                    Java reste un des langages les plus utilisés en entreprise au Québec. 
-                    Voici comment l'IA peut aider concrètement dans les projets Java.
+                    Je les utilise tous les jours. Mais je ne suis pas le seul à garder un œil critique : selon l'enquête mondiale
+                    de Stack Overflow (2025), 84 % des développeurs utilisent ces outils ou comptent le faire, et 46 % ne font pas confiance
+                    à l'exactitude de ce qu'ils produisent.
                 </p>
 
-                <h3>Génération de code répétitif</h3>
-                
+                <h2>Qu'est-ce que l'IA fait bien en Java&nbsp;?</h2>
                 <p>
-                    Java est connu pour sa verbosité. Les accesseurs, mutateurs, constructeurs, 
-                    patrons Builder... L'IA génère ce code répétitif rapidement. Un commentaire 
-                    comme <code>// Créer une classe Utilisateur avec nom, courriel et validation</code> 
-                    produit une classe complète en quelques secondes.
+                    Java reste très utilisé en entreprise au Québec. Voici où l'IA m'aide concrètement.
+                </p>
+                <h3>Le code répétitif</h3>
+                <p>
+                    Java est verbeux : accesseurs, constructeurs, patron Builder… L'IA génère ce code vite.
+                    Un commentaire comme <code>// Créer une classe Utilisateur avec nom, courriel et validation</code>
+                    produit une classe complète en quelques secondes. Il faut quand même la relire.
+                </p>
+                <h3>Les tests unitaires</h3>
+                <p>
+                    L'IA peut proposer des tests JUnit ou Mockito à partir d'une classe, et suggérer des cas limites.
+                    Mais elle a tendance à tester ce que le code fait, pas ce qu'il <em>devrait</em> faire.
+                    Vérifiez que chaque assertion correspond à une vraie règle métier.
+                </p>
+                <h3>La migration et le remaniement</h3>
+                <p>
+                    Passer de Java 8 à Java 17 ou 21&nbsp;? L'IA repère les façons de faire dépassées et propose des versions modernisées.
+                    C'est un bon point de départ, à valider avec les tests existants.
                 </p>
 
-                <h3>Tests unitaires</h3>
-                
+                <h2>Peut-on confier l'analyse de logs à l'IA&nbsp;?</h2>
                 <p>
-                    L'IA peut générer des tests JUnit, Mockito, ou TestNG à partir de vos classes. 
-                    Elle identifie les cas limites et propose des scénarios de test. 
-                    Il faut toutefois valider la pertinence des assertions générées.
+                    En partie. Lire des journaux d'événements prend du temps, et l'IA peut accélérer ce travail :
                 </p>
-
-                <h3>Migration et remaniement</h3>
-                
-                <p>
-                    Migrer de Java 8 à Java 17+ ? L'IA peut identifier les modèles obsolètes 
-                    et proposer des versions modernisées du code.
-                </p>
-
-                <h2>Analyse de logs avec l'IA</h2>
-                
-                <p>
-                    L'analyse de logs est une tâche chronophage mais importante. L'IA peut 
-                    aider à traiter cette tâche plus efficacement.
-                </p>
-
-                <h3>Ce que l'IA peut faire</h3>
-                
                 <ul class="feature-list">
-                    <li><strong>Identifier les modèles d'erreurs</strong> — L'IA repère les exceptions récurrentes et suggère des causes probables.</li>
-                    <li><strong>Corréler les événements</strong> — Elle peut lier des logs de différents services pour retracer un problème.</li>
-                    <li><strong>Résumer des fichiers volumineux</strong> — Transformer des milliers de lignes en résumé actionnable.</li>
-                    <li><strong>Générer des requêtes</strong> — Créer des requêtes Splunk, ELK, ou Datadog à partir d'une description.</li>
+                    <li><strong>Repérer les erreurs qui reviennent</strong> et proposer des causes probables.</li>
+                    <li><strong>Relier des événements</strong> venant de plusieurs services pour retracer un problème.</li>
+                    <li><strong>Résumer</strong> des milliers de lignes en quelques points.</li>
+                    <li><strong>Écrire des requêtes</strong> pour Splunk, ELK ou Datadog à partir d'une description.</li>
                 </ul>
-
-                <h3>Exemple concret</h3>
-                
+                <h3>Un exemple</h3>
                 <p>
-                    Un fichier de log de 50 000 lignes après un incident en production. 
-                    Au lieu de le parcourir manuellement, on peut demander à l'IA : 
-                    « Quelles sont les erreurs critiques et quelle est la séquence 
-                    d'événements qui a mené à l'échec ? »
+                    Un fichier de 50 000 lignes après un incident en production. Au lieu de tout parcourir, on peut demander :
+                    « Quelles sont les erreurs critiques, et dans quel ordre se sont produits les événements qui ont mené à l'échec ? »
+                    L'IA repère les <code>ERROR</code> et <code>FATAL</code>, les classe dans le temps et propose une hypothèse.
+                    On passe de plusieurs heures de lecture à un travail de vérification.
+                </p>
+                <div class="warning-box">
+                    <p>
+                        <strong>Attention aux données personnelles.</strong> Les logs contiennent souvent des noms, des courriels,
+                        des adresses IP ou des numéros de client. Au Québec, la protection des renseignements personnels est encadrée par la loi.
+                        Avant de coller un log dans un outil d'IA, vérifiez les règles de votre employeur, et masquez ce qui identifie une personne.
+                    </p>
+                </div>
+
+                <h2>Quelles sont les limites à connaître&nbsp;?</h2>
+                <p>
+                    <strong>La perte de contexte.</strong> Vous passez du temps à expliquer votre architecture. L'IA semble comprendre.
+                    Puis, quelques échanges plus tard, elle propose une solution qui ignore ce que vous avez dit.
+                </p>
+                <p>
+                    <strong>Le volume.</strong> L'IA produit beaucoup, parfois trop. Tout doit être relu, validé, testé.
+                    Le temps gagné à générer peut se perdre à vérifier. Une étude de l'organisme METR (2025) l'illustre :
+                    16 développeurs expérimentés, sur leurs propres projets, ont mis 19 % plus de temps avec les outils d'IA de début 2025,
+                    alors qu'ils pensaient avoir gagné environ 20 %. C'est une seule étude, sur un contexte précis, mais elle invite à mesurer plutôt qu'à supposer.
+                </p>
+                <p>
+                    <strong>La confiance excessive.</strong> L'IA présente ses erreurs avec la même assurance que ses bonnes réponses.
+                    Sans vigilance, les erreurs passent et se propagent.
+                </p>
+                <p>
+                    <strong>Les inventions.</strong> L'IA peut inventer des méthodes qui n'existent pas, ou même des bibliothèques.
+                    Une étude présentée à la conférence USENIX Security (2025) a analysé 576 000 extraits de code générés :
+                    en moyenne, au moins 5,2 % des paquets proposés par les modèles commerciaux n'existaient pas, et 21,7 % pour les modèles ouverts.
+                    Le risque est réel : un pirate peut publier un paquet malveillant sous un nom que l'IA invente souvent.
+                    Vérifiez toujours qu'une dépendance existe, et qu'elle est connue, avant de l'installer.
                 </p>
 
+                <h2>Comment je les utilise&nbsp;?</h2>
                 <p>
-                    L'IA identifie les <code>ERROR</code> et <code>FATAL</code>, les ordonne 
-                    chronologiquement, et propose une hypothèse sur la cause. 
-                    On passe de heures d'analyse à quelques minutes de validation.
+                    J'utilise l'IA pour des tâches ciblées : code répétitif, tests unitaires, remaniement, documentation, analyse de logs.
+                    Pour les problèmes complexes, je découpe en petites étapes.
                 </p>
-
-                <h2>Autres outils utiles pour le développement</h2>
-                
-                <h3>Environnements de développement intégrés</h3>
-                
+                <p>
+                    Ces outils vont continuer à s'améliorer. Les maîtriser devient une compétence professionnelle utile.
+                    Mais ils restent des assistants : le jugement et la validation, c'est toujours nous.
+                </p>
                 <ul class="feature-list">
-                    <li><strong>IntelliJ IDEA</strong> — EDI de référence pour Java, avec remaniement puissant.</li>
-                    <li><strong>VS Code</strong> — Léger, extensible, bon support multi-langages.</li>
-                    <li><strong>Eclipse</strong> — Toujours utilisé en entreprise pour les projets Java EE.</li>
+                    <li>Je relis chaque ligne avant de l'intégrer, comme si un collègue me l'avait envoyée.</li>
+                    <li>Je fais tourner les tests, et j'en ajoute quand l'IA a touché à une règle métier.</li>
+                    <li>Je vérifie dans la documentation officielle toute méthode ou bibliothèque que je ne connais pas.</li>
+                    <li>Je ne colle pas de données confidentielles dans un outil qui n'est pas approuvé par mon employeur.</li>
                 </ul>
-
-                <h3>Outils de débogage et profiling</h3>
-                
-                <ul class="feature-list">
-                    <li><strong>VisualVM</strong> — Analyse de la JVM, détection des fuites mémoire.</li>
-                    <li><strong>JProfiler</strong> — Profiling avancé pour applications Java.</li>
-                </ul>
-
-                <h3>Gestion de versions et CI/CD</h3>
-                
-                <ul class="feature-list">
-                    <li><strong>Git</strong> — Incontournable. Branches, rebase, cherry-pick.</li>
-                    <li><strong>Jenkins / GitHub Actions</strong> — Automatisation des builds et déploiements.</li>
-                    <li><strong>SonarQube</strong> — Analyse statique du code.</li>
-                </ul>
-
-                <h2>Les limites à connaître</h2>
-                
-                <p>
-                    <strong>La perte de contexte :</strong> Vous passez du temps à expliquer votre architecture. 
-                    L'IA semble comprendre. Puis, quelques échanges plus tard, elle propose une solution 
-                    qui ignore ce que vous avez dit.
-                </p>
-
-                <p>
-                    <strong>Le volume généré :</strong> L'IA produit du contenu facilement — parfois trop. 
-                    Tout doit être relu, validé, testé. Le temps gagné à la génération peut être perdu 
-                    à la vérification.
-                </p>
-
-                <p>
-                    <strong>La confiance excessive :</strong> L'IA présente ses erreurs avec la même assurance 
-                    que ses bonnes réponses. Sans vigilance, les erreurs passent et se propagent.
-                </p>
-
-                <p>
-                    <strong>Les hallucinations :</strong> L'IA peut inventer des méthodes qui n'existent pas 
-                    ou des syntaxes incorrectes. Toujours vérifier dans la documentation officielle.
-                </p>
-
-                <h2>Mon approche</h2>
-                
-                <p>
-                    J'utilise l'IA pour des tâches ciblées : génération de code répétitif, 
-                    tests unitaires, remaniement, documentation, analyse de logs. Pour les problèmes 
-                    complexes, je découpe en petites étapes.
-                </p>
-                
-                <p>
-                    Ces outils vont continuer à s'améliorer. Les maîtriser devient une compétence 
-                    professionnelle utile. Mais ils restent des assistants — le jugement et la 
-                    validation, c'est toujours nous.
-                </p>
 
                 <div class="quote-box">
-                    L'IA amplifie vos compétences, elle ne les remplace pas. Un développeur débutant 
+                    L'IA amplifie vos compétences, elle ne les remplace pas. Un développeur débutant
                     avec l'IA reste débutant. Un développeur expérimenté avec l'IA devient plus productif.
                 </div>
 
                 <div class="cta-box">
-                    <h3>Des questions sur l'IA en contexte professionnel ?</h3>
+                    <h3>Des questions sur l'IA en contexte professionnel&nbsp;?</h3>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - IA en TI - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
+
+                <h2>Sources</h2>
+                <p>Vérifiées le 11 décembre 2026.</p>
+                <ul class="feature-list">
+                    <li>Stack Overflow — <a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener" lang="en">Developer Survey 2025, section AI</a> ; <a href="https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/" target="_blank" rel="noopener">communiqué</a>, juillet 2025 (enquête mondiale)</li>
+                    <li>METR — Becker, J. et coll., <a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener" lang="en">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a>, juillet 2025</li>
+                    <li>Spracklen, J. et coll. — <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen" target="_blank" rel="noopener" lang="en">We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs</a>, USENIX Security, 2025</li>
+                    <li>Amazon Web Services — <a href="https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-rename.html" target="_blank" rel="noopener" lang="en">Amazon Q Developer rename</a> (30 avril 2024)</li>
+                </ul>
             </div>
+
             
             <div class="share-end">
                 <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
@@ -313,7 +291,7 @@
                 </a>
                 <a href="specialisation-vs-fondamentaux.html" class="related-link">
                     <strong>La course technologique</strong>
-                    <span>Spécialisation vs fondamentaux</span>
+                    <span>Spécialisation ou fondamentaux&nbsp;?</span>
                 </a>
                 <a href="ihm-ergonomie-cognitive.html" class="related-link">
                     <strong>IHM et ergonomie cognitive</strong>

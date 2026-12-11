@@ -50,7 +50,7 @@
       "description": "Comment écrire des cas de test sur un projet inconnu, sans documentation fonctionnelle : s'appuyer sur l'équipe, être honnête sur les lacunes, et en tenir compte dans l'estimation des délais.",
       "url": "https://pontsti.github.io/articles/cas-test-sans-connaissance-fonctionnelle.html",
       "datePublished": "2026-09-05",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-11",
       "author": {
         "@type": "Person",
         "name": "Hilal Goutas"
@@ -125,7 +125,8 @@
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
                 <time datetime="2026-09">Septembre 2026</time>
-                <span class="read-time">4 min</span>
+                <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                <span class="read-time">5 min</span>
             </div>
 
 
@@ -138,7 +139,7 @@
                     tickets épars. Voici, humblement, ma façon d'aborder ça.
                 </p>
 
-                <h2>S'appuyer sur l'équipe plutôt que deviner</h2>
+                <h2>Pourquoi ne pas simplement deviner&nbsp;?</h2>
                 <p>
                     Le réflexe le plus utile reste de poser les bonnes questions aux bonnes personnes — 
                     surtout les développeurs qui connaissent le code, mais aussi les analystes ou les
@@ -146,14 +147,14 @@
                     est risqué : ça peut donner des cas de test qui valident le mauvais comportement.
                 </p>
 
-                <h2>Chercher la documentation existante, même incomplète</h2>
+                <h2>Où chercher l'information qui existe déjà&nbsp;?</h2>
                 <p>
                     Même partielle, même désuète, la documentation qui existe donne des indices précieux :
                     tickets fermés, anciens courriels, notes de réunion, commentaires dans le code. 
                     Ce n'est jamais suffisant en soi, mais ça réduit la part de devinette.
                 </p>
 
-                <h2>Être honnête sur ce qu'on sait — et ce qu'on ne sait pas encore</h2>
+                <h2>Faut-il dire ce qu'on ne sait pas encore&nbsp;?</h2>
                 <p>
                     C'est probablement le point le plus important. Accepter la tâche ne veut pas dire
                     prétendre qu'on a toute l'information. Je préfère le dire clairement à l'équipe : voici
@@ -161,15 +162,22 @@
                     pour être vraiment confiant dans les cas de test que je vais écrire.
                 </p>
 
-                <h2>Le reverse engineering, une aide, pas une solution miracle</h2>
+                <h2>Lire le code suffit-il&nbsp;?</h2>
                 <p>
                     Quand on a des connaissances en code, relire la logique existante peut aider à déduire
-                    le comportement attendu. Mais ce n'est pas toujours possible, ni suffisant : le code
+                    le comportement attendu. C'est ce qu'on appelle la rétro-ingénierie (<span lang="en">reverse engineering</span>).
+                    Mais ce n'est pas toujours possible, ni suffisant : le code
                     montre ce que le système fait, pas nécessairement ce qu'il devrait faire. Une même
                     ligne de code peut cacher un bug qui existe depuis des années.
                 </p>
+                <p>
+                    Il existe un nom pour les tests qui décrivent le comportement actuel d'un système, sans savoir s'il est correct :
+                    les <strong>tests de caractérisation</strong>. L'expression vient de Michael Feathers, dans son livre sur le code existant (2004).
+                    Ils sont utiles pour éviter de casser ce qui marche. Mais il faut les présenter pour ce qu'ils sont :
+                    « voici ce que fait le système aujourd'hui », et non « voici ce qu'il doit faire ».
+                </p>
 
-                <h2>S'appuyer sur les outils IA, avec discipline</h2>
+                <h2>L'IA peut-elle écrire les cas de test à ma place&nbsp;?</h2>
                 <p>
                     Les outils d'intelligence artificielle peuvent aider à générer des cas de test à partir
                     du code existant, d'une description ou d'un ticket. C'est un bon point de départ, surtout
@@ -185,7 +193,7 @@
                     reste humaine — avec l'équipe, si possible.
                 </p>
 
-                <h2>Parler des délais dès le départ</h2>
+                <h2>Comment parler des délais&nbsp;?</h2>
                 <p>
                     Le point qu'on oublie parfois : ce manque de documentation a un coût en temps, et ce
                     coût doit être nommé avant de s'engager sur une estimation. J'accepte la tâche, mais je
@@ -194,6 +202,14 @@
                     d'écrire les cas de test. Une estimation qui ignore cette lacune n'est pas réaliste,
                     et elle finit par créer de la pression inutile plus tard dans le projet.
                 </p>
+                <p>Une formulation simple, à adapter :</p>
+                <div class="info-box">
+                    <p>
+                        « Je peux livrer les cas de test du module X d'ici [date]. Deux règles ne sont pas documentées : [règle A] et [règle B].
+                        J'ai prévu une demi-journée pour les clarifier avec [personne]. Si ce n'est pas possible, je marquerai ces cas
+                        comme “à confirmer”. »
+                    </p>
+                </div>
 
                 <div class="quote-box">
                     Ce n'est pas une méthode parfaite. C'est une réalité du métier qu'on apprend à gérer
@@ -212,6 +228,13 @@
                     <p>Écrivez-moi, j'aime échanger sur ces réalités du métier.</p>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Cas de test sans documentation - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
+
+                <h2>Sources</h2>
+                <p>Vérifiées le 11 décembre 2026. Le reste de l'article décrit ma façon de travailler.</p>
+                <ul class="feature-list">
+                    <li>Feathers, M. — <em lang="en">Working Effectively with Legacy Code</em>, Prentice Hall, 2004 (origine de l'expression « tests de caractérisation »)</li>
+                    <li>ISTQB — <a href="https://glossary.istqb.org/" target="_blank" rel="noopener" lang="en">Glossaire des termes de test</a> (voir « oracle de test » et « test exploratoire »)</li>
+                </ul>
             </div>
 
             <div class="share-end">

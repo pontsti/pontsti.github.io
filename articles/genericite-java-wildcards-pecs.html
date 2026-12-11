@@ -58,7 +58,7 @@
         "url": "https://pontsti.github.io/"
       },
       "datePublished": "2026-05-07",
-      "dateModified": "2026-05-07",
+      "dateModified": "2026-12-11",
       "url": "https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html",
       "inLanguage": "fr-CA",
       "keywords": [
@@ -238,6 +238,7 @@
     <div class="article-meta">
         <span>Par Hilal Goutas</span>
         <time datetime="2026-05">Mai 2026</time>
+        <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
         <span class="read-time">12 min</span>
     </div>
 
@@ -288,7 +289,7 @@ Rapport r = rapports.get(<span class="str">0</span>); <span class="ok">// ✓</s
 
         <div class="info-box">
             <h3>L'apport fondamental</h3>
-            <p>Les génériques déplacent les erreurs de type de l'<strong>exécution</strong> vers la <strong>compilation</strong>. Un bug détecté pendant le développement coûte infiniment moins cher qu'un bug en production.</p>
+            <p>Les génériques déplacent les erreurs de type de l'<strong>exécution</strong> vers la <strong>compilation</strong>. Un bug détecté pendant le développement est bien plus simple à corriger qu'un bug découvert en production.</p>
         </div>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -484,7 +485,7 @@ Facture f = liste.get(<span class="str">0</span>); <span class="err">// ✗ comp
         <h2>5. La règle PECS — la clé pour ne plus jamais hésiter</h2>
 
         <p>
-            Joshua Bloch, dans <em lang="en">Effective Java</em>, a résumé les deux cas en une formule mémnémotechnique (aide-mémoire) : <strong>PECS — <span lang="en">Producer Extends, Consumer Super</span></strong>. La seule question à se poser : est-ce que la collection <em>produit</em> des données (vous lisez dedans) ou les <em>consomme</em> (vous y écrivez) ?
+            Joshua Bloch, dans <em lang="en">Effective Java</em>, a résumé les deux cas en une formule mnémotechnique (un aide-mémoire) : <strong>PECS — <span lang="en">Producer Extends, Consumer Super</span></strong>. La seule question à se poser : est-ce que la collection <em>produit</em> des données (vous lisez dedans) ou les <em>consomme</em> (vous y écrivez) ?
         </p>
 
         <div class="pecs-box">
@@ -586,7 +587,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         <!-- ══════════════════════════════════════════════════════ -->
         <h2>7. Tableau récapitulatif</h2>
 
-        <div style="overflow-x:auto;">
+        <div style="overflow-x:auto;" tabindex="0" role="region" aria-label="Tableau récapitulatif des wildcards">
             <table class="compare-table">
                 <thead>
                     <tr>
@@ -634,7 +635,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         <h2>8. Ce que ça change avec l'IA</h2>
 
         <p>
-            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais dans un contexte métier plus complexe — hiérarchies profondes, génériques imbriqués (<em lang="en">nested generics</em>) — l'IA peut confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. L'erreur est silencieuse : le code compile, mais son comportement est fragile.
+            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais dans un contexte métier plus complexe — hiérarchies profondes, génériques imbriqués (<em lang="en">nested generics</em>) — l'IA peut confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. Et l'erreur ne saute pas aux yeux. Souvent, le code compile quand même, mais la méthode devient trop restrictive : elle refuse des appels qui devraient être permis. On ne s'en rend compte qu'au moment où quelqu'un essaie de l'utiliser avec un autre type.
         </p>
 
         <div class="info-box">
@@ -648,6 +649,14 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         <div class="quote-box">
             PECS n'est pas une règle à mémoriser. C'est une conséquence naturelle du raisonnement du compilateur. Une fois qu'on comprend le pourquoi, la règle vient d'elle-même.
         </div>
+
+        <h2>Sources</h2>
+        <p>Vérifiées le 11 décembre 2026.</p>
+        <ul class="feature-list">
+            <li>Bloch, J. — <em lang="en">Effective Java</em>, 3<sup>e</sup> édition, Addison-Wesley, 2018, item 31 (« <span lang="en">Use bounded wildcards to increase API flexibility</span> »), origine de l'aide-mémoire PECS</li>
+            <li>Oracle — <a href="https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html" target="_blank" rel="noopener" lang="en">The Java Tutorials : Guidelines for Wildcard Use</a></li>
+            <li>Oracle — <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#copy-java.util.List-java.util.List-" target="_blank" rel="noopener">Documentation de <code>Collections.copy</code></a> (signature avec <code>? super T</code> et <code>? extends T</code>)</li>
+        </ul>
 
     </div><!-- /article-full -->
 
@@ -686,7 +695,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         </a>
         <a href="specialisation-vs-fondamentaux.html" class="related-link">
             <strong>La course technologique</strong>
-            <span>Spécialisation vs fondamentaux</span>
+            <span>Spécialisation ou fondamentaux&nbsp;?</span>
         </a>
         <a href="carriere-developpeur-analyste.html" class="related-link">
             <strong>Carrière développeur / analyste</strong>

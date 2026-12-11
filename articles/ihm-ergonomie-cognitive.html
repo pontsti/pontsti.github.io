@@ -13,7 +13,7 @@
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>IHM et ergonomie cognitive pour développeurs | Ponts TI</title>
-    <meta name="description" content="Comment la psychologie cognitive aide à concevoir de meilleures interfaces : charge cognitive, lecture à l'écran et accessibilité, pour les développeurs.">
+    <meta name="description" content="L'interaction humain-machine et l'ergonomie cognitive pour les développeurs : mémoire de travail (environ 4 éléments), lecture en F, loi de Hick, designs trompeurs et accessibilité au Québec.">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html">
@@ -31,14 +31,14 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html">
     <meta property="og:title" content="IHM et ergonomie cognitive pour développeurs | Ponts TI">
-    <meta property="og:description" content="Comment la psychologie cognitive aide à concevoir de meilleures interfaces : charge cognitive, lecture à l'écran et accessibilité, pour les développeurs.">
+    <meta property="og:description" content="L'interaction humain-machine et l'ergonomie cognitive pour les développeurs : mémoire de travail (environ 4 éléments), lecture en F, loi de Hick, designs trompeurs et accessibilité au Québec.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
     <meta property="og:image" content="https://pontsti.github.io/og-image.png">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="IHM et ergonomie cognitive pour développeurs | Ponts TI">
-    <meta name="twitter:description" content="Comment la psychologie cognitive aide à concevoir de meilleures interfaces : charge cognitive, lecture à l'écran et accessibilité, pour les développeurs.">
+    <meta name="twitter:description" content="L'interaction humain-machine et l'ergonomie cognitive pour les développeurs : mémoire de travail (environ 4 éléments), lecture en F, loi de Hick, designs trompeurs et accessibilité au Québec.">
     
     <meta name="theme-color" content="#0d1b2a">
     
@@ -48,7 +48,7 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "IHM et ergonomie cognitive : concevoir pour l'utilisateur",
-      "description": "L'Interaction Homme-Machine et l'ergonomie cognitive appliquées au développement logiciel. Charge cognitive, modèles de lecture, accessibilité. Principes pratiques pour développeurs.",
+      "description": "L'interaction humain-machine et l'ergonomie cognitive pour les développeurs : mémoire de travail (environ 4 éléments), lecture en F, loi de Hick, designs trompeurs et accessibilité au Québec.",
       "image": "https://pontsti.github.io/og-image.png",
       "author": {
         "@type": "Person",
@@ -60,7 +60,7 @@
         "name": "Hilal Goutas"
       },
       "datePublished": "2026-01-14",
-      "dateModified": "2026-01-14",
+      "dateModified": "2026-12-11",
       "url": "https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html",
       "inLanguage": "fr-CA"
     }
@@ -127,102 +127,131 @@
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
                 <time datetime="2026-01">Janvier 2026</time>
-                <span class="read-time">6 min</span>
+                <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                <span class="read-time">4 min</span>
             </div>
+
+            
             
             
             
             <div class="article-full">
                 <p>
-                    L'Interaction Homme-Machine (IHM) est plus qu'une question de boutons et de menus. 
-                    C'est la rencontre entre le fonctionnement du cerveau humain et les systèmes que nous créons. 
+                    L'interaction humain-machine (IHM) est plus qu'une question de boutons et de menus.
+                    C'est la rencontre entre le fonctionnement du cerveau humain et les systèmes que nous créons.
                     Comprendre comment fonctionne notre cognition permet de créer des logiciels plus utiles.
                 </p>
-
-                <h2>Les bases de la psychologie cognitive</h2>
-                
                 <p>
-                    La psychologie cognitive étudie comment nous percevons, mémorisons et traitons l'information. 
-                    Ces principes s'appliquent directement au développement logiciel.
+                    Voici quatre idées tirées de la recherche, avec ce qu'elles changent concrètement pour un développeur ou un analyste.
+                    Et une cinquième, qui concerne plus de monde qu'on ne le pense : l'accessibilité.
                 </p>
 
-                <h3>La charge cognitive</h3>
-                
+                <h2>Combien d'informations peut-on retenir à la fois&nbsp;?</h2>
                 <p>
-                    Notre mémoire de travail est limitée — environ 7 éléments peuvent être traités 
-                    simultanément. C'est pourquoi les interfaces surchargées nous fatiguent. Chaque élément 
-                    visuel, chaque option, chaque notification consomme de la capacité cognitive.
+                    Moins qu'on ne le croit. On cite souvent le « nombre magique 7 », tiré d'un article célèbre de George Miller (1956).
+                    Mais Miller lui-même en parlait comme d'une estimation approximative. En 2001, le psychologue Nelson Cowan a rassemblé
+                    de nombreuses études : la limite réelle de la mémoire à court terme tourne plutôt autour de <strong>3 à 5 éléments</strong>,
+                    environ 4 en moyenne.
+                </p>
+                <p>
+                    Il y a une bonne nouvelle : on peut regrouper l'information en blocs qui ont du sens.
+                    Un numéro de téléphone découpé en trois groupes se retient mieux qu'une suite de dix chiffres.
+                </p>
+                <p>
+                    <strong>En pratique :</strong> simplifiez vos écrans. Regroupez les informations par thème.
+                    Montrez seulement ce qui sert à l'étape en cours, et le reste plus tard (on parle de divulgation progressive).
                 </p>
 
+                <h2>Les gens lisent-ils vraiment nos écrans&nbsp;?</h2>
                 <p>
-                    <strong>Application pratique :</strong> Simplifiez vos interfaces. Groupez les informations 
-                    logiquement. Utilisez la divulgation progressive — ne montrez que ce qui est nécessaire 
-                    à chaque étape.
+                    Rarement en entier. Les études d'oculométrie (le suivi du regard) du Nielsen Norman Group, depuis 2006,
+                    montrent qu'on balaie souvent une page en forme de F : une ligne en haut, une deuxième un peu plus bas,
+                    puis le long de la marge de gauche.
+                </p>
+                <p>
+                    Une précision importante : le groupe a repris ces études en 2017. Il explique que ce balayage en F n'est pas un modèle à viser.
+                    C'est plutôt le signe d'une page mal organisée, que l'utilisateur survole faute de repères.
+                    Avec de bons titres, des paragraphes courts et des mots importants au début, les gens trouvent mieux ce qu'ils cherchent.
+                </p>
+                <p>
+                    <strong>En pratique :</strong> mettez l'essentiel au début des titres et des paragraphes.
+                    Utilisez des intertitres clairs et des listes courtes. L'action principale doit être facile à trouver.
                 </p>
 
-                <h3>Les modèles de lecture</h3>
-                
+                <h2>Pourquoi trop de choix fatigue-t-il&nbsp;?</h2>
                 <p>
-                    Les études de eye-tracking montrent que nous ne lisons pas les écrans comme des livres. 
-                    Nous « scannons » en forme de F : d'abord horizontalement en haut, 
-                    puis verticalement le long de la gauche.
+                    Parce qu'il faut plus de temps pour décider quand les options sont nombreuses. C'est ce qu'on appelle la loi de Hick,
+                    décrite dès 1952 : le temps de décision augmente avec le nombre de choix possibles.
+                </p>
+                <p>
+                    On entend aussi parler de « fatigue décisionnelle », l'idée qu'on aurait une réserve limitée de volonté qui s'épuiserait
+                    au fil des décisions. Attention : cette théorie est aujourd'hui contestée. Une grande étude menée dans plusieurs laboratoires
+                    (2016) n'a pas réussi à reproduire l'effet. Ce qui est solide, c'est le lien entre nombre de choix et temps de décision.
+                </p>
+                <p>
+                    <strong>En pratique :</strong> proposez des valeurs par défaut intelligentes. Réduisez le nombre de décisions
+                    nécessaires pour terminer une tâche. Une seule action principale par écran.
                 </p>
 
+                <h2>Les récompenses à l'écran, une bonne idée&nbsp;?</h2>
                 <p>
-                    <strong>Application pratique :</strong> Placez les informations importantes en haut à gauche. 
-                    Les actions principales doivent être visibles sans défiler.
+                    Les notifications, les barres de progression qui se remplissent, les badges : tout cela joue sur nos mécanismes de motivation.
+                    Utilisés avec honnêteté, ils aident, par exemple pour montrer où en est un formulaire long.
+                    Mais les mêmes mécanismes servent aussi à manipuler : on parle de « designs trompeurs » (<span lang="en">dark patterns</span>),
+                    comme un bouton « refuser » caché ou une fausse urgence.
+                </p>
+                <p>
+                    C'est une responsabilité pour les développeurs. Une bonne question à se poser :
+                    est-ce que cet élément aide l'utilisateur, ou est-ce qu'il le pousse à faire quelque chose qu'il n'aurait pas choisi&nbsp;?
                 </p>
 
-                <h2>Ce que les neurosciences nous apprennent</h2>
-                
-                <h3>Le système de récompense</h3>
-                
+                <h2>L'accessibilité, ça concerne combien de personnes&nbsp;?</h2>
                 <p>
-                    La dopamine est libérée lors d'expériences positives. Les notifications, 
-                    les barres de progression qui se remplissent... tout cela active notre circuit de récompense. 
-                    Cette connaissance peut être utilisée pour rendre l'apprentissage engageant, 
-                    mais aussi pour manipuler. C'est une responsabilité pour les développeurs.
+                    Beaucoup plus qu'on ne le pense. Selon Statistique Canada, 27 % des Canadiens de 15 ans et plus,
+                    soit 8 millions de personnes, avaient en 2022 au moins une incapacité qui les limitait au quotidien.
+                    C'était 5 points de plus qu'en 2017.
                 </p>
-
-                <h3>La fatigue décisionnelle</h3>
-                
                 <p>
-                    Chaque décision épuise notre énergie mentale. À la fin d'une journée de travail, 
-                    notre capacité de décision est diminuée. C'est pourquoi les interfaces 
-                    qui demandent trop de choix sont frustrantes.
-                </p>
-
-                <p>
-                    <strong>Application pratique :</strong> Proposez des défauts intelligents. Réduisez 
-                    le nombre de décisions nécessaires pour accomplir une tâche.
-                </p>
-
-                <h2>Accessibilité</h2>
-                
-                <p>
-                    L'accessibilité concerne la conception pour tous les utilisateurs, 
-                    quelles que soient leurs capacités.
+                    La référence internationale est le WCAG 2.2 du W3C, les règles pour l'accessibilité des contenus Web.
+                    Au Québec, les sites des ministères et organismes publics doivent suivre le Standard sur l'accessibilité des sites Web
+                    (SGQRI 008 3.0), qui s'appuie sur le WCAG.
                 </p>
 
                 <h3>Les points importants</h3>
-                
                 <ul class="feature-list">
-                    <li><strong>Déficiences visuelles</strong> — Contrastes suffisants, textes alternatifs pour les images, compatibilité avec les lecteurs d'écran.</li>
-                    <li><strong>Déficiences auditives</strong> — Sous-titres pour les vidéos, alternatives textuelles aux alertes sonores.</li>
-                    <li><strong>Déficiences motrices</strong> — Navigation au clavier, zones de clic suffisamment grandes.</li>
-                    <li><strong>Difficultés cognitives</strong> — Langage simple, instructions claires, processus prévisibles.</li>
+                    <li><strong>Vision</strong> : des contrastes suffisants, un texte alternatif qui décrit le message des images, une compatibilité avec les lecteurs d'écran, un texte qu'on peut agrandir sans casser la page.</li>
+                    <li><strong>Audition</strong> : des sous-titres pour les vidéos, et une alternative écrite aux alertes sonores.</li>
+                    <li><strong>Motricité</strong> : tout doit fonctionner au clavier, avec des zones de clic assez grandes.</li>
+                    <li><strong>Cognition</strong> : un langage simple, des instructions claires, des parcours prévisibles.</li>
                 </ul>
+                <p>
+                    Bien conçues, ces améliorations aident aussi tout le monde : la personne qui lit sur un téléphone en plein soleil,
+                    celle qui a un bras occupé, ou celle qui lit dans sa deuxième langue.
+                </p>
 
                 <div class="quote-box">
-                    Un bon logiciel ne force pas l'utilisateur à s'adapter. 
+                    Un bon logiciel ne force pas l'utilisateur à s'adapter.
                     Il s'adapte à la façon naturelle dont fonctionne l'esprit humain.
                 </div>
 
                 <div class="cta-box">
-                    <h3>L'IHM et l'accessibilité vous intéressent ?</h3>
+                    <h3>L'IHM et l'accessibilité vous intéressent&nbsp;?</h3>
                     <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - IHM ergonomie - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
+
+                <h2>Sources</h2>
+                <p>Vérifiées le 11 décembre 2026.</p>
+                <ul class="feature-list">
+                    <li>Cowan, N. — <a href="https://pubmed.ncbi.nlm.nih.gov/11515286/" target="_blank" rel="noopener" lang="en">The magical number 4 in short-term memory</a>, <em lang="en">Behavioral and Brain Sciences</em>, 2001 ; Miller, G. A. — <em lang="en">The magical number seven, plus or minus two</em>, <em lang="en">Psychological Review</em>, 1956</li>
+                    <li>Nielsen Norman Group — <a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/" target="_blank" rel="noopener" lang="en">F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant</a>, 2017</li>
+                    <li>Hick, W. E. — <em lang="en">On the rate of gain of information</em>, <em lang="en">Quarterly Journal of Experimental Psychology</em>, 1952</li>
+                    <li>Hagger, M. S. et coll. — <em lang="en">A multilab preregistered replication of the ego-depletion effect</em>, <em lang="en">Perspectives on Psychological Science</em>, 2016</li>
+                    <li>Statistique Canada — <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/231201/dq231201b-fra.pdf" target="_blank" rel="noopener">Enquête canadienne sur l'incapacité, 2017 à 2022 (PDF)</a>, 1<sup>er</sup> décembre 2023</li>
+                    <li>W3C — <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener" lang="en">Web Content Accessibility Guidelines (WCAG) 2.2</a></li>
+                    <li>Gouvernement du Québec — <a href="https://www.quebec.ca/gouvernement/ministeres-organismes/cybersecurite-numerique/publications/standard-accessibilite-sites-web" target="_blank" rel="noopener">Standard sur l'accessibilité des sites Web (SGQRI 008 3.0)</a></li>
+                </ul>
             </div>
+
             
             <div class="share-end">
                 <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
@@ -245,7 +274,7 @@
                 </a>
                 <a href="specialisation-vs-fondamentaux.html" class="related-link">
                     <strong>La course technologique</strong>
-                    <span>Spécialisation vs fondamentaux</span>
+                    <span>Spécialisation ou fondamentaux&nbsp;?</span>
                 </a>
             </div>
         
