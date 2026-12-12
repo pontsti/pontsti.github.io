@@ -20,3 +20,4 @@ https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html
 https://pontsti.github.io/articles/ia-outils-programmation.html
 https://pontsti.github.io/articles/parcours-algerie-quebec.html
 https://pontsti.github.io/engagements.html
+https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html
