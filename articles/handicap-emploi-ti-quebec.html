@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
+
+    <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <title>Situation de handicap et emploi en TI au Québec | Ponts TI</title>
+    <meta name="description" content="Vous êtes en situation de handicap et l'informatique vous intéresse ? Outils pour travailler autrement, vos droits, l'aide aux études, les organismes et l'aide aux employeurs au Québec.">
+    <meta name="author" content="Hilal Goutas">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html">
+    <link rel="sitemap" type="application/xml" href="https://pontsti.github.io/sitemap.xml">
+
+    <link rel="alternate" hreflang="fr-CA" href="https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html">
+    <link rel="alternate" hreflang="fr"    href="https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html">
+    <link rel="alternate" hreflang="x-default" href="https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html">
+
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.json">
+
+    <meta property="og:type"        content="article">
+    <meta property="og:url"         content="https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html">
+    <meta property="og:title"       content="Situation de handicap et emploi en TI au Québec | Ponts TI">
+    <meta property="og:description" content="Vous êtes en situation de handicap et l'informatique vous intéresse ? Outils pour travailler autrement, vos droits, l'aide aux études, les organismes et l'aide aux employeurs au Québec.">
+    <meta property="og:locale"      content="fr_CA">
+    <meta property="og:site_name"   content="Ponts TI">
+    <meta property="og:image"       content="https://pontsti.github.io/og-image.png">
+
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="Situation de handicap et emploi en TI au Québec | Ponts TI">
+    <meta name="twitter:description" content="Vous êtes en situation de handicap et l'informatique vous intéresse ? Outils pour travailler autrement, vos droits, l'aide aux études, les organismes et l'aide aux employeurs au Québec.">
+
+    <meta name="article:published_time" content="2026-12-11">
+    <meta name="article:author"         content="Hilal Goutas">
+    <meta name="article:section"        content="Accessibilité et emploi TI">
+
+    <meta name="theme-color" content="#0d1b2a">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Situation de handicap et emploi en TI au Québec : par où commencer ?",
+      "description": "Vous êtes en situation de handicap et l'informatique vous intéresse ? Outils pour travailler autrement, vos droits, l'aide aux études, les organismes et l'aide aux employeurs au Québec.",
+      "url": "https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "name": "Hilal Goutas",
+        "url": "https://pontsti.github.io/",
+        "jobTitle": "Analyste informatique — Mentor bénévole"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Hilal Goutas",
+        "url": "https://pontsti.github.io/"
+      },
+      "keywords": "situation de handicap emploi informatique Québec, lecteur d'écran programmeur, programmer à la voix, contrat d'intégration au travail, services adaptés cégep, accommodement",
+      "inLanguage": "fr-CA",
+      "about": [
+        {"@type": "Thing", "name": "Emploi des personnes en situation de handicap"},
+        {"@type": "Thing", "name": "Technologies d'assistance"},
+        {"@type": "Thing", "name": "Emploi TI Québec"}
+      ],
+      "image": "https://pontsti.github.io/og-image.png"
+    }
+    </script>
+
+        <link rel="stylesheet" href="../style.css">
+
+    <style>
+    #read-progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#1a5fb4,#5eead4); width:0%; z-index:9999; transition:width 0.1s linear; }
+    </style>
+</head>
+<body class="article-page">
+    <div id="read-progress" aria-hidden="true"></div>
+    <a href="#main" class="skip-link">Aller au contenu</a>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html" aria-label="Ponts TI — retour à l'accueil">
+                    <svg class="logo-icon" viewBox="0 0 96 58" fill="none" aria-hidden="true" role="img">
+                        <title>Logo Ponts TI</title>
+                        <path d="M6 48 Q48 8 90 48" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <line x1="6" y1="48" x2="90" y2="48" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="26" y1="32" x2="26" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="48" y1="16" x2="48" y2="48" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="70" y1="32" x2="70" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="12" r="4" fill="#5eead4"/>
+                    </svg>
+                    <p class="site-title">Ponts <span>TI</span></p>
+                </a>
+            </div>
+            <p class="tagline-main">Trouver un emploi en informatique au Québec</p>
+            <p class="tagline-services">
+                <span>CV</span><span class="separator" aria-hidden="true">•</span>
+                <span>Entrevue</span><span class="separator" aria-hidden="true">•</span>
+                <span>Intégration</span><span class="dash" aria-hidden="true">—</span>
+                <span class="target">Pour tous les parcours</span>
+            </p>
+            <div class="header-actions">
+                <span class="badge">Bénévole</span>
+                <a href="https://www.linkedin.com/in/hilal-goutas-65a7383b/" target="_blank" rel="noopener" class="linkedin-link" aria-label="Profil LinkedIn de Hilal Goutas">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav aria-label="Navigation principale">
+        <ul>
+            <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
+            <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../index.html#apropos">À propos</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main id="main" class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="../index.html">Accueil</a>
+            <span aria-hidden="true">›</span>
+            <a href="../index.html#articles">Articles</a>
+            <span aria-hidden="true">›</span>
+            <strong>Handicap et emploi en TI</strong>
+        </nav>
+
+        <article class="section">
+
+            <h1>Situation de handicap et emploi en TI au Québec : par où commencer&nbsp;?</h1>
+            <div class="article-meta">
+                <span>Par Hilal Goutas</span>
+                <time datetime="2026-12-11">11 décembre 2026</time>
+                <span class="read-time">7 min</span>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <div class="article-full">
+
+                <p>
+                    Vous êtes en situation de handicap et l'informatique vous intéresse.
+                    Vous vous demandez peut-être si ce métier est possible pour vous, et par où commencer.
+                </p>
+                <p>
+                    Cet article donne des repères simples : les outils qui existent, vos droits,
+                    l'aide pendant les études, les organismes qui accompagnent vers l'emploi,
+                    et l'aide offerte aux employeurs. Les sources officielles sont à la fin.
+                </p>
+
+                <h2>Ces métiers sont-ils accessibles&nbsp;?</h2>
+                <p>
+                    Beaucoup de métiers en informatique se font surtout à l'ordinateur, et souvent à distance.
+                    Des outils permettent de travailler sans voir l'écran ou sans utiliser ses mains.
+                    Des aides existent aussi pour adapter un poste de travail.
+                </p>
+                <p>
+                    Le chemin demande souvent plus de démarches. Les employeurs ne connaissent pas toujours les outils et les aides qui existent : vous aurez parfois à les présenter.
+                    Et en 2026, il est plus difficile pour tout le monde de trouver un premier emploi en TI
+                    (voir <a href="premier-emploi-ti-recession-2026.html">l'article sur le premier emploi</a>).
+                    Connaître vos droits et les aides disponibles vous aidera à avancer.
+                </p>
+
+                <h2>Peut-on travailler sans voir l'écran&nbsp;?</h2>
+                <p>
+                    Oui. Une personne non voyante peut utiliser un <strong>lecteur d'écran</strong>.
+                    C'est un logiciel qui lit à voix haute ce qui est affiché.
+                    Il peut aussi afficher le texte sur une <strong>plage braille</strong>, un appareil branché à l'ordinateur.
+                    Tout se fait au clavier.
+                </p>
+                <ul class="feature-list">
+                    <li><strong>NVDA</strong> : un lecteur d'écran gratuit pour Windows.</li>
+                    <li><strong>VoiceOver</strong> : le lecteur d'écran intégré aux Mac.</li>
+                    <li><strong>Narrateur</strong> : le lecteur d'écran intégré à Windows.</li>
+                    <li><strong>Visual Studio Code</strong> et <strong>Visual Studio</strong>, deux outils très utilisés pour écrire du code, fonctionnent avec ces lecteurs. Ils peuvent émettre un son quand une ligne contient une erreur.</li>
+                </ul>
+                <p>
+                    Ces outils ne règlent pas tout. Dans les logiciels de programmation, une partie de l'information
+                    passe encore par les couleurs et les icônes. Lire du code avec un lecteur d'écran prend aussi plus de temps.
+                    C'est une façon de travailler qui s'apprend, avec de la pratique.
+                </p>
+                <p>
+                    Si vous avez une vision partielle, la loupe, le zoom, les contrastes élevés et une grande police peuvent suffire.
+                    Au Québec, l'<strong>Institut Nazareth et Louis-Braille</strong> est un centre de réadaptation
+                    spécialisé auprès des personnes ayant une limitation visuelle. Il peut vous aider à choisir ces outils et à les apprendre.
+                </p>
+
+                <h2>Peut-on travailler sans clavier ni souris&nbsp;?</h2>
+                <p>
+                    Oui. On peut commander un ordinateur avec la voix.
+                    C'est utile si vous avez une limitation qui touche les mains ou les bras, ou si l'usage du clavier est douloureux.
+                </p>
+                <ul class="feature-list">
+                    <li><strong>Accès vocal</strong> : intégré à Windows 11. Il permet de contrôler l'ordinateur et d'écrire avec la voix.</li>
+                    <li><strong>Commande vocale</strong> : intégrée aux Mac. Dans certaines versions, elle s'appelle « Contrôle vocal ».</li>
+                    <li><strong>Talon</strong> : un outil plus technique, utilisé par des programmeurs pour écrire du code à la voix.</li>
+                </ul>
+                <p>
+                    Il faut du temps pour s'habituer à ces outils. Des programmeurs qui les utilisent parlent d'au moins un mois
+                    d'apprentissage avant d'être à l'aise.
+                </p>
+                <p>
+                    Si vous avez une limitation qui touche les déplacements, le travail à domicile peut aider.
+                    Il est devenu plus courant depuis 2020, et il fait partie des adaptations qu'on peut demander.
+                </p>
+
+                <h2>Faut-il parler de son handicap à l'employeur&nbsp;?</h2>
+                <p>
+                    C'est votre choix. Vous n'êtes pas obligé d'en parler.
+                </p>
+                <p>
+                    Au Québec, la Charte des droits et libertés de la personne interdit la discrimination fondée sur le handicap.
+                    L'employeur a aussi une <strong>obligation d'accommodement</strong> :
+                    il doit adapter le poste ou les conditions de travail, sauf si cela lui cause une contrainte excessive.
+                </p>
+                <p>
+                    Beaucoup de personnes dont la situation ne se voit pas préfèrent ne rien dire.
+                    C'est un choix compréhensible. Mais si vous ne dites rien, l'employeur ne peut pas adapter le poste.
+                </p>
+                <p>Si vous décidez d'en parler, voici quelques conseils :</p>
+                <ul class="feature-list">
+                    <li>Parlez de vos <strong>besoins</strong> et des <strong>solutions</strong>, pas de votre diagnostic. Par exemple : « Je travaille avec un lecteur d'écran. J'aurai besoin d'utiliser l'outil de suivi des tâches au clavier. »</li>
+                    <li>Choisissez le <strong>moment</strong> : avant un test d'embauche, pour qu'il soit adapté ; après l'offre d'emploi ; ou à votre arrivée.</li>
+                    <li>Dites à l'employeur qu'il peut recevoir une <strong>aide financière</strong> pour adapter le poste (voir plus bas).</li>
+                </ul>
+                <p>
+                    Ces informations ne sont pas un avis juridique. Pour une question sur vos droits,
+                    la Commission des droits de la personne et des droits de la jeunesse peut vous renseigner.
+                </p>
+
+                <h2>Quelle aide existe pendant les études&nbsp;?</h2>
+                <p>
+                    Tous les cégeps ont des <strong>services adaptés</strong>, parfois appelés SAIDE.
+                    Les universités ont aussi des services pour les étudiants en situation de handicap.
+                </p>
+                <p>Au cégep, les accommodements possibles incluent par exemple :</p>
+                <ul class="feature-list">
+                    <li>plus de temps pour les examens ;</li>
+                    <li>un ordinateur et des logiciels adaptés ;</li>
+                    <li>des documents en braille ou en format numérique ;</li>
+                    <li>de l'aide pour prendre des notes ;</li>
+                    <li>un horaire adapté.</li>
+                </ul>
+                <p>
+                    Il faut en général un diagnostic d'un professionnel.
+                    Faites la demande dès votre acceptation, car certaines mesures prennent du temps.
+                    Déclarer votre handicap n'est pas obligatoire et ne change rien à votre admission.
+                    Pendant les stages, le milieu de stage doit aussi mettre en place les accommodements.
+                </p>
+                <p>
+                    Pour choisir une formation (AEC, DEC, certificat), lisez l'article sur
+                    <a href="reconversion-informatique-quebec.html">la reconversion en informatique</a>.
+                </p>
+
+                <h2>Qui peut vous accompagner vers l'emploi&nbsp;?</h2>
+                <p>
+                    Vous n'avez pas à faire ces démarches seul. Plusieurs services peuvent vous aider :
+                </p>
+                <ul class="feature-list">
+                    <li>
+                        <strong>Services Québec</strong> : souvent la première étape.
+                        Un agent évalue votre situation et peut vous diriger vers un organisme spécialisé.
+                    </li>
+                    <li>
+                        <strong>Les organismes spécialisés en emploi</strong> : ils aident les personnes en situation de handicap
+                        à trouver un emploi et à le garder. Vous les trouverez sur le site du ROSEPH
+                        (Regroupement des organismes spécialisés pour l'emploi des personnes handicapées)
+                        ou dans le répertoire de Québec.ca.
+                    </li>
+                    <li>
+                        <strong>L'Office des personnes handicapées du Québec</strong> : il vous renseigne sur les programmes
+                        et vous aide dans vos démarches. Téléphone : 1 800 567-1465.
+                    </li>
+                    <li>
+                        <strong>SPHERE</strong> : un programme d'expérience de travail pour les jeunes aux études, de moins de 30 ans.
+                    </li>
+                    <li>
+                        <strong>DuoEmploi</strong> : un stage d'une journée dans une entreprise, pour découvrir un milieu de travail.
+                        Les inscriptions de 2026 sont terminées ; le ROSEPH annonce la prochaine édition.
+                    </li>
+                    <li>
+                        <strong>Fonction publique fédérale</strong> : un programme de stages pour les personnes en situation de handicap.
+                    </li>
+                </ul>
+
+                <h2>L'employeur peut-il recevoir de l'aide&nbsp;?</h2>
+                <p>
+                    Oui. Le <strong>contrat d'intégration au travail</strong> de Services Québec
+                    peut rembourser à l'employeur une partie des frais pour embaucher ou garder une personne en situation de handicap.
+                    Par exemple :
+                </p>
+                <ul class="feature-list">
+                    <li>l'adaptation du poste de travail, y compris en télétravail ;</li>
+                    <li>des logiciels ou du matériel adaptés ;</li>
+                    <li>un accompagnement ou un interprète ;</li>
+                    <li>une partie du salaire.</li>
+                </ul>
+                <p>
+                    Ce programme est encore peu connu.
+                    Le mentionner en entrevue peut faciliter la discussion. L'adaptation la plus demandée est souvent simple,
+                    comme un horaire plus flexible.
+                </p>
+
+                <h2>Travailler, est-ce que ça réduit vos prestations&nbsp;?</h2>
+                <p>
+                    C'est une question importante à poser avant d'accepter un emploi.
+                </p>
+                <p>
+                    Si vous recevez la Prestation canadienne pour les personnes handicapées,
+                    une partie de votre revenu de travail n'est pas comptée dans le calcul.
+                    Le site du gouvernement du Canada indique le montant et offre un outil pour estimer votre prestation.
+                </p>
+                <p>
+                    Si vous recevez une aide du Québec (aide sociale, solidarité sociale ou revenu de base),
+                    les règles sont différentes. Demandez à Services Québec ce qui changera pour vous.
+                </p>
+
+                <h2>Par où commencer&nbsp;?</h2>
+                <ul class="feature-list">
+                    <li><strong>Essayez un outil</strong> déjà présent sur votre ordinateur : Narrateur, VoiceOver, Accès vocal ou Commande vocale.</li>
+                    <li><strong>Contactez un service d'accompagnement</strong> : Services Québec, un organisme spécialisé de votre région, ou l'Office des personnes handicapées.</li>
+                    <li><strong>Si vous êtes aux études</strong>, prenez rendez-vous avec les services adaptés de votre établissement.</li>
+                    <li><strong>Préparez une phrase simple</strong> pour expliquer vos besoins, si vous choisissez d'en parler. Pour le reste, voyez les guides sur <a href="cv-developpeur-analyste-format-quebecois.html">le CV québécois</a> et <a href="preparation-entrevue-ti-quebec.html">l'entrevue</a>.</li>
+                </ul>
+
+                <div class="info-box">
+                    <h3>Vous êtes employeur ou collègue&nbsp;?</h3>
+                    <p>
+                        Un outil de travail ou un test d'embauche qui n'est pas accessible peut empêcher une personne de montrer ses compétences.
+                        Le plus simple est de lui demander ce dont elle a besoin, et de penser à l'accessibilité dès la conception
+                        (voir <a href="ihm-ergonomie-cognitive.html">l'article sur l'ergonomie</a>).
+                    </p>
+                </div>
+
+                <div class="cta-box">
+                    <h3>Vous êtes en situation de handicap et vous visez un emploi en TI&nbsp;?</h3>
+                    <p>
+                        Écrivez-moi pour parler de votre parcours, de votre CV ou de votre préparation à l'entrevue.
+                        Et si vous voyez une erreur ou un oubli dans cet article, dites-le-moi : je le corrigerai.
+                    </p>
+                    <p><a href="mailto:goutas.hilal@gmail.com?subject=Question%20-%20Handicap%20et%20emploi%20TI%20-%20Ponts%20TI">goutas.hilal@gmail.com</a></p>
+                </div>
+
+                <h2>Sources</h2>
+                <p>Vérifiées le 11 décembre 2026.</p>
+                <ul class="feature-list">
+                    <li>Statistique Canada — <a href="https://www150.statcan.gc.ca/n1/pub/89-654-x/89-654-x2025006-fra.htm" target="_blank" rel="noopener">Changements au sein de la population des personnes ayant une incapacité et variations de leur taux d'emploi, 2017 à 2022</a>, 3 décembre 2025 ; <a href="https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2024054-fra.htm" target="_blank" rel="noopener">Incapacités liées à la dextérité, 2022</a></li>
+                    <li>Commission des droits de la personne et des droits de la jeunesse — <a href="https://www.cdpdj.qc.ca/storage/app/media/publications/Etude-obstacles-emploi-personnes-handicapees-2025-05-20.pdf" target="_blank" rel="noopener">Les obstacles à l'embauche, à l'intégration et au maintien en emploi des personnes en situation de handicap (PDF)</a>, 2025 ; <a href="https://cdpdj.qc.ca/storage/app/media/nos-services/activites-et-services/prevenir-discrimination-et-harcelement-au-travail/DPT_AR-obligation.pdf" target="_blank" rel="noopener">Des droits pour tous et toutes, fiche 3 : l'accommodement raisonnable (PDF)</a></li>
+                    <li>Québec.ca — <a href="https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/accompagnement-soutien-eleves/transition-secondaire-collegial/services-college" target="_blank" rel="noopener">Entrée au collégial pour les personnes étudiantes en situation de handicap</a></li>
+                    <li>Québec.ca — <a href="https://www.quebec.ca/personnes-handicapees/emploi-travail-adapte" target="_blank" rel="noopener">Emploi et travail adapté pour les personnes handicapées</a> ; <a href="https://www.quebec.ca/personnes-handicapees/emploi-travail-adapte/contrat-integration-travail" target="_blank" rel="noopener">Contrat d'intégration au travail</a> ; <a href="https://www.quebec.ca/emploi/trouver-emploi-stage/organismes-aide/repertoire-organismes-specialises-employabilite" target="_blank" rel="noopener">Répertoire des organismes spécialisés en employabilité</a> ; <a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/duoemploi" target="_blank" rel="noopener">DuoEmploi</a></li>
+                    <li>Québec.ca — <a href="https://www.quebec.ca/famille-et-soutien-aux-personnes/participation-sociale-personnes-handicapees/services-information-accompagnement-personnes-handicapees" target="_blank" rel="noopener">Aide de l'Office des personnes handicapées du Québec</a> ; <a href="https://www.quebec.ca/nouvelles/actualites/details/quebec-soutient-les-jeunes-personnes-handicapees-par-un-programme-dexperience-de-travail-68144" target="_blank" rel="noopener">Programme d'expérience de travail pour les jeunes (SPHERE)</a>, 23 janvier 2026</li>
+                    <li>ROSEPH — <a href="https://roseph.ca/" target="_blank" rel="noopener">Regroupement des organismes spécialisés pour l'emploi des personnes handicapées</a></li>
+                    <li>Santé Montérégie — <a href="https://santemonteregie.qc.ca/installations/institut-nazareth-et-louis-braille" target="_blank" rel="noopener">Institut Nazareth et Louis-Braille</a></li>
+                    <li>Gouvernement du Canada — <a href="https://www.canada.ca/fr/commission-fonction-publique/emplois/services/recrutement/programme-federal-stages-canadiens-situation-handicap.html" target="_blank" rel="noopener">Programme fédéral de stages pour les Canadiens en situation de handicap</a> ; <a href="https://www.canada.ca/fr/services/prestations/handicap/prestation-canadienne-personnes-situation-handicap/montant.html" target="_blank" rel="noopener">Prestation canadienne pour les personnes handicapées : montant</a></li>
+                    <li>Outils : <a href="https://www.nvaccess.org/" target="_blank" rel="noopener" lang="en">NV Access (NVDA)</a> ; <a href="https://code.visualstudio.com/docs/configure/accessibility/accessibility" target="_blank" rel="noopener">Accessibilité de Visual Studio Code</a> (en anglais) ; <a href="https://support.microsoft.com/fr-fr/topic/get-started-with-voice-access-bd2aa2dc-46c2-486c-93ae-3d75f7d053a4" target="_blank" rel="noopener">Accès vocal de Windows</a> ; <a href="https://support.apple.com/fr-ca/guide/mac-help/mh40719/mac" target="_blank" rel="noopener">Commande vocale sur Mac</a> ; <a href="https://talonvoice.com/" target="_blank" rel="noopener">Talon</a> (en anglais)</li>
+                    <li>Recherche : Microsoft Research, <a href="https://www.microsoft.com/en-us/research/uploads/prod/2018/04/CodeTalkCHI2018CameraReady.pdf" target="_blank" rel="noopener" lang="en">CodeTalk: Improving Programming Environment Accessibility for Visually Impaired Developers (PDF)</a>, 2018 ; <span lang="en">Nature</span>, <a href="https://www.nature.com/articles/d41586-018-05588-x" target="_blank" rel="noopener">article sur la programmation à la voix</a>, 2018 (en anglais)</li>
+                </ul>
+            </div>
+
+
+
+
+
+
+
+
+
+
+            <div class="share-end">
+                <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
+                <div class="share-buttons">
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html"
+                               target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager sur LinkedIn">
+                                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="mailto:?subject=Article%20Ponts%20TI%20-%20Handicap%20et%20emploi%20en%20TI&body=Je%20te%20partage%20cet%20article%20:%20https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html"
+                               class="share-btn share-email" aria-label="Partager par courriel">
+                                <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                                Courriel
+                            </a>
+                        </div>
+            </div>
+
+            <div class="related-box">
+                <h3>Articles liés</h3>
+                <a href="reconversion-informatique-quebec.html" class="related-link">
+                    <div>
+                        <strong>Reconversion en informatique au Québec</strong>
+                        <span>Quel chemin choisir selon votre profil</span>
+                    </div>
+                </a>
+                <a href="preparation-entrevue-ti-quebec.html" class="related-link">
+                    <div>
+                        <strong>Réussir son entrevue TI au Québec</strong>
+                        <span>Se préparer et utiliser l'IA avec rigueur</span>
+                    </div>
+                </a>
+                <a href="ihm-ergonomie-cognitive.html" class="related-link">
+                    <div>
+                        <strong>IHM et ergonomie cognitive</strong>
+                        <span>Concevoir des outils pour tous les utilisateurs</span>
+                    </div>
+                </a>
+            </div>
+
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Ponts TI</strong> — Aide bénévole emploi informatique Québec</p>
+            <p>Un projet bénévole de <strong>Hilal Goutas</strong> · Analyste informatique · Montréal, Québec</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: var(--space-4); line-height: 1.8;">
+                Ponts TI accompagne <strong>toute personne qui souhaite intégrer le marché de l'emploi en informatique au Québec</strong> :
+            nouveaux arrivants, PVTistes, personnes en reconversion, finissants et débutants en TI.
+            </p>
+            <p style="font-size: 0.8rem; margin-top: var(--space-3);">
+                <a href="marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
+                <a href="../index.html#articles">Articles</a> ·
+                <a href="../ressources.html">Ressources</a> ·
+                <a href="../index.html#faq">FAQ</a> ·
+                <a href="../index.html#contact">Contact</a> ·
+            <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
+            </p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: var(--space-3);">
+                © 2026 Hilal Goutas — <a href="https://www.linkedin.com/in/hilal-goutas-65a7383b/" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+        </div>
+    </footer>
+
+    <button class="back-top" aria-label="Retour en haut de page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        const progress = document.getElementById('read-progress');
+        const backTop = document.querySelector('.back-top');
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / docHeight) * 100;
+            if (progress) progress.style.width = Math.min(scrolled, 100) + '%';
+            if (backTop) backTop.classList.toggle('visible', window.scrollY > 400);
+            if (nav) nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        if (backTop) {
+            backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    </script>
+<script src="../js/lecture.js" defer></script>
+</body>
+</html>
