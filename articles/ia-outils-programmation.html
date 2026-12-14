@@ -13,7 +13,7 @@
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>L'IA pour programmer : Java et analyse de logs | Ponts TI</title>
-    <meta name="description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
+    <meta name="description" content="L'IA pour développer en 2026 : Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites, et comment l'utiliser.">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/ia-outils-programmation.html">
@@ -31,14 +31,18 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pontsti.github.io/articles/ia-outils-programmation.html">
     <meta property="og:title" content="L'IA pour programmer : Java et analyse de logs | Ponts TI">
-    <meta property="og:description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
+    <meta property="og:description" content="L'IA pour développer en 2026 : Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites, et comment l'utiliser.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
-    <meta property="og:image" content="https://pontsti.github.io/og-image.png">
+    <meta property="og:image" content="https://pontsti.github.io/images/ia-outils-programmation-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustration Ponts TI : L'IA pour programmer : utile, mais à vérifier">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="L'IA pour programmer : Java et analyse de logs | Ponts TI">
-    <meta name="twitter:description" content="L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.">
+    <meta name="twitter:description" content="L'IA pour développer en 2026 : Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites, et comment l'utiliser.">
+    <meta name="twitter:image" content="https://pontsti.github.io/images/ia-outils-programmation-og.png">
     
     <meta name="theme-color" content="#0d1b2a">
     
@@ -48,8 +52,8 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "L'IA en TI : outils de programmation, Java et analyse de logs",
-      "description": "L'IA appliquée au développement en 2026 : GitHub Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites mesurées, et comment l'utiliser sans risque.",
-      "image": "https://pontsti.github.io/og-image.png",
+      "description": "L'IA pour développer en 2026 : Copilot, Claude, Cursor, Amazon Q. Ce qu'elle fait bien en Java et pour lire des logs, ses limites, et comment l'utiliser.",
+      "image": "https://pontsti.github.io/images/ia-outils-programmation-og.png",
       "author": {
         "@type": "Person",
         "name": "Hilal Goutas",
@@ -60,10 +64,15 @@
         "name": "Hilal Goutas"
       },
       "datePublished": "2026-01-14",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "url": "https://pontsti.github.io/articles/ia-outils-programmation.html",
       "inLanguage": "fr-CA"
     }
+    </script>
+
+        <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://pontsti.github.io/#articles"}, {"@type": "ListItem", "position": 3, "name": "L'IA en TI", "item": "https://pontsti.github.io/articles/ia-outils-programmation.html"}]}
     </script>
 
     <link rel="stylesheet" href="../style.css">
@@ -114,6 +123,7 @@
             <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
             <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../lexique.html">Lexique</a></li>
             <li><a href="../index.html#apropos">À propos</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
         </ul>
@@ -152,10 +162,10 @@
                     Voici les principaux, en décembre 2026 :
                 </p>
                 <ul class="feature-list">
-                    <li><strong>GitHub Copilot</strong> : intégré à VS Code et aux environnements JetBrains. Bon pour compléter le code pendant qu'on tape.</li>
+                    <li><strong>GitHub Copilot</strong> : intégré à VS Code (Visual Studio Code, l'éditeur de code gratuit de Microsoft) et aux environnements JetBrains. Bon pour compléter le code pendant qu'on tape.</li>
                     <li><strong>Claude (Anthropic)</strong> : utile pour discuter d'architecture, relire du code, expliquer un concept. Il existe aussi en version « agent » dans le terminal (Claude Code).</li>
                     <li><strong>Cursor</strong> : un éditeur basé sur VS Code, avec l'IA intégrée. Utile pour remanier du code sur plusieurs fichiers.</li>
-                    <li><strong>Amazon Q Developer</strong> : l'ancien CodeWhisperer, renommé en avril 2024, pensé pour les services AWS.</li>
+                    <li><strong>Amazon Q Developer</strong> : l'ancien CodeWhisperer, renommé en avril 2024, pensé pour les services AWS (Amazon Web Services, l'offre d'infonuagique d'Amazon).</li>
                 </ul>
                 <p>
                     Je les utilise tous les jours. Mais je ne suis pas le seul à garder un œil critique : selon l'enquête mondiale
@@ -193,7 +203,7 @@
                     <li><strong>Repérer les erreurs qui reviennent</strong> et proposer des causes probables.</li>
                     <li><strong>Relier des événements</strong> venant de plusieurs services pour retracer un problème.</li>
                     <li><strong>Résumer</strong> des milliers de lignes en quelques points.</li>
-                    <li><strong>Écrire des requêtes</strong> pour Splunk, ELK ou Datadog à partir d'une description.</li>
+                    <li><strong>Écrire des requêtes</strong> pour Splunk, ELK ou Datadog (des outils qui rassemblent et fouillent les journaux) à partir d'une description.</li>
                 </ul>
                 <h3>Un exemple</h3>
                 <p>
@@ -205,7 +215,7 @@
                 <div class="warning-box">
                     <p>
                         <strong>Attention aux données personnelles.</strong> Les logs contiennent souvent des noms, des courriels,
-                        des adresses IP ou des numéros de client. Au Québec, la protection des renseignements personnels est encadrée par la loi.
+                        des adresses IP (l'adresse qui identifie un appareil sur Internet) ou des numéros de client. Au Québec, la protection des renseignements personnels est encadrée par la loi.
                         Avant de coller un log dans un outil d'IA, vérifiez les règles de votre employeur, et masquez ce qui identifie une personne.
                     </p>
                 </div>
@@ -277,7 +287,7 @@
                                 <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                                 LinkedIn
                             </a>
-                            <a href="mailto:?subject=Article Ponts TI - L'IA en TI : outils de programmation et Java&body=Je te partage cet article : https://pontsti.github.io/articles/ia-outils-programmation.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                            <a href="mailto:?subject=Article Ponts TI - L'IA en TI : outils de programmation et Java&amp;body=Je te partage cet article : https://pontsti.github.io/articles/ia-outils-programmation.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                                 Courriel
                             </a>
                         </div>
@@ -305,6 +315,10 @@
                     <strong>L'IA peut-elle casser un chiffrement RSA ?</strong>
                     <span>Ce que dit la science en 2026</span>
                 </a>
+                <a href="../lexique.html" class="related-link">
+                    <strong>Lexique</strong>
+                    <span>Les mots de l'informatique, expliqués simplement</span>
+                </a>
             </div>
         
 </article>
@@ -322,6 +336,7 @@
             <a href="../articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
             <a href="../index.html#articles">Articles</a> ·
             <a href="../ressources.html">Ressources</a> ·
+            <a href="../lexique.html">Lexique</a> ·
             <a href="../index.html#faq">FAQ</a> ·
             <a href="../index.html#contact">Contact</a> ·
             <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
@@ -330,7 +345,7 @@
     </div>
 </footer>
 
-<button class="back-top" aria-label="Retour en haut de page" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button class="back-top" aria-label="Retour en haut de page" onclick="window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 

@@ -13,7 +13,7 @@
     <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>IHM, charge cognitive et défilement infini | Ponts TI</title>
-    <meta name="description" content="Pourquoi l'IHM compte, comment les interfaces ont évolué, ce que dit la recherche sur la charge cognitive, le défilement infini et l'attention, et comment concevoir des interfaces respectueuses.">
+    <meta name="description" content="L'IHM expliquée simplement : histoire des interfaces, charge cognitive, défilement infini et attention, avec des exemples et une grille pratique.">
     <meta name="author" content="Hilal Goutas">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html">
@@ -31,14 +31,18 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html">
     <meta property="og:title" content="IHM, charge cognitive et défilement infini | Ponts TI">
-    <meta property="og:description" content="Pourquoi l'IHM compte, comment les interfaces ont évolué, ce que dit la recherche sur la charge cognitive, le défilement infini et l'attention, et comment concevoir des interfaces respectueuses.">
+    <meta property="og:description" content="L'IHM expliquée simplement : histoire des interfaces, charge cognitive, défilement infini et attention, avec des exemples et une grille pratique.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
-    <meta property="og:image" content="https://pontsti.github.io/og-image.png">
+    <meta property="og:image" content="https://pontsti.github.io/images/ihm-ergonomie-cognitive-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustration Ponts TI : Le défilement infini et notre attention">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="IHM, charge cognitive et défilement infini | Ponts TI">
-    <meta name="twitter:description" content="Pourquoi l'IHM compte, comment les interfaces ont évolué, ce que dit la recherche sur la charge cognitive, le défilement infini et l'attention, et comment concevoir des interfaces respectueuses.">
+    <meta name="twitter:description" content="L'IHM expliquée simplement : histoire des interfaces, charge cognitive, défilement infini et attention, avec des exemples et une grille pratique.">
+    <meta name="twitter:image" content="https://pontsti.github.io/images/ihm-ergonomie-cognitive-og.png">
     
     <meta name="theme-color" content="#0d1b2a">
     
@@ -48,8 +52,8 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "IHM et charge cognitive : des premières interfaces au défilement infini",
-      "description": "Pourquoi l'IHM compte, comment les interfaces ont évolué, ce que dit la recherche sur la charge cognitive, le défilement infini et l'attention, et comment concevoir des interfaces respectueuses.",
-      "image": "https://pontsti.github.io/og-image.png",
+      "description": "L'IHM expliquée simplement : histoire des interfaces, charge cognitive, défilement infini et attention, avec des exemples et une grille pratique.",
+      "image": "https://pontsti.github.io/images/ihm-ergonomie-cognitive-og.png",
       "author": {
         "@type": "Person",
         "name": "Hilal Goutas",
@@ -60,10 +64,15 @@
         "name": "Hilal Goutas"
       },
       "datePublished": "2026-01-14",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "url": "https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html",
       "inLanguage": "fr-CA"
     }
+    </script>
+
+        <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://pontsti.github.io/#articles"}, {"@type": "ListItem", "position": 3, "name": "IHM et charge cognitive", "item": "https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html"}]}
     </script>
 
     <link rel="stylesheet" href="../style.css">
@@ -114,6 +123,7 @@
             <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
             <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../lexique.html">Lexique</a></li>
             <li><a href="../index.html#apropos">À propos</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
         </ul>
@@ -127,11 +137,17 @@
             <div class="article-meta">
                 <span>Par Hilal Goutas</span>
                 <time datetime="2026-01">Janvier 2026</time>
-                <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
-                <span class="read-time">7 min</span>
+                <span>Mis à jour le <time datetime="2026-12-14">14 décembre 2026</time></span>
+                <span class="read-time">14 min</span>
             </div>
 
 
+
+
+
+            
+            
+            
             
             
             
@@ -144,115 +160,276 @@
                     Ce n'est pas seulement une question de volonté. C'est aussi une question de conception.
                 </p>
                 <p>
-                    C'est le domaine de l'IHM, l'interaction humain-machine : la façon dont les personnes et les logiciels
-                    se parlent. Cet article explique pourquoi l'IHM compte, comment les interfaces ont évolué,
-                    ce que dit la recherche sur la charge cognitive et l'attention, et comment concevoir
-                    des interfaces plus respectueuses. Il se termine par quelques gestes simples pour les utilisateurs.
+                    Une <strong>interface</strong>, c'est tout ce qui vous permet d'utiliser un logiciel :
+                    l'écran, les boutons, les menus, les messages, les sons.
+                    L'<strong>IHM</strong>, ou <strong>interaction humain-machine</strong>, est le domaine qui étudie
+                    comment les personnes utilisent ces interfaces, et comment les rendre plus simples et plus sûres.
+                </p>
+                <p>
+                    Cet article suit un fil simple. D'abord, pourquoi l'IHM compte et comment les interfaces ont changé.
+                    Ensuite, ce que la recherche sait de notre attention, et pourquoi il est si difficile d'arrêter de défiler.
+                    Enfin, des moyens concrets d'agir, que vous conceviez des logiciels ou que vous les utilisiez.
+                    Un petit lexique, à la fin, reprend tous les termes techniques.
                 </p>
 
                 <h2>Pourquoi l'IHM est-elle si importante&nbsp;?</h2>
                 <p>
                     Chaque écran décide de ce qui est facile et de ce qui est difficile.
-                    Un bouton bien placé fait gagner du temps. Un message d'erreur clair évite un appel au soutien technique.
-                    Un formulaire mal conçu, au contraire, crée des erreurs, de la fatigue et parfois de l'exclusion.
+                    Pensez à un formulaire en ligne pour une demande officielle.
+                    S'il dit clairement quelle pièce fournir, vous le remplissez en dix minutes.
+                    S'il affiche « Erreur 400 » sans autre explication, vous recommencez, vous appelez, ou vous abandonnez.
                 </p>
                 <p>
-                    Pour une personne qui développe ou analyse des systèmes, l'IHM n'est donc pas un détail de présentation.
-                    Elle touche la qualité du logiciel, sa sécurité, son accessibilité et le bien-être de ceux qui l'utilisent tous les jours.
+                    Pour une personne qui travaille en <strong>TI</strong> (technologies de l'information),
+                    l'IHM n'est donc pas une question de décoration. Elle touche la qualité du logiciel, sa sécurité,
+                    son accessibilité et le bien-être des gens qui l'utilisent tous les jours.
                 </p>
 
                 <h2>Comment les interfaces ont-elles évolué&nbsp;?</h2>
                 <p>
                     En quelques décennies, la façon de « parler » à un ordinateur a beaucoup changé.
-                    Chaque étape a rendu l'informatique plus facile à apprendre, mais a aussi changé notre façon d'y prêter attention.
+                    Chaque étape a rendu l'informatique plus facile à apprendre.
+                    Chacune a aussi changé notre façon d'y prêter attention.
                 </p>
                 <ul class="feature-list">
-                    <li><strong>Les commandes.</strong> Au début, on tapait des instructions précises, une à la fois. Il fallait les connaître par cœur.</li>
-                    <li><strong>La souris et les fenêtres.</strong> En 1968, Douglas Engelbart présente en public la souris et plusieurs fenêtres à l'écran. Dans les années 1970, le centre de recherche Xerox PARC crée l'Alto, avec icônes, menus et fenêtres.</li>
-                    <li><strong>L'interface graphique pour tous.</strong> En 1984, le Macintosh d'Apple rend ces idées accessibles au grand public : on pointe et on clique au lieu de mémoriser des commandes.</li>
-                    <li><strong>Le Web et le téléphone tactile.</strong> Le Web relie les pages entre elles par des liens, puis les téléphones intelligents mettent l'écran dans notre poche, toujours allumé, avec des notifications.</li>
-                    <li><strong>L'IA conversationnelle.</strong> Pour le Nielsen Norman Group, c'est un troisième grand modèle d'interaction : on ne dit plus à l'ordinateur <em>comment</em> faire, on lui dit <em>ce qu'on veut obtenir</em>.</li>
+                    <li><strong>Les commandes.</strong> Au début, on tapait des instructions écrites, une à la fois, dans une <strong>ligne de commande</strong>. Il fallait les connaître par cœur, sans aucune aide visuelle.</li>
+                    <li><strong>La souris et les fenêtres.</strong> En 1968, le chercheur Douglas Engelbart présente en public la souris et plusieurs fenêtres à l'écran. Dans les années 1970, le Xerox PARC, centre de recherche de l'entreprise Xerox en Californie, crée l'Alto. C'est un ordinateur avec icônes, menus et fenêtres.</li>
+                    <li><strong>L'interface graphique pour tous.</strong> En 1984, le Macintosh d'Apple apporte ces idées au grand public. On pointe et on clique au lieu de mémoriser des commandes.</li>
+                    <li><strong>Le Web et le téléphone tactile.</strong> Le Web relie les pages entre elles par des liens. Puis les téléphones intelligents mettent l'écran dans notre poche, toujours allumé, avec des <strong>notifications</strong> : ces messages qui s'affichent pour attirer notre attention.</li>
+                    <li><strong>L'IA conversationnelle.</strong> Avec l'IA (intelligence artificielle), on écrit sa demande en langage courant, comme à une personne. Le Nielsen Norman Group est un cabinet américain de recherche sur la facilité d'utilisation des sites et des logiciels. Il y voit un nouveau grand modèle d'interaction : on ne dit plus à l'ordinateur <em>comment</em> faire, on lui dit <em>ce qu'on veut obtenir</em>.</li>
                 </ul>
                 <p>
-                    Ce dernier changement est récent, et ses effets sur la façon de travailler sont encore étudiés.
+                    Ce dernier changement est récent. Ses effets sur notre façon de travailler sont encore étudiés.
                 </p>
 
                 <h2>Combien d'informations pouvons-nous traiter à la fois&nbsp;?</h2>
                 <p>
                     Moins qu'on ne le pense. La <strong>mémoire de travail</strong> est l'espace où l'on garde
-                    une information pendant qu'on s'en sert, comme un code reçu par texto le temps de le taper.
+                    une information pendant qu'on s'en sert. C'est elle qui retient un code reçu par texto, le temps de le taper.
                     Selon une synthèse du psychologue Nelson Cowan (2001), elle retient environ quatre éléments à la fois.
                 </p>
                 <p>
-                    La <strong>théorie de la charge cognitive</strong>, proposée par John Sweller à la fin des années 1980,
-                    part de cette limite. Tout ce qui demande un effort mental inutile (un écran encombré, un vocabulaire flou,
-                    des étapes en trop) prend de la place qui manque ensuite pour comprendre et décider.
+                    La <strong>charge cognitive</strong> désigne l'effort mental qu'une tâche nous demande.
+                    La théorie de la charge cognitive, proposée par le chercheur John Sweller à la fin des années 1980,
+                    part de la limite de la mémoire de travail. Tout effort inutile prend de la place qui manque ensuite
+                    pour comprendre et décider : un écran encombré, un mot vague, une étape de trop.
                 </p>
                 <p>
-                    Plus il y a de choix, plus la décision prend du temps : c'est la loi de Hick, décrite en 1952.
-                    En pratique, regroupez les informations par thème, montrez seulement ce qui sert à l'étape en cours,
-                    et proposez une seule action principale par écran.
+                    Le nombre de choix compte aussi. Plus il y en a, plus la décision prend du temps.
+                    On appelle cette observation la <strong>loi de Hick</strong>, du nom du psychologue qui l'a décrite en 1952.
+                </p>
+                <p>
+                    <strong>Exemple concret.</strong> Un formulaire qui demande vingt informations sur une seule page fatigue vite.
+                    Le même formulaire découpé en quatre étapes courtes, avec un titre clair pour chacune, demande moins d'effort.
+                    Il n'y a pas moins de questions : il y en a simplement moins à garder en tête à chaque moment.
                 </p>
 
                 <h2>Pourquoi est-il si difficile d'arrêter de faire défiler&nbsp;?</h2>
                 <p>
                     Le <strong>défilement infini</strong> charge automatiquement du nouveau contenu quand on arrive en bas de l'écran.
-                    Il a été conçu en 2006 par Aza Raskin, un concepteur d'interfaces, pour éviter de cliquer sur « page suivante ».
-                    L'intention était de simplifier la navigation.
+                    Il n'y a jamais de « fin de page ». On le trouve dans la plupart des réseaux sociaux,
+                    sous la forme d'un <strong>fil</strong> : la suite de publications qui défile sans arrêt.
                 </p>
                 <p>
-                    Le problème : il retire les <strong>points d'arrêt naturels</strong>. La fin d'une page était un moment
-                    où l'on se demandait « je continue ou j'arrête ? ». Sans ce moment, on continue souvent sans l'avoir décidé.
+                    Cette technique a été conçue en 2006 par Aza Raskin, un concepteur d'interfaces.
+                    Son but était de simplifier la navigation : ne plus avoir à cliquer sur « page suivante ».
+                </p>
+                <p>
+                    Le problème, c'est qu'elle retire les <strong>points d'arrêt naturels</strong>.
+                    La fin d'une page était un petit moment de décision : « je continue ou j'arrête ? ».
+                    Sans ce moment, on continue souvent sans l'avoir vraiment décidé.
                     Aza Raskin a lui-même dit regretter la façon dont son invention a été utilisée pour capter l'attention.
                 </p>
                 <p>
-                    Le Nielsen Norman Group, une référence en ergonomie, apporte une nuance utile. Le défilement infini convient
-                    pour parcourir un contenu sans but précis. Il convient mal quand on cherche quelque chose de précis :
-                    il devient difficile de retrouver un élément déjà vu, d'atteindre le bas de la page, ou de naviguer au clavier
-                    et avec un lecteur d'écran.
-                </p>
-                <p>
-                    Au Québec, la question a aussi été soulevée. En 2025, la Commission spéciale de l'Assemblée nationale
-                    sur les impacts des écrans chez les jeunes a recommandé de classer les mécaniques de conception
-                    inappropriées pour les mineurs, en citant notamment les flux continus et le défilement infini.
+                    Le Nielsen Norman Group apporte une nuance utile. Le défilement infini convient pour parcourir sans but précis,
+                    comme feuilleter un magazine. Il convient mal quand on cherche quelque chose.
+                    Il devient alors difficile de retrouver un élément déjà vu ou d'atteindre le bas de la page.
+                    Il pose aussi problème aux personnes qui naviguent au clavier ou avec un <strong>lecteur d'écran</strong>,
+                    un logiciel qui lit le contenu de l'écran à voix haute.
                 </p>
 
                 <h2>Sommes-nous vraiment moins concentrés et moins patients&nbsp;?</h2>
                 <p>
                     Vous avez peut-être lu que notre attention dure « huit secondes, moins qu'un poisson rouge ».
-                    Ce chiffre ne vient d'aucune étude scientifique. Il s'agit d'un mythe, plusieurs fois démenti.
+                    Ce chiffre ne vient d'aucune étude scientifique. C'est un mythe, démenti à plusieurs reprises.
                 </p>
                 <p>
-                    Des recherches sérieuses montrent toutefois un changement. La chercheuse Gloria Mark (Université de Californie à Irvine)
-                    mesure depuis le début des années 2000 combien de temps on reste sur un même écran avant de passer à autre chose.
+                    Des recherches sérieuses montrent toutefois un changement. La chercheuse Gloria Mark,
+                    de l'Université de Californie à Irvine, mesure depuis le début des années 2000
+                    combien de temps on reste sur un même écran avant de passer à autre chose.
                     En 2004, c'était environ deux minutes et demie. Entre 2016 et 2020, la moyenne était d'environ 47 secondes.
-                    Selon elle, nous nous interrompons nous-mêmes environ la moitié du temps.
+                    Selon elle, nous nous interrompons nous-mêmes environ la moitié du temps, sans qu'une notification nous y pousse.
                 </p>
                 <p>
                     Il faut rester prudent : ces mesures portent sur l'attention <em>devant un écran</em>,
-                    pas sur notre capacité à nous concentrer en général. Ce qui a surtout changé, c'est le nombre de sollicitations
-                    autour de nous. Quant à la patience, les repères de temps de réponse établis par Jakob Nielsen en 1993
-                    restent utiles : une réponse en moins d'une seconde ne coupe pas le fil de la pensée ;
-                    au-delà de dix secondes, l'attention part ailleurs si rien n'indique ce qui se passe.
+                    pas sur notre capacité à nous concentrer en général. Ce qui a surtout changé,
+                    c'est le nombre de sollicitations autour de nous.
+                </p>
+                <p>
+                    Côté patience, des repères établis par l'expert en ergonomie Jakob Nielsen en 1993 restent utiles.
+                    Si un logiciel répond en moins d'une seconde, on garde le fil de sa pensée.
+                    S'il met plus de dix secondes sans rien indiquer, l'attention part ailleurs.
                 </p>
 
-                <h2>Comment concevoir les nouvelles interfaces de façon responsable&nbsp;?</h2>
+                <h2>Faut-il limiter les interfaces qui poussent à défiler&nbsp;?</h2>
                 <p>
-                    Les développeurs et les analystes ont plus de pouvoir qu'ils ne le croient. Quelques principes :
+                    Le défilement n'est pas un problème en soi. Parcourir des photos ou des nouvelles peut être agréable.
+                    La difficulté vient de l'addition de plusieurs mécanismes :
                 </p>
                 <ul class="feature-list">
-                    <li><strong>Garder des points d'arrêt.</strong> Pour une recherche ou une liste de résultats, préférez la pagination ou un bouton « Afficher plus ». Mémorisez la position de la personne quand elle revient.</li>
-                    <li><strong>Respecter le temps de réponse.</strong> Au-delà d'une seconde, montrez que le système travaille. Pour une longue tâche, affichez une barre de progression.</li>
-                    <li><strong>Limiter les notifications.</strong> Regroupez-les et laissez la personne choisir lesquelles elle reçoit.</li>
-                    <li><strong>Réduire la charge cognitive.</strong> Une action principale par écran, des valeurs par défaut sensées, un vocabulaire simple.</li>
-                    <li><strong>Éviter les designs trompeurs</strong> (<span lang="en">dark patterns</span>) : un bouton « refuser » caché, une fausse urgence, une désinscription compliquée. Une question aide : est-ce que cet élément aide la personne, ou la pousse-t-il à faire ce qu'elle n'aurait pas choisi ?</li>
-                    <li><strong>Concevoir pour l'accessibilité dès le départ.</strong> La référence est le WCAG 2.2 du W3C ; au Québec, les sites publics suivent le standard SGQRI 008 3.0. Pensez au clavier, aux lecteurs d'écran et au réglage « réduire les animations ».</li>
-                    <li><strong>Rendre l'IA compréhensible.</strong> Avec un assistant conversationnel, montrez ce que le système a compris de la demande, et permettez de corriger facilement.</li>
+                    <li>un fil sans fin ;</li>
+                    <li>la <strong>lecture automatique</strong>, qui lance la vidéo suivante sans qu'on la choisisse ;</li>
+                    <li>des notifications qui ramènent dans l'application ;</li>
+                    <li>des <strong>recommandations</strong> très personnalisées : un programme choisit les contenus selon ce que vous avez déjà regardé.</li>
                 </ul>
                 <p>
-                    L'accessibilité aide d'ailleurs tout le monde : la personne en situation de handicap
-                    (voir <a href="handicap-emploi-ti-quebec.html">l'article sur le handicap et l'emploi en TI</a>),
-                    mais aussi celle qui lit au soleil sur un téléphone, ou dans sa deuxième langue.
+                    Chacun, seul, peut être utile. Ensemble, ils rendent l'arrêt beaucoup plus difficile.
+                </p>
+                <p>
+                    Derrière ces choix, il y a souvent un <strong>modèle d'affaires</strong>, c'est-à-dire la façon dont l'entreprise gagne de l'argent.
+                    Quand le revenu dépend de la publicité, chaque minute passée dans l'application compte.
+                    Le temps d'utilisation devient alors l'objectif, même quand il ne correspond plus à ce que la personne voulait faire.
+                </p>
+                <p>
+                    Les autorités commencent à s'en mêler. Dans l'Union européenne (UE), la législation sur les services numériques
+                    (en anglais, <span lang="en">Digital Services Act</span>) interdit depuis février 2024 aux plateformes en ligne
+                    de concevoir des interfaces qui trompent ou manipulent leurs utilisateurs.
+                    En février 2026, la Commission européenne a conclu, à titre préliminaire, que la conception de TikTok
+                    enfreignait cette loi. Elle visait notamment le défilement infini, la lecture automatique, les notifications et les recommandations.
+                    TikTok conteste ces conclusions, et la procédure n'est pas terminée.
+                </p>
+                <p>
+                    Au Québec, la question a aussi été soulevée. En 2025, la Commission spéciale de l'Assemblée nationale
+                    sur les impacts des écrans chez les jeunes a recommandé de classer les mécaniques de conception
+                    qui ne conviennent pas aux mineurs. Elle citait notamment les fils continus et le défilement infini.
+                </p>
+
+                <h2>Concevoir de façon responsable, est-ce perdre des utilisateurs&nbsp;?</h2>
+                <p>
+                    C'est la vraie question, et elle n'a pas de réponse simple.
+                    Ajouter des points d'arrêt peut réduire le temps passé dans une application, au moins à court terme.
+                </p>
+                <p>
+                    Un exemple montre cette tension. En 2018, Instagram a ajouté le message « Vous êtes à jour »
+                    quand on avait vu les publications des deux derniers jours. C'était un vrai point d'arrêt.
+                    Deux ans plus tard, l'application a placé des suggestions de publications sous ce message.
+                </p>
+                <p>
+                    Mais le temps passé n'est pas la seule mesure du succès. Trois arguments plaident pour une conception plus respectueuse :
+                </p>
+                <ul class="feature-list">
+                    <li><strong>La confiance.</strong> Une personne qui se sent manipulée finit souvent par se méfier de l'application.</li>
+                    <li><strong>Le risque légal.</strong> Les règles se resserrent, surtout pour les mineurs. Corriger une conception après coup coûte plus cher.</li>
+                    <li><strong>La plupart des logiciels n'en dépendent pas.</strong> Dans une application de paie, un site gouvernemental ou un outil interne, le but est que la personne termine sa tâche vite et sans erreur. Là, concevoir de façon responsable ne fait rien perdre : c'est simplement faire un bon logiciel.</li>
+                </ul>
+                <p>
+                    Ces arguments ne règlent pas tout. Dans une entreprise dont le revenu dépend de l'attention, le choix reste difficile.
+                    Il dépend alors des valeurs de l'entreprise, de la loi et des discussions au sein de l'équipe.
+                </p>
+
+                <h2>Concrètement, comment faire&nbsp;?</h2>
+                <p>
+                    Que vous soyez développeur, analyste ou testeur, vous pouvez agir à votre niveau.
+                    Voici huit pistes, chacune avec un exemple.
+                </p>
+                <h3>1. Partir du but de l'écran</h3>
+                <p>
+                    Demandez-vous d'abord : la personne vient-elle <strong>parcourir</strong>, ou <strong>trouver et accomplir</strong> quelque chose&nbsp;?
+                    Pour parcourir, un fil continu peut convenir. Pour chercher, préférez des pages numérotées ou un bouton « Afficher plus ».
+                </p>
+                <p>
+                    <strong>Exemple :</strong> dans une boutique en ligne, une personne ouvre un produit, puis revient à la liste.
+                    Elle devrait retrouver la liste à l'endroit exact où elle l'avait laissée, pas tout en haut.
+                </p>
+                <h3>2. Remettre des points d'arrêt</h3>
+                <p>
+                    Indiquez clairement quand la personne a tout vu. Évitez de lancer automatiquement le contenu suivant,
+                    ou permettez de désactiver cette fonction.
+                </p>
+                <p>
+                    <strong>Exemple :</strong> à la fin d'une liste de nouvelles, un simple message « Vous avez tout vu pour aujourd'hui »
+                    donne l'occasion de fermer l'application. Un rappel de temps doit permettre de s'arrêter vraiment, pas seulement s'afficher et disparaître.
+                </p>
+                <h3>3. Laisser le contrôle à la personne</h3>
+                <p>
+                    Laissez la personne choisir les notifications qu'elle reçoit, et regroupez-les plutôt que de les envoyer une par une.
+                    Les réglages importants, comme la lecture automatique ou les rappels, doivent être faciles à trouver.
+                    Pour les mineurs, les réglages les plus protecteurs devraient être activés par défaut.
+                </p>
+                <p>
+                    <strong>Exemple :</strong> au lieu de dix notifications dans la journée, un résumé à l'heure choisie par la personne.
+                </p>
+                <h3>4. Choisir les bons indicateurs</h3>
+                <p>
+                    Les <strong>indicateurs</strong> sont les chiffres que l'équipe suit pour savoir si une fonction « marche ».
+                    Si elle mesure seulement le temps passé dans l'application, elle sera poussée à l'augmenter.
+                </p>
+                <p>
+                    <strong>Exemple :</strong> ajoutez d'autres questions. La tâche est-elle terminée&nbsp;?
+                    Combien de temps a-t-elle pris&nbsp;? La personne est-elle satisfaite&nbsp;? Revient-elle par choix&nbsp;?
+                </p>
+                <h3>5. Éviter les designs trompeurs</h3>
+                <p>
+                    Un <strong>design trompeur</strong> (en anglais, <span lang="en">dark pattern</span>) est une interface conçue
+                    pour vous faire faire quelque chose que vous n'auriez pas choisi.
+                </p>
+                <p>
+                    <strong>Exemples :</strong> un bouton « Refuser » écrit en tout petit, un compte à rebours qui crée une fausse urgence,
+                    un abonnement qui se prend en un clic mais s'annule en dix étapes.
+                    Une question aide à les repérer : cet élément aide-t-il la personne, ou la pousse-t-il dans une direction qu'elle n'a pas choisie&nbsp;?
+                </p>
+                <h3>6. Respecter le temps et l'attention</h3>
+                <p>
+                    Si une action prend plus d'une seconde, montrez que le système travaille.
+                    Pour une longue tâche, affichez une barre de progression.
+                    Gardez une seule action principale par écran et un vocabulaire simple.
+                </p>
+                <p>
+                    <strong>Exemple :</strong> un bouton « Envoyer » qui affiche « Envoi en cours… » puis « Envoyé » évite que la personne clique trois fois.
+                </p>
+                <h3>7. Penser à l'accessibilité et à l'IA</h3>
+                <p>
+                    Un fil sans fin est difficile à utiliser au clavier ou avec un lecteur d'écran.
+                    Pour éviter ces obstacles, il existe des règles reconnues : les <strong>WCAG 2.2</strong>
+                    (<span lang="en">Web Content Accessibility Guidelines</span>, ou règles pour l'accessibilité des contenus Web).
+                    Elles sont publiées par le W3C, l'organisme international qui définit les standards du Web.
+                    Au Québec, les sites des organismes publics suivent le standard <strong>SGQRI 008 3.0</strong>,
+                    un standard du gouvernement du Québec qui s'appuie sur ces règles.
+                </p>
+                <p>
+                    Respectez aussi le réglage « réduire les animations » de l'appareil. Voir aussi
+                    <a href="handicap-emploi-ti-quebec.html">l'article sur le handicap et l'emploi en TI</a>.
+                </p>
+                <p>
+                    <strong>Exemple avec l'IA :</strong> un assistant conversationnel devrait reformuler ce qu'il a compris
+                    (« Vous voulez annuler la commande du 3 décembre ? ») et permettre de corriger facilement avant d'agir.
+                </p>
+                <h3>8. En parler en équipe</h3>
+                <p>
+                    Si une fonction vous semble pousser à un usage excessif, vous pouvez le dire de façon constructive.
+                    Décrivez le risque, proposez une solution de rechange, et suggérez de la tester auprès des utilisateurs.
+                </p>
+                <p>
+                    <strong>Exemple :</strong> « La lecture automatique risque de gêner les personnes qui veulent seulement voir une vidéo.
+                    Pourrait-on tester une version où elle est désactivée par défaut, et comparer les résultats ? »
+                    Une remarque appuyée sur des faits est plus facile à entendre qu'une critique.
+                </p>
+
+                <h2>Comment juger un écran en une minute&nbsp;?</h2>
+                <p>
+                    Pas besoin d'être spécialiste pour repérer une interface qui demande trop d'effort.
+                    Prenez une application que vous utilisez souvent, et posez-vous ces cinq questions :
+                </p>
+                <ul class="feature-list">
+                    <li>Est-ce que je comprends en quelques secondes à quoi sert cet écran&nbsp;?</li>
+                    <li>Y a-t-il une action principale clairement visible, ou plusieurs qui se disputent mon attention&nbsp;?</li>
+                    <li>Si je fais une erreur, le message m'explique-t-il comment la corriger&nbsp;?</li>
+                    <li>Est-ce que je sais quand j'ai terminé, ou quand j'ai tout vu&nbsp;?</li>
+                    <li>Puis-je faire la même chose au clavier seulement&nbsp;?</li>
+                </ul>
+                <p>
+                    Chaque « non » indique une piste d'amélioration.
+                    Cette grille peut aussi vous servir dans un exercice d'analyse d'interface, par exemple en entrevue.
                 </p>
 
                 <h2>Et comme utilisateur, que pouvez-vous faire&nbsp;?</h2>
@@ -261,8 +438,8 @@
                     Il s'agit plutôt de remettre des points d'arrêt là où l'interface les a retirés.
                 </p>
                 <ul class="feature-list">
-                    <li>Désactivez les notifications qui ne sont pas utiles, et regroupez les autres à certains moments de la journée.</li>
-                    <li>Utilisez les outils de « temps d'écran » de votre téléphone pour fixer une limite aux applications à défilement infini.</li>
+                    <li>Désactivez les notifications qui ne vous servent pas, et regroupez les autres à certains moments de la journée.</li>
+                    <li>Fixez une limite aux applications à défilement infini avec les outils de votre téléphone : « Temps d'écran » sur iPhone, « Bien-être numérique » sur Android.</li>
                     <li>Pour une tâche qui demande de la concentration, fermez les onglets et les applications qui n'y servent pas.</li>
                     <li>Avant d'ouvrir une application, demandez-vous ce que vous venez y chercher.</li>
                 </ul>
@@ -271,14 +448,37 @@
                 <ul class="feature-list">
                     <li>L'IHM décide de ce qui est facile ou difficile pour l'utilisateur. Elle touche la qualité, l'accessibilité et le bien-être.</li>
                     <li>Des commandes à l'IA conversationnelle, chaque nouvelle interface a changé notre façon de travailler et de faire attention.</li>
-                    <li>Notre mémoire de travail est limitée : moins de charge inutile, c'est plus de place pour comprendre.</li>
+                    <li>Notre mémoire de travail est limitée : moins d'effort inutile, c'est plus de place pour comprendre.</li>
                     <li>Le défilement infini retire les points d'arrêt. Il convient pour parcourir, mal pour chercher.</li>
+                    <li>Les autorités encadrent de plus en plus les interfaces qui poussent à défiler, surtout pour les mineurs.</li>
+                    <li>Concevoir de façon responsable, c'est partir du but de l'écran, remettre des points d'arrêt, laisser le contrôle et mesurer autre chose que le temps passé.</li>
                     <li>L'attention devant un écran a diminué, mais le « poisson rouge » est un mythe. Concepteurs comme utilisateurs peuvent agir.</li>
+                </ul>
+
+                <h2>Les mots de l'article, en clair</h2>
+                <p>D'autres mots de l'informatique sont expliqués dans le <a href="../lexique.html">lexique de Ponts TI</a>.</p>
+                <ul class="feature-list">
+                    <li><strong>Charge cognitive</strong> : l'effort mental qu'une tâche ou un écran nous demande.</li>
+                    <li><strong>Défilement infini</strong> : du contenu qui se charge sans fin quand on arrive en bas de l'écran.</li>
+                    <li><strong>Design trompeur</strong> (<span lang="en">dark pattern</span>) : une interface conçue pour pousser à un choix qu'on n'aurait pas fait.</li>
+                    <li><strong>Fil</strong> : la suite de publications qui défile dans un réseau social.</li>
+                    <li><strong>IA</strong> : intelligence artificielle.</li>
+                    <li><strong>IHM</strong> : interaction humain-machine, l'étude de la façon dont les personnes utilisent les logiciels.</li>
+                    <li><strong>Indicateur</strong> : un chiffre que l'équipe suit pour juger si une fonction atteint son but.</li>
+                    <li><strong>Interface</strong> : tout ce qui permet d'utiliser un logiciel (écran, boutons, menus, messages).</li>
+                    <li><strong>Lecteur d'écran</strong> : un logiciel qui lit le contenu de l'écran à voix haute.</li>
+                    <li><strong>Loi de Hick</strong> : plus il y a de choix, plus la décision prend du temps.</li>
+                    <li><strong>Mémoire de travail</strong> : la mémoire qui garde une information le temps de s'en servir.</li>
+                    <li><strong>SGQRI 008</strong> : le standard du gouvernement du Québec sur l'accessibilité des sites Web.</li>
+                    <li><strong>TI</strong> : technologies de l'information.</li>
+                    <li><strong>UE</strong> : Union européenne.</li>
+                    <li><strong>W3C</strong> : <span lang="en">World Wide Web Consortium</span>, l'organisme qui définit les standards du Web.</li>
+                    <li><strong>WCAG</strong> : <span lang="en">Web Content Accessibility Guidelines</span>, les règles internationales d'accessibilité du Web.</li>
                 </ul>
 
                 <div class="cta-box">
                     <h3>L'IHM et l'accessibilité vous intéressent&nbsp;?</h3>
-                    <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - IHM ergonomie - Ponts TI">goutas.hilal@gmail.com</a></p>
+                    <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - IHM et charge cognitive - Ponts TI">goutas.hilal@gmail.com</a></p>
                 </div>
 
                 <h2>Sources</h2>
@@ -289,12 +489,17 @@
                     <li>Cowan, N. — <a href="https://pubmed.ncbi.nlm.nih.gov/11515286/" target="_blank" rel="noopener" lang="en">The magical number 4 in short-term memory</a>, <em lang="en">Behavioral and Brain Sciences</em>, 2001</li>
                     <li>Sweller, J. — <em lang="en">Cognitive load during problem solving: Effects on learning</em>, <em lang="en">Cognitive Science</em>, 1988 ; Hick, W. E. — <em lang="en">On the rate of gain of information</em>, 1952</li>
                     <li>Défilement infini : NPR, <a href="https://www.npr.org/2026/04/07/nx-s1-5775917/why-infinite-scrolls-inventor-wants-to-kill-his-creation" target="_blank" rel="noopener" lang="en">Why infinite scroll's inventor wants to kill his creation</a>, 7 avril 2026 ; Nielsen Norman Group, <a href="https://www.nngroup.com/articles/infinite-scrolling-tips/" target="_blank" rel="noopener" lang="en">Infinite Scrolling: When to Use It, When to Avoid It</a>, 2022</li>
-                    <li>INSPQ — <a href="https://www.inspq.qc.ca/nouvelles/rapport-final-impacts-ecrans-sur-la-sante-des-jeunes" target="_blank" rel="noopener">Rapport final sur les impacts des écrans et des réseaux sociaux sur la santé des jeunes</a> (Commission spéciale, 29 mai 2025)</li>
+                    <li>Commission européenne — <a href="https://digital-strategy.ec.europa.eu/fr/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act" target="_blank" rel="noopener">La Commission conclut à titre préliminaire que la conception addictive de TikTok est contraire à la législation sur les services numériques</a>, 6 février 2026 ; Règlement (UE) 2022/2065 sur les services numériques, article 25</li>
+                    <li>Instagram — <a href="https://about.instagram.com/blog/announcements/introducing-youre-all-caught-up-in-feed" target="_blank" rel="noopener" lang="en">Introducing "You're All Caught Up" in Feed</a>, 2 juillet 2018 ; TechCrunch, <a href="https://techcrunch.com/2020/08/19/instagram-finds-new-ad-space-at-the-end-of-your-feed-with-launch-of-suggested-posts-feature" target="_blank" rel="noopener" lang="en">suggested posts</a>, 19 août 2020</li>
+                    <li>INSPQ (Institut national de santé publique du Québec) — <a href="https://www.inspq.qc.ca/nouvelles/rapport-final-impacts-ecrans-sur-la-sante-des-jeunes" target="_blank" rel="noopener">Rapport final sur les impacts des écrans et des réseaux sociaux sur la santé des jeunes</a> (Commission spéciale, 29 mai 2025)</li>
                     <li>Attention : University of California, <a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024" target="_blank" rel="noopener" lang="en">entrevue avec Gloria Mark</a>, 2024 ; Mark, G., <em lang="en">Attention Span</em>, 2023 ; mythe du poisson rouge : <em lang="en">The Wall Street Journal</em>, 17 février 2017 (en anglais)</li>
                     <li>Nielsen Norman Group — <a href="https://www.nngroup.com/articles/response-times-3-important-limits/" target="_blank" rel="noopener" lang="en">Response Times: The 3 Important Limits</a> (Nielsen, 1993)</li>
                     <li>W3C — <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a> ; Gouvernement du Québec — <a href="https://www.quebec.ca/gouvernement/ministeres-organismes/cybersecurite-numerique/publications/standard-accessibilite-sites-web" target="_blank" rel="noopener">Standard sur l'accessibilité des sites Web (SGQRI 008 3.0)</a></li>
                 </ul>
             </div>
+
+
+
 
 
             
@@ -305,7 +510,7 @@
                                 <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                                 LinkedIn
                             </a>
-                            <a href="mailto:?subject=Article Ponts TI - IHM et charge cognitive&body=Je te partage cet article : https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                            <a href="mailto:?subject=Article Ponts TI - IHM et charge cognitive&amp;body=Je te partage cet article : https://pontsti.github.io/articles/ihm-ergonomie-cognitive.html" class="share-btn share-email" aria-label="Partager par courriel"><svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                                 Courriel
                             </a>
                         </div>
@@ -325,6 +530,10 @@
                     <strong>La course technologique</strong>
                     <span>Spécialisation ou fondamentaux&nbsp;?</span>
                 </a>
+                <a href="../lexique.html" class="related-link">
+                    <strong>Lexique</strong>
+                    <span>Les mots de l'informatique, expliqués simplement</span>
+                </a>
             </div>
         
 </article>
@@ -342,6 +551,7 @@
             <a href="../articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
             <a href="../index.html#articles">Articles</a> ·
             <a href="../ressources.html">Ressources</a> ·
+            <a href="../lexique.html">Lexique</a> ·
             <a href="../index.html#faq">FAQ</a> ·
             <a href="../index.html#contact">Contact</a> ·
             <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
@@ -350,7 +560,7 @@
     </div>
 </footer>
 
-<button class="back-top" aria-label="Retour en haut de page" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button class="back-top" aria-label="Retour en haut de page" onclick="window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 

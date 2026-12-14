@@ -29,7 +29,10 @@
     <meta property="og:description" content="Comprendre ? extends T, ? super T, la règle PECS et l'invariance en Java, avec des exemples concrets, des schémas et chaque terme expliqué simplement.">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:site_name" content="Ponts TI">
-    <meta property="og:image" content="https://pontsti.github.io/og-image.png">
+    <meta property="og:image" content="https://pontsti.github.io/images/genericite-java-wildcards-pecs-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustration Ponts TI : Java : wildcards et règle PECS">
     <meta property="article:published_time" content="2026-05-07">
     <meta property="article:author" content="Hilal Goutas">
     <meta property="article:tag" content="Java">
@@ -38,7 +41,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Généricité Java : wildcards et règle PECS | Ponts TI">
     <meta name="twitter:description" content="Comprendre ? extends T, ? super T, la règle PECS et l'invariance en Java, avec des exemples concrets, des schémas et chaque terme expliqué simplement.">
-    <meta name="twitter:image" content="https://pontsti.github.io/og-image.png">
+    <meta name="twitter:image" content="https://pontsti.github.io/images/genericite-java-wildcards-pecs-og.png">
     <meta name="theme-color" content="#0d1b2a">
 
     <script type="application/ld+json">
@@ -58,7 +61,7 @@
         "url": "https://pontsti.github.io/"
       },
       "datePublished": "2026-05-07",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "url": "https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html",
       "inLanguage": "fr-CA",
       "keywords": [
@@ -73,8 +76,13 @@
         "développement logiciel"
       ],
       "proficiencyLevel": "Intermediate",
-      "image": "https://pontsti.github.io/og-image.png"
+      "image": "https://pontsti.github.io/images/genericite-java-wildcards-pecs-og.png"
     }
+    </script>
+
+        <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://pontsti.github.io/#articles"}, {"@type": "ListItem", "position": 3, "name": "Généricité Java : wildcards et PECS", "item": "https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html"}]}
     </script>
 
     <link rel="stylesheet" href="../style.css">
@@ -218,6 +226,7 @@
             <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
             <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../lexique.html">Lexique</a></li>
             <li><a href="../index.html#apropos">À propos</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
         </ul>
@@ -273,7 +282,7 @@ Rapport r = (Rapport) rapports.get(<span class="str">1</span>); <span class="err
         </div>
 
         <p>
-            Les <strong>génériques</strong> (<em lang="en">Generics</em>), introduits en Java 5, ont réglé ce problème. On déclare le type entre chevrons <code>&lt; &gt;</code>, et le <strong>compilateur</strong> (<em lang="en">compiler</em> — le programme qui transforme votre code Java en bytecode) vérifie la cohérence à la <strong>compilation</strong> (<em lang="en">compile time</em>). Les erreurs sont détectées avant même de lancer le programme.
+            Les <strong>génériques</strong> (<em lang="en">Generics</em>), introduits en Java 5, ont réglé ce problème. On déclare le type entre chevrons <code>&lt; &gt;</code>, et le <strong>compilateur</strong> (<em lang="en">compiler</em>) vérifie la cohérence à la <strong>compilation</strong> (<em lang="en">compile time</em>). Les erreurs sont détectées avant même de lancer le programme.
         </p>
 
         <div class="code-block" tabindex="0" role="region" aria-label="Exemple de code Java 2">
@@ -635,13 +644,13 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         <h2>8. Ce que ça change avec l'IA</h2>
 
         <p>
-            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais dans un contexte métier plus complexe — hiérarchies profondes, génériques imbriqués (<em lang="en">nested generics</em>) — l'IA peut confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. Et l'erreur ne saute pas aux yeux. Souvent, le code compile quand même, mais la méthode devient trop restrictive : elle refuse des appels qui devraient être permis. On ne s'en rend compte qu'au moment où quelqu'un essaie de l'utiliser avec un autre type.
+            GitHub Copilot et Claude génèrent ces wildcards sans sourciller. Pour des méthodes classiques, ils ont souvent raison. Mais le contexte métier est parfois plus complexe : hiérarchies profondes, génériques imbriqués (<em lang="en">nested generics</em>). L'IA (intelligence artificielle) peut alors confondre <code>extends</code> et <code>super</code> avec la même assurance qu'elle a quand elle a raison. Et l'erreur ne saute pas aux yeux. Souvent, le code compile quand même, mais la méthode devient trop restrictive : elle refuse des appels qui devraient être permis. On ne s'en rend compte qu'au moment où quelqu'un essaie de l'utiliser avec un autre type.
         </p>
 
         <div class="info-box">
             <h3>Le réflexe en revue de code</h3>
             <p>
-                Quand vous voyez un wildcard dans du code — généré par l'IA ou écrit par un collègue — posez une seule question : <em>est-ce que ce paramètre est utilisé en lecture ou en écriture ?</em>
+                Quand vous voyez un wildcard dans du code, généré par l'IA ou écrit par un collègue, posez une seule question. <em>Ce paramètre est-il utilisé en lecture ou en écriture ?</em>
                 Lecture → <code>extends</code>. Écriture → <code>super</code>. Les deux → type exact <code>T</code>.
             </p>
         </div>
@@ -679,7 +688,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
                 <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 Partager l'article
             </a>
-            <a href="mailto:?subject=Article Ponts TI - Généricité Java wildcards PECS&body=https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html"
+            <a href="mailto:?subject=Article Ponts TI - Généricité Java wildcards PECS&amp;body=https://pontsti.github.io/articles/genericite-java-wildcards-pecs.html"
                class="share-btn share-email" aria-label="Partager par courriel">
                 <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
                 Courriel
@@ -701,6 +710,10 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
             <strong>Carrière développeur / analyste</strong>
             <span>Évoluer dans le marché TI québécois</span>
         </a>
+                <a href="../lexique.html" class="related-link">
+                    <strong>Lexique</strong>
+                    <span>Les mots de l'informatique, expliqués simplement</span>
+                </a>
     </div>
 
 </article>
@@ -718,6 +731,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
             <a href="../articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
             <a href="../index.html#articles">Articles</a> ·
             <a href="../ressources.html">Ressources</a> ·
+            <a href="../lexique.html">Lexique</a> ·
             <a href="../index.html#faq">FAQ</a> ·
             <a href="../index.html#contact">Contact</a> ·
             <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
@@ -744,7 +758,7 @@ copier(dest, src); <span class="ok">// ✓ T est inféré comme FactureAvoir par
         if (backTop)  backTop.classList.toggle('visible', s > 400);
         if (nav)      nav.classList.toggle('scrolled', s > 10);
     }, {passive:true});
-    if (backTop) backTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+    if (backTop) backTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')}); });
 })();
 </script>
 <script src="../js/lecture.js" defer></script>
