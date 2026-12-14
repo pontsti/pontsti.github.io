@@ -42,6 +42,11 @@
     
     <meta name="theme-color" content="#0d1b2a">
     
+        <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Nos engagements", "item": "https://pontsti.github.io/engagements.html"}]}
+    </script>
+
     <link rel="stylesheet" href="style.css">
     
 </head>
@@ -85,6 +90,7 @@
             <li><a href="index.html#articles">Articles</a></li>
             <li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
             <li><a href="ressources.html">Liens utiles</a></li>
+            <li><a href="lexique.html">Lexique</a></li>
             <li><a href="index.html#apropos">À propos</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
@@ -208,6 +214,7 @@
             <a href="articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
             <a href="index.html#articles">Articles</a> ·
             <a href="ressources.html">Ressources</a> ·
+            <a href="lexique.html">Lexique</a> ·
             <a href="index.html#faq">FAQ</a> ·
             <a href="index.html#contact">Contact</a> ·
             <a href="engagements.html">Nos engagements (charte et accessibilité)</a>
@@ -216,7 +223,7 @@
     </div>
 </footer>
 
-<button class="back-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button class="back-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 

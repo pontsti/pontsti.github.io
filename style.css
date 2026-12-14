@@ -558,3 +558,15 @@ html[data-theme="dark"] .seo-intro strong { color: var(--text-light); }
 .theme-toggle:hover { background: rgba(255,255,255,0.1); }
 @media (forced-colors: active) { .theme-toggle { border: 1px solid ButtonText; } }
 @media print { .theme-bar { display: none; } }
+
+/* Respiration du texte (décembre 2026) : un peu plus d'espace entre les paragraphes et avant chaque section.
+   Une revue de la recherche en IHM menée par l'équipe Web de Wikimédia recommande cet espacement pour faciliter le balayage.
+   L'espace des paragraphes suit la taille du texte choisie (A, A+, A++). */
+.article-page .article-full p { margin-bottom: 1.15em; }
+:where(.article-page main) h2 { margin-top: var(--space-12); }
+:where(.article-page main) h3 { margin-top: var(--space-8); }
+
+/* Lexique (décembre 2026) : liste de définitions lisible, un terme par bloc */
+.lexique { margin: 0 0 var(--space-6); }
+.lexique dt { font-weight: 700; color: var(--text); margin-top: var(--space-5); }
+.lexique dd { margin: var(--space-1, 0.25rem) 0 0; color: var(--text-light); line-height: 1.7; }

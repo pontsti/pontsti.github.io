@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
+    
+    <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    
+    <title>Lexique de l'informatique : les mots expliqués simplement | Ponts TI</title>
+    <meta name="description" content="Les sigles et les mots de l'informatique et de l'emploi au Québec, expliqués en une ou deux phrases : TI, IA, AEC, PRIIME, infonuagique, API et plus.">
+    <meta name="author" content="Hilal Goutas">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://pontsti.github.io/lexique.html">
+    <link rel="sitemap" type="application/xml" href="https://pontsti.github.io/sitemap.xml">
+    
+    <link rel="alternate" hreflang="fr-CA" href="https://pontsti.github.io/lexique.html">
+    <link rel="alternate" hreflang="fr" href="https://pontsti.github.io/lexique.html">
+    <link rel="alternate" hreflang="x-default" href="https://pontsti.github.io/lexique.html">
+    
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pontsti.github.io/lexique.html">
+    <meta property="og:title" content="Lexique de l'informatique : les mots expliqués simplement | Ponts TI">
+    <meta property="og:description" content="Les sigles et les mots de l'informatique et de l'emploi au Québec, expliqués en une ou deux phrases : TI, IA, AEC, PRIIME, infonuagique, API et plus.">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:site_name" content="Ponts TI">
+    <meta property="og:image" content="https://pontsti.github.io/og-image.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lexique de l'informatique : les mots expliqués simplement | Ponts TI">
+    <meta name="twitter:description" content="Les sigles et les mots de l'informatique et de l'emploi au Québec, expliqués en une ou deux phrases : TI, IA, AEC, PRIIME, infonuagique, API et plus.">
+    
+    <meta name="theme-color" content="#0d1b2a">
+    
+        <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Lexique", "item": "https://pontsti.github.io/lexique.html"}]}
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="article-page">
+    <a href="#main" class="skip-link">Aller au contenu</a>
+    
+    <header class="header">
+    <div class="container">
+        <div class="logo">
+            <a href="index.html" aria-label="Ponts TI — retour à l'accueil">
+                <svg class="logo-icon" viewBox="0 0 96 58" fill="none" aria-hidden="true" role="img">
+    <title>Logo Ponts TI</title>
+    <path d="M6 48 Q48 8 90 48" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <line x1="6" y1="48" x2="90" y2="48" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="26" y1="32" x2="26" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="48" y1="16" x2="48" y2="48" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="70" y1="32" x2="70" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="12" r="4" fill="#5eead4"/>
+</svg>
+                <p class="site-title">Ponts <span>TI</span></p>
+            </a>
+        </div>
+        <p class="tagline-main">Trouver un emploi en informatique au Québec</p>
+        <p class="tagline-services">
+            <span>CV</span><span class="separator" aria-hidden="true">•</span>
+            <span>Entrevue</span><span class="separator" aria-hidden="true">•</span>
+            <span>Intégration</span><span class="dash" aria-hidden="true">—</span>
+            <span class="target">Pour tous les parcours</span>
+        </p>
+        <div class="header-actions">
+            <span class="badge">Bénévole</span>
+            <a href="https://www.linkedin.com/in/hilal-goutas-65a7383b/" target="_blank" rel="noopener" class="linkedin-link" aria-label="Profil LinkedIn de Hilal Goutas">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn
+            </a>
+        </div>
+    </div>
+</header>
+    
+    <nav aria-label="Navigation principale">
+    <ul>
+            <li><a href="index.html#articles">Articles</a></li>
+            <li><a href="articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="ressources.html">Liens utiles</a></li>
+            <li><a href="lexique.html" class="active" aria-current="page">Lexique</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+</nav>
+    
+    <main id="main" class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><strong>Lexique</strong></nav>
+
+        <section class="section">
+            <h1>Lexique : les mots de l'informatique, expliqués simplement</h1>
+
+            <div class="article-meta">
+                <span>Par <strong>Hilal Goutas</strong></span>
+                <time datetime="2026-12-14">Mis à jour le 14 décembre 2026</time>
+            </div>
+
+            <div class="article-full">
+                <p>Les articles de Ponts TI utilisent des sigles et des mots techniques. Ils sont expliqués la première fois qu'ils apparaissent. Cette page les rassemble, pour vous y retrouver d'un coup d'œil.</p>
+                <p>Les mots sont classés par ordre alphabétique. Quand un article en parle plus longuement, un lien vous y mène. Un mot manque&nbsp;? <a href="mailto:goutas.hilal@gmail.com?subject=Lexique%20-%20Ponts%20TI">Écrivez-moi</a>.</p>
+
+                <h2 id="lettre-a">A</h2>
+                <dl class="lexique">
+                    <dt>Accommodement</dt>
+                    <dd>Une adaptation du poste ou des conditions de travail pour une personne en situation de handicap : logiciel, horaire, équipement. Au Québec, l'employeur doit l'offrir s'il ne lui cause pas une contrainte excessive. <a href="articles/handicap-emploi-ti-quebec.html">Lire l'article : Handicap et emploi en TI</a>.</dd>
+                    <dt>AEC</dt>
+                    <dd>Attestation d'études collégiales. Une formation technique courte, offerte dans un cégep, qui mène directement à un métier. <a href="articles/reconversion-informatique-quebec.html">Lire l'article : Reconversion en informatique</a>.</dd>
+                    <dt>Agile (méthode)</dt>
+                    <dd>Une façon de mener un projet par courtes étapes, en montrant souvent le travail au client et en ajustant au fur et à mesure. <a href="articles/gestion-tensions-clients-agile.html">Lire l'article : Tensions avec les clients en agile</a>.</dd>
+                    <dt>API</dt>
+                    <dd>Une porte d'entrée qu'un logiciel ouvre pour que d'autres logiciels puissent lui demander des données ou des actions. Une API REST est la forme la plus courante sur le Web.</dd>
+                    <dt>ATS</dt>
+                    <dd>De l'anglais <span lang="en">Applicant Tracking System</span>. Le logiciel où les employeurs reçoivent et trient les candidatures, souvent par mots-clés. <a href="articles/cv-developpeur-analyste-format-quebecois.html">Lire l'article : Le CV au format québécois</a>.</dd>
+                    <dt>Authentification multifacteur</dt>
+                    <dd>Prouver son identité avec deux éléments ou plus : un mot de passe et un code reçu sur le téléphone, par exemple. Elle réduit beaucoup le risque de vol de compte. <a href="articles/ia-casser-chiffrement-rsa.html">Lire l'article : L'IA et le chiffrement RSA</a>.</dd>
+                    <dt>AWS, Azure</dt>
+                    <dd>Les services d'infonuagique d'Amazon (<span lang="en">Amazon Web Services</span>) et de Microsoft. <a href="articles/certifications-ti-valeur-ou-mode.html">Lire l'article : Certifications TI</a>.</dd>
+                </dl>
+                <h2 id="lettre-b">B</h2>
+                <dl class="lexique">
+                    <dt>BPMN, UML</dt>
+                    <dd>Deux façons normalisées de dessiner : BPMN pour les processus d'affaires, UML pour la structure d'un logiciel. Les analystes les utilisent souvent.</dd>
+                </dl>
+                <h2 id="lettre-c">C</h2>
+                <dl class="lexique">
+                    <dt>Cadriciel</dt>
+                    <dd>En anglais, <span lang="en">framework</span>. Un ensemble d'outils et de règles prêts à l'emploi pour construire un logiciel plus vite, par exemple Spring en Java.</dd>
+                    <dt>Cas de test</dt>
+                    <dd>Un scénario qui vérifie qu'une fonction marche comme prévu : on décrit l'action, les données utilisées et le résultat attendu. <a href="articles/cas-test-sans-connaissance-fonctionnelle.html">Lire l'article : Cas de test sans connaissance fonctionnelle</a>.</dd>
+                    <dt>Charge cognitive</dt>
+                    <dd>L'effort mental qu'une tâche ou un écran nous demande. Moins il y a d'effort inutile, plus il reste de place pour comprendre. <a href="articles/ihm-ergonomie-cognitive.html">Lire l'article : IHM et charge cognitive</a>.</dd>
+                    <dt>Chiffrement</dt>
+                    <dd>Transformer une information pour que seules les personnes qui ont la bonne clé puissent la lire. <a href="articles/ia-casser-chiffrement-rsa.html">Lire l'article : L'IA et le chiffrement RSA</a>.</dd>
+                    <dt>Cloud, infonuagique</dt>
+                    <dd>Des logiciels et des données hébergés sur les serveurs d'un fournisseur, et non sur nos propres ordinateurs. <a href="articles/panne-microsoft-365-dependance-cloud.html">Lire l'article : La panne Microsoft 365</a>.</dd>
+                    <dt>Compilateur</dt>
+                    <dd>Le programme qui traduit le code écrit par une personne en un code que la machine peut exécuter. Il signale aussi certaines erreurs avant l'exécution. <a href="articles/genericite-java-wildcards-pecs.html">Lire l'article : Généricité Java</a>.</dd>
+                </dl>
+                <h2 id="lettre-d">D</h2>
+                <dl class="lexique">
+                    <dt>DEC</dt>
+                    <dd>Diplôme d'études collégiales. Au cégep, le DEC technique dure trois ans et mène au marché du travail. <a href="articles/reconversion-informatique-quebec.html">Lire l'article : Reconversion en informatique</a>.</dd>
+                    <dt>DEP</dt>
+                    <dd>Diplôme d'études professionnelles. Une formation de métier, au secondaire, par exemple en soutien informatique.</dd>
+                    <dt>Design trompeur</dt>
+                    <dd>En anglais, <span lang="en">dark pattern</span>. Une interface conçue pour pousser à un choix qu'on n'aurait pas fait, comme un bouton « Refuser » caché. <a href="articles/ihm-ergonomie-cognitive.html">Lire l'article : IHM et charge cognitive</a>.</dd>
+                    <dt>DevOps</dt>
+                    <dd>Une façon de travailler qui rapproche le développement et l'exploitation des logiciels, avec beaucoup d'automatisation.</dd>
+                    <dt>Défilement infini</dt>
+                    <dd>Du contenu qui se charge sans fin quand on arrive en bas de l'écran. Il n'y a plus de « fin de page ». <a href="articles/ihm-ergonomie-cognitive.html">Lire l'article : IHM et charge cognitive</a>.</dd>
+                </dl>
+                <h2 id="lettre-g">G</h2>
+                <dl class="lexique">
+                    <dt>Git</dt>
+                    <dd>L'outil le plus utilisé pour garder l'historique du code et travailler à plusieurs sur les mêmes fichiers.</dd>
+                </dl>
+                <h2 id="lettre-h">H</h2>
+                <dl class="lexique">
+                    <dt>Hameçonnage</dt>
+                    <dd>En anglais, <span lang="en">phishing</span>. Un faux message qui imite une banque, un employeur ou un proche pour obtenir un mot de passe ou de l'argent. <a href="articles/ia-casser-chiffrement-rsa.html">Lire l'article : L'IA et le chiffrement RSA</a>.</dd>
+                    <dt>HTTP</dt>
+                    <dd>Le protocole du Web : la façon dont un navigateur demande une page à un serveur. Le « s » de HTTPS indique que l'échange est chiffré.</dd>
+                </dl>
+                <h2 id="lettre-i">I</h2>
+                <dl class="lexique">
+                    <dt>IA</dt>
+                    <dd>Intelligence artificielle. Des logiciels qui produisent du texte, du code ou des images à partir d'une demande, ou qui repèrent des tendances dans des données. <a href="articles/ia-outils-programmation.html">Lire l'article : L'IA en TI</a>.</dd>
+                    <dt>IHM</dt>
+                    <dd>Interaction humain-machine. Le domaine qui étudie comment les personnes utilisent les logiciels, et comment les rendre plus simples et plus sûrs. <a href="articles/ihm-ergonomie-cognitive.html">Lire l'article : IHM et charge cognitive</a>.</dd>
+                    <dt>Intégration continue</dt>
+                    <dd>Le code est vérifié et assemblé automatiquement à chaque changement, pour détecter les erreurs tôt.</dd>
+                </dl>
+                <h2 id="lettre-j">J</h2>
+                <dl class="lexique">
+                    <dt>Journaux (logs)</dt>
+                    <dd>Les lignes qu'un logiciel écrit pendant qu'il fonctionne : actions, avertissements, erreurs. On les lit pour comprendre une panne. <a href="articles/ia-outils-programmation.html">Lire l'article : L'IA en TI</a>.</dd>
+                </dl>
+                <h2 id="lettre-l">L</h2>
+                <dl class="lexique">
+                    <dt>Lecteur d'écran</dt>
+                    <dd>Un logiciel qui lit à voix haute ou en braille le contenu de l'écran. Les personnes non voyantes l'utilisent avec le clavier. <a href="articles/handicap-emploi-ti-quebec.html">Lire l'article : Handicap et emploi en TI</a>.</dd>
+                </dl>
+                <h2 id="lettre-m">M</h2>
+                <dl class="lexique">
+                    <dt>MII</dt>
+                    <dd>Ministère de l'Immigration et de l'Intégration du Québec. Il s'appelait MIFI jusqu'en octobre 2026.</dd>
+                </dl>
+                <h2 id="lettre-p">P</h2>
+                <dl class="lexique">
+                    <dt>PME</dt>
+                    <dd>Petite ou moyenne entreprise.</dd>
+                    <dt>PRIIME</dt>
+                    <dd>Programme d'aide à l'intégration des immigrants et des minorités visibles en emploi. Services Québec peut aider l'employeur qui embauche une personne sans expérience nord-américaine dans son domaine. <a href="articles/cv-mettre-en-valeur-competences.html">Lire l'article : Mettre en valeur ses compétences</a>.</dd>
+                    <dt>PVT</dt>
+                    <dd>Programme vacances-travail. Il donne un permis de travail ouvert, valable pour tous les domaines, pendant une durée limitée.</dd>
+                </dl>
+                <h2 id="lettre-r">R</h2>
+                <dl class="lexique">
+                    <dt>RSA</dt>
+                    <dd>Un système de chiffrement à deux clés, une publique et une privée, nommé d'après ses trois inventeurs : Rivest, Shamir et Adleman. <a href="articles/ia-casser-chiffrement-rsa.html">Lire l'article : L'IA et le chiffrement RSA</a>.</dd>
+                </dl>
+                <h2 id="lettre-s">S</h2>
+                <dl class="lexique">
+                    <dt>Scrum, sprint</dt>
+                    <dd>Scrum est une méthode agile très utilisée. Le travail y est découpé en sprints, des étapes de quelques semaines. <a href="articles/gestion-tensions-clients-agile.html">Lire l'article : Tensions avec les clients en agile</a>.</dd>
+                    <dt>SQL</dt>
+                    <dd>Le langage qui sert à interroger et à modifier les bases de données.</dd>
+                    <dt>SSD, HDD</dt>
+                    <dd>Deux types de disques. Le SSD est électronique, sans pièces mobiles. Le HDD, plus ancien, a des plateaux qui tournent. Ils ne s'effacent pas de la même façon. <a href="articles/fin-de-vie-ordinateur-donnees-recyclage.html">Lire l'article : Fin de vie d'un ordinateur</a>.</dd>
+                </dl>
+                <h2 id="lettre-t">T</h2>
+                <dl class="lexique">
+                    <dt>TI</dt>
+                    <dd>Technologies de l'information : tout ce qui touche à l'informatique, au logiciel, aux réseaux et aux données.</dd>
+                    <dt>TLS</dt>
+                    <dd>Le protocole qui chiffre les échanges entre votre navigateur et un site. C'est lui qui se cache derrière le cadenas et le « https ».</dd>
+                </dl>
+                <h2 id="lettre-w">W</h2>
+                <dl class="lexique">
+                    <dt>WCAG</dt>
+                    <dd>De l'anglais <span lang="en">Web Content Accessibility Guidelines</span>. Les règles internationales pour rendre un site Web accessible, publiées par le W3C. Au Québec, les sites publics suivent le standard SGQRI 008, qui s'en inspire. <a href="articles/ihm-ergonomie-cognitive.html">Lire l'article : IHM et charge cognitive</a>.</dd>
+                </dl>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+    <div class="container">
+        <p><strong>Ponts TI</strong> — Aide bénévole emploi informatique Québec</p>
+        <p>Un projet bénévole de <strong>Hilal Goutas</strong> · Analyste informatique · Montréal, Québec</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: var(--space-4); line-height: 1.8;">
+            Ponts TI accompagne <strong>toute personne qui souhaite intégrer le marché de l'emploi en informatique au Québec</strong> :
+            nouveaux arrivants, PVTistes, personnes en reconversion, finissants et débutants en TI.
+        </p>
+        <p style="font-size: 0.8rem; margin-top: var(--space-3);">
+            <a href="articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
+            <a href="index.html#articles">Articles</a> ·
+            <a href="ressources.html">Ressources</a> ·
+            <a href="lexique.html">Lexique</a> ·
+            <a href="index.html#faq">FAQ</a> ·
+            <a href="index.html#contact">Contact</a> ·
+            <a href="engagements.html">Nos engagements (charte et accessibilité)</a>
+        </p>
+        <p>© 2025-2026 Ponts TI. Contenu original.</p>
+    </div>
+</footer>
+
+<button class="back-top" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+const nav = document.querySelector('nav');
+if (nav) { window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true }); }
+const backTop = document.querySelector('.back-top');
+if (backTop) { window.addEventListener('scroll', () => { backTop.classList.toggle('visible', window.scrollY > 400); }, { passive: true }); }
+</script>
+<script src="js/lecture.js" defer></script>
+</body>
+</html>
