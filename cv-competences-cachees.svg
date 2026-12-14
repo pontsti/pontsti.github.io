@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Des compétences réelles, cachées dans le CV</title>
+  <desc id="d">Illustration : une feuille de CV aux lignes grises et une loupe qui fait ressortir, sous elle, des lignes colorées représentant des compétences bien mises en valeur.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#1a3a5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lens"><circle cx="452" cy="228" r="78"/></clipPath>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#grid)"/>
+  <circle cx="452" cy="228" r="170" fill="url(#glow)"/>
+
+  <!-- Feuille de CV -->
+  <g transform="translate(250 92)">
+    <rect width="300" height="300" rx="10" fill="#f5f7fa"/>
+    <!-- en-tête -->
+    <circle cx="40" cy="40" r="18" fill="#c9d2dc"/>
+    <rect x="70" y="28" width="140" height="10" rx="5" fill="#b8c2ce"/>
+    <rect x="70" y="46" width="90" height="8" rx="4" fill="#d3dbe4"/>
+    <!-- lignes grises (compétences peu visibles) -->
+    <g fill="#dde3ea">
+      <rect x="24" y="84"  width="252" height="8" rx="4"/>
+      <rect x="24" y="102" width="220" height="8" rx="4"/>
+      <rect x="24" y="120" width="236" height="8" rx="4"/>
+      <rect x="24" y="148" width="180" height="8" rx="4"/>
+      <rect x="24" y="166" width="246" height="8" rx="4"/>
+      <rect x="24" y="184" width="200" height="8" rx="4"/>
+      <rect x="24" y="212" width="230" height="8" rx="4"/>
+      <rect x="24" y="230" width="190" height="8" rx="4"/>
+      <rect x="24" y="248" width="240" height="8" rx="4"/>
+      <rect x="24" y="266" width="160" height="8" rx="4"/>
+    </g>
+  </g>
+
+  <!-- Sous la loupe : les mêmes lignes, mises en valeur -->
+  <g clip-path="url(#lens)">
+    <rect x="370" y="146" width="170" height="170" fill="#ffffff"/>
+    <g transform="translate(250 92)">
+      <rect x="24" y="102" width="220" height="8" rx="4" fill="#1a5fb4"/>
+      <rect x="24" y="120" width="236" height="8" rx="4" fill="#5eead4"/>
+      <rect x="24" y="148" width="180" height="8" rx="4" fill="#1a5fb4"/>
+      <rect x="24" y="166" width="246" height="8" rx="4" fill="#f59e0b"/>
+      <rect x="24" y="184" width="200" height="8" rx="4" fill="#1a5fb4"/>
+      <rect x="24" y="212" width="230" height="8" rx="4" fill="#5eead4"/>
+      <rect x="24" y="230" width="190" height="8" rx="4" fill="#1a5fb4"/>
+    </g>
+    <g fill="#2d6a2d">
+      <circle cx="392" cy="198" r="5"/>
+      <circle cx="392" cy="262" r="5"/>
+    </g>
+  </g>
+
+  <!-- Loupe -->
+  <circle cx="452" cy="228" r="78" fill="none" stroke="#ffffff" stroke-width="9"/>
+  <circle cx="452" cy="228" r="78" fill="none" stroke="#5eead4" stroke-width="2" stroke-opacity="0.8"/>
+  <path d="M508 284 L566 342" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+  <path d="M508 284 L566 342" stroke="#c9d2dc" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Titres -->
+  <text x="400" y="48" text-anchor="middle" font-family="'Source Serif 4', 'DejaVu Serif', Georgia, serif" font-weight="700" font-size="22" fill="#ffffff">Vos compétences sont là. Faites-les voir.</text>
+  <text x="400" y="74" text-anchor="middle" font-family="'Source Sans 3', 'DejaVu Sans', system-ui, sans-serif" font-size="15" fill="#5eead4">CV en informatique au Québec · Ponts TI</text>
+</svg>
