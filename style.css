@@ -570,3 +570,18 @@ html[data-theme="dark"] .seo-intro strong { color: var(--text-light); }
 .lexique { margin: 0 0 var(--space-6); }
 .lexique dt { font-weight: 700; color: var(--text); margin-top: var(--space-5); }
 .lexique dd { margin: var(--space-1, 0.25rem) 0 0; color: var(--text-light); line-height: 1.7; }
+
+/* Section Articles (décembre 2026) : montrer d'un coup d'œil combien d'articles il y a, surtout sur téléphone */
+.seo-intro-link { display: inline-block; margin-left: 0.4em; padding: 6px 4px; font-weight: 600; color: var(--accent-dark, #0b4a8f); text-decoration: underline; text-underline-offset: 3px; }
+.articles-count { font-size: var(--text-lg, 1.125rem); margin-bottom: var(--space-3); }
+.group-nav-list { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: var(--space-2); }
+.group-nav-list a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 48px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-alt); color: var(--text); text-decoration: none; font-weight: 600; }
+.group-nav-list a:hover { border-color: var(--accent); }
+.group-nav-list a:hover .gn-label, .group-nav-list a:focus-visible .gn-label { text-decoration: underline; text-underline-offset: 3px; }
+.gn-count { flex-shrink: 0; font-weight: 400; font-size: var(--text-sm, 0.9rem); color: var(--text-light); }
+.group-title-count { display: block; margin-top: 2px; font-family: var(--font-body, inherit); font-size: var(--text-sm, 0.9rem); font-weight: 400; color: var(--text-light); }
+@media (min-width: 768px) { .group-nav-list { grid-template-columns: repeat(3, 1fr); } }
+@media (forced-colors: active) { .group-nav-list a { border: 1px solid LinkText; } }
+.group-next { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-sm, 0.9rem); }
+.group-next a { display: inline-block; padding: 8px 2px; }
+.article-group[hidden], .group-nav-list[hidden], .group-next[hidden] { display: none; }
