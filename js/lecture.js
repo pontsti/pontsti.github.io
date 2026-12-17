@@ -163,3 +163,35 @@
   });
   render(); bar.appendChild(b); header.insertBefore(bar, header.firstChild);
 })();
+
+/* Accueil : recherche dans les articles (décembre 2026), sur le modèle de Liens utiles.
+   Sans JavaScript, la boîte reste cachée et tous les articles restent visibles. */
+(function () {
+  var box = document.querySelector('.article-search');
+  if (!box) return;
+  var input = document.getElementById('filtre-articles');
+  var status = document.getElementById('filtre-articles-statut');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#articles .article-card'));
+  if (!input || !cards.length) return;
+  box.hidden = false;
+  function norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  var groups = Array.prototype.slice.call(document.querySelectorAll('#articles .article-group'));
+  var extras = Array.prototype.slice.call(document.querySelectorAll('#articles .group-nav-list, #articles .group-next'));
+  var data = cards.map(function (c) { return { el: c, text: norm(c.textContent + ' ' + (c.getAttribute('data-mots') || '')) }; });
+  var timer;
+  function apply() {
+    var words = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+    var n = 0;
+    data.forEach(function (d) {
+      // Mots courts (IA, CV, TI) : mot entier seulement, pour éviter « ia » dans « spécialisation »
+      var ok = words.every(function (w) { return w.length <= 3 ? new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(d.text) : d.text.indexOf(w) !== -1; });
+      d.el.hidden = !ok; if (ok) n++;
+    });
+    groups.forEach(function (g) { g.hidden = words.length > 0 && !g.querySelector('.article-card:not([hidden])'); });
+    extras.forEach(function (e) { e.hidden = words.length > 0; });
+    if (!words.length) { status.textContent = ''; return; }
+    status.textContent = n === 0 ? 'Aucun article trouvé. Essayez un autre mot, ou consultez le lexique.' : (n === 1 ? '1 article trouvé.' : n + ' articles trouvés.');
+  }
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 250); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { input.value = ''; apply(); } });
+})();
