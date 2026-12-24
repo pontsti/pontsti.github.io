@@ -190,6 +190,7 @@ code { background: var(--bg-alt); padding: 2px 6px; border-radius: 4px; font-siz
 .related-link:hover::before { transform: translateX(4px); }
 .related-link strong { display: block; color: var(--accent); font-size: var(--text-sm); margin-bottom: 2px; }
 .related-link span { font-size: var(--text-sm); color: var(--text-muted); }
+.related-link strong, .related-link span { min-width: 0; overflow-wrap: break-word; }
 
 /* SHARE BUTTONS */
 .share-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-5) 0; }
