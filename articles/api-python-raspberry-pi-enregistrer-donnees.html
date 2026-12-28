@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
+
+    <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <title>API Python sur Raspberry Pi : enregistrer ses données | Ponts TI</title>
+    <meta name="description" content="Partie 2 du tutoriel : recevoir des données avec POST, les garder dans un fichier JSON sur le Raspberry Pi et les afficher dans une page web.">
+    <meta name="author" content="Hilal Goutas">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html">
+    <link rel="sitemap" type="application/xml" href="https://pontsti.github.io/sitemap.xml">
+    <link rel="alternate" hreflang="fr-CA" href="https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html">
+    <link rel="alternate" hreflang="fr" href="https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html">
+    <link rel="alternate" hreflang="x-default" href="https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html">
+    <meta property="og:title" content="API Python sur Raspberry Pi : enregistrer ses données | Ponts TI">
+    <meta property="og:description" content="Partie 2 du tutoriel : recevoir des données avec POST, les garder dans un fichier JSON sur le Raspberry Pi et les afficher dans une page web.">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:site_name" content="Ponts TI">
+    <meta property="og:image" content="https://pontsti.github.io/images/api-python-raspberry-pi-enregistrer-donnees-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustration Ponts TI : API Python sur Raspberry Pi : enregistrer ses données">
+    <meta property="article:published_time" content="2026-12-28">
+    <meta property="article:author" content="Hilal Goutas">
+    <meta property="article:tag" content="Python">
+    <meta property="article:tag" content="API">
+    <meta property="article:tag" content="Raspberry Pi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="API Python sur Raspberry Pi : enregistrer ses données | Ponts TI">
+    <meta name="twitter:description" content="Partie 2 du tutoriel : recevoir des données avec POST, les garder dans un fichier JSON sur le Raspberry Pi et les afficher dans une page web.">
+    <meta name="twitter:image" content="https://pontsti.github.io/images/api-python-raspberry-pi-enregistrer-donnees-og.png">
+    <meta name="theme-color" content="#0d1b2a">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Recevoir et enregistrer des données avec une API Python sur un Raspberry Pi",
+  "description": "Partie 2 du tutoriel : recevoir des données avec POST, les garder dans un fichier JSON sur le Raspberry Pi et les afficher dans une page web.",
+  "author": {
+    "@type": "Person",
+    "name": "Hilal Goutas",
+    "url": "https://pontsti.github.io/#apropos",
+    "sameAs": [
+      "https://www.linkedin.com/in/hilal-goutas-65a7383b/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ponts TI",
+    "url": "https://pontsti.github.io/"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html",
+  "inLanguage": "fr-CA",
+  "keywords": [
+    "API",
+    "Python",
+    "FastAPI",
+    "Raspberry Pi",
+    "POST",
+    "JSON",
+    "fichier",
+    "dictionnaire",
+    "page web",
+    "fetch",
+    "tutoriel"
+  ],
+  "proficiencyLevel": "Beginner",
+  "image": "https://pontsti.github.io/images/api-python-raspberry-pi-enregistrer-donnees-og.png",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Créer une API Python sur un Raspberry Pi"
+  }
+}
+    </script>
+
+    <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://pontsti.github.io/#articles"}, {"@type": "ListItem", "position": 3, "name": "API Python sur Raspberry Pi, partie 2", "item": "https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html"}]}
+    </script>
+
+    <link rel="stylesheet" href="../style.css">
+    <style>
+    #read-progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#1a5fb4,#5eead4); width:0%; z-index:9999; transition:width 0.1s linear; }
+    @media (prefers-reduced-motion: reduce) { #read-progress { transition:none; } }
+    .code-block { background:#0d1b2a; color:#e2e8f0; padding:1rem 1.25rem; border-radius:10px; font-family:'Fira Code','Cascadia Code','Consolas',monospace; font-size:0.875rem; line-height:1.75; margin:1.25rem 0; overflow-x:auto; border-left:3px solid #5eead4; }
+    .code-block .lang-label { display:block; margin-bottom:0.5rem; font-size:0.75rem; color:#5eead4; font-family:var(--font-body); font-weight:600; }
+    .code-block pre { margin:0; font-family:inherit; white-space:pre; }
+    .code-block:focus-visible { outline:3px solid #5eead4; outline-offset:2px; }
+    .table-scroll { position:relative; }
+    .compare-table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.95rem; }
+    .compare-table th { background:var(--bg-alt); padding:0.75rem 1rem; border:1px solid var(--border); text-align:left; font-weight:600; }
+    @media (max-width:480px){ .compare-table th, .compare-table td { padding:0.5rem 0.6rem; } .compare-table td a { overflow-wrap:anywhere; } }
+    .compare-table td { padding:0.75rem 1rem; border:1px solid var(--border); vertical-align:top; line-height:1.5; }
+        .morceaux { margin: 0.5rem 0 1.25rem; padding-left: 1.4rem; }
+        .morceaux li { margin-bottom: 0.5rem; }
+        .voir { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; margin: 1.25rem 0 2rem; }
+        .photo { margin: 1.75rem 0; }
+        .photo img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
+        .diagram-caption { text-align: center; color: var(--text-muted); margin-top: 0.5rem; }
+        kbd { border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+        .defi{border:1px solid var(--accent);border-radius:12px;padding:1rem 1.25rem .5rem;margin:1.75rem 0}.defi-t{font-weight:700;color:var(--accent);margin-bottom:.35rem}.defi details{margin-top:.75rem}
+    </style>
+</head>
+<body class="article-page">
+<div id="read-progress" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Aller au contenu</a>
+
+<header class="header">
+<div class="container">
+    <div class="logo">
+        <a href="../index.html" aria-label="Ponts TI — retour à l'accueil">
+            <svg class="logo-icon" viewBox="0 0 96 58" fill="none" aria-hidden="true" role="img">
+                <title>API Python sur Raspberry Pi : enregistrer ses données | Ponts TI</title>
+                <path d="M6 48 Q48 8 90 48" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <line x1="6" y1="48" x2="90" y2="48" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="26" y1="32" x2="26" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="48" y1="16" x2="48" y2="48" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="70" y1="32" x2="70" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="48" cy="12" r="4" fill="#5eead4"/>
+            </svg>
+            <p class="site-title">Ponts <span>TI</span></p>
+        </a>
+    </div>
+    <p class="tagline-main">Trouver un emploi en informatique au Québec</p>
+    <p class="tagline-services">
+        <span>CV</span><span class="separator" aria-hidden="true">•</span>
+        <span>Entrevue</span><span class="separator" aria-hidden="true">•</span>
+        <span>Intégration</span><span class="dash" aria-hidden="true">—</span>
+        <span class="target">Pour tous les parcours</span>
+    </p>
+    <div class="header-actions">
+        <span class="badge">Bénévole</span>
+        <a href="https://www.linkedin.com/in/hilal-goutas-65a7383b/" target="_blank" rel="noopener" class="linkedin-link" aria-label="Profil LinkedIn de Hilal Goutas">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+        </a>
+    </div>
+</div>
+</header>
+
+<nav aria-label="Navigation principale">
+    <ul>
+            <li><a href="../index.html#apropos">À propos</a></li>
+            <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
+            <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../lexique.html">Lexique</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+</nav>
+
+<main id="main" class="container">
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="../index.html">Accueil</a><span aria-hidden="true">›</span>
+    <a href="../index.html#articles">Articles</a><span aria-hidden="true">›</span>
+    <strong>API Python sur Raspberry Pi, partie 2</strong>
+</nav>
+
+<article class="section">
+
+    <h1>Recevoir et enregistrer des données avec une API Python sur un Raspberry Pi</h1>
+
+    <div class="article-meta">
+        <span>Par Hilal Goutas</span>
+        <time datetime="2026-12-28">Décembre 2026</time>
+        <span class="read-time">17 min</span><span>Partie 2</span>
+    </div>
+
+    <div class="article-full">
+<p>À la fin de la <a href="api-python-raspberry-pi-client-serveur.html">partie 1</a>, le Raspberry Pi répondait bien au téléphone, mais toujours avec la même journée, puisqu'elle était écrite dans le code. Cette fois, on va lui envoyer de vraies journées. Il les gardera sur sa carte microSD et les affichera dans une petite page web, avec l'adresse à taper pour l'ouvrir depuis un autre appareil&nbsp;:</p><figure class="photo"><img src="../images/partie2-page.png" alt="Page web « Mon journal » : l'adresse http://10.0.0.182:8000, puis deux journées, 2026-12-27 : 6 / 10 et 2026-12-28 : 8 / 10" width="780" height="640" loading="lazy"><figcaption class="diagram-caption">Ce que vous aurez à la fin, avec des journées d'exemple.</figcaption></figure><p>Il vous faut le projet de la partie 1, dans le dossier <code>~/assistant-perso</code>. Le fichier <code>models.py</code> ne change pas. Presque tout se passe dans <code>main.py</code>, qu'on va compléter morceau par morceau, en vérifiant à chaque fois que ça marche.</p><p>Au programme&nbsp;: recevoir une journée (étapes 1 à 3), la garder dans un fichier et la retrouver après un redémarrage (étapes 4 et 5), lire ou supprimer une date précise (étape 6), puis tout afficher dans une page web (étape 7). L'étape 8 donne le code complet.</p><div class="defi"><p class="defi-t">Un mot sur le code</p><p>Il pourrait être plus court. Certaines lignes se répètent, et je les ai laissées exprès : quand on apprend, il est plus simple de lire le code dans l'ordre que de sauter d'une fonction à l'autre. On verra à la fin comment le raccourcir, ce qu'on appelle le <em>factoriser</em>.</p></div>
+<h2>1. Où garder les journées&nbsp;?</h2><p>Un programme peut ranger ses données à deux endroits. Le premier est la <strong>mémoire vive</strong> : c'est très rapide, mais tout disparaît quand le programme s'arrête. Le second est un <strong>fichier</strong> sur la carte microSD : c'est plus lent, mais il est encore là le lendemain.</p><p>On va se servir des deux. Le programme travaille avec les journées en mémoire, et il en écrit une copie dans un fichier à chaque changement. Au démarrage, il relit ce fichier pour retrouver où il en était.</p><figure class="photo"><svg viewBox="0 0 640 300" role="img" aria-labelledby="t3 d3" style="width:100%;height:auto;background:#0d1b2a;border-radius:10px"><title id="t3">Le trajet d'une journée enregistrée</title><desc id="d3">Le téléphone envoie une requête POST au Raspberry Pi. Le dictionnaire journal est en mémoire vive. La fonction sauvegarder écrit le fichier journal.json sur la carte microSD, et la fonction charger le relit au démarrage.</desc>
+<g font-family="Source Sans 3, system-ui, sans-serif" text-anchor="middle"><rect x="225" y="15" width="400" height="270" rx="12" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/><text x="425" y="44" fill="#cbd5e1" font-size="20">Raspberry Pi</text>
+<rect x="15" y="65" width="135" height="75" rx="8" fill="#16304d" stroke="#5eead4" stroke-width="2"/><text x="82" y="110" fill="#fff" font-size="21" font-weight="700">Téléphone</text>
+<rect x="265" y="60" width="320" height="80" rx="8" fill="#16304d" stroke="#5eead4" stroke-width="2"/><text x="425" y="94" fill="#fff" font-size="22" font-weight="700">journal</text><text x="425" y="122" fill="#cbd5e1" font-size="19">mémoire vive : vidée à l'arrêt</text>
+<rect x="265" y="200" width="320" height="72" rx="8" fill="#16304d" stroke="#fbbf24" stroke-width="2"/><text x="425" y="231" fill="#fff" font-size="22" font-weight="700">journal.json</text><text x="425" y="257" fill="#cbd5e1" font-size="19">carte microSD : conservé</text>
+<g stroke="#5eead4" stroke-width="3" fill="none"><path d="M154 102H258M246 94l12 8-12 8"/><path d="M325 144V194M317 182l8 12 8-12"/><path d="M525 196V146M517 158l8-12 8 12"/></g><text x="188" y="90" fill="#fff" font-size="19">POST</text><text x="392" y="177" fill="#fff" font-size="19">sauvegarder()</text><text x="572" y="177" fill="#fff" font-size="19">charger()</text></g></svg><figcaption class="diagram-caption">Le dictionnaire répond vite, le fichier garde les données.</figcaption></figure><p>Les deux noms du schéma, <code>sauvegarder()</code> et <code>charger()</code>, sont les deux fonctions qu'on écrira plus loin. Pour l'instant, commençons par recevoir une journée.</p>
+<h2>2. Comment le Pi reçoit-il une journée&nbsp;?</h2><p>Remplacez le contenu de <code>main.py</code> par celui-ci. Une <strong>route</strong>, c'est une adresse que le serveur sait traiter, associée à une fonction Python. La route <code>/entrees/exemple</code> de la partie 1 est toujours là, et deux autres s'ajoutent en dessous&nbsp;:</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 1 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>from datetime import date
+
+from fastapi import FastAPI
+
+from models import EntreeJournaliere
+
+app = FastAPI()
+
+journal = {}                       # en mémoire : clé = date, valeur = journée
+
+
+# Montrer un exemple
+@app.get("/entrees/exemple")
+def lire_exemple():
+    return EntreeJournaliere(
+        jour=date.today(),
+        satisfaction=7,
+        satisfaction_familiale=8,
+        temps_perdu_minutes=30,
+        temps_repos_minutes=60,
+        decisions_travail=["Installer mon API sur le Pi"],
+    )
+
+
+# Ajouter ou corriger une journée
+@app.post("/entrees")
+def creer_entree(entree: EntreeJournaliere):
+    journal[entree.jour] = entree
+    return entree
+
+
+# Lire toutes les journées
+@app.get("/entrees")
+def lire_entrees():
+    return list(journal.values())</pre></div><p>Regardons d'abord <code>journal = {}</code>. Les accolades créent un <strong>dictionnaire</strong> vide. Un dictionnaire range chaque valeur sous une clé, qui sert ensuite à la retrouver. Ici, la clé est la date, et la valeur est la journée complète. Si vous connaissez Java, c'est une <code>Map</code>.</p><p>La ligne qui range une journée est donc celle-ci :</p><div class="code-block" tabindex="0" role="region" aria-label="Python">
+<span class="lang-label">Python</span>
+<pre>journal[entree.jour] = entree</pre></div><p>On peut la lire à voix haute : « dans le journal, à cette date, mets cette journée ». Comme une date ne peut apparaître qu'une fois, renvoyer une journée déjà enregistrée remplace l'ancienne. C'est bien pratique pour corriger une erreur.</p><p>Passons à <code>@app.post("/entrees")</code>. Dans la partie 1, on utilisait <code>get</code>, qui sert à lire. <code>post</code> sert à envoyer. Les deux nouvelles routes ont la même adresse, et c'est la méthode qui permet au serveur de savoir laquelle appeler.</p><p>Reste une question&nbsp;: d'où vient <code>entree</code>&nbsp;? Du client. En écrivant <code>entree: EntreeJournaliere</code>, on demande à FastAPI de prendre le JSON reçu (le format texte vu dans la partie 1), de vérifier qu'il respecte les règles de <code>models.py</code>, puis de nous donner un objet Python prêt à l'emploi. Si une règle n'est pas respectée, il refuse la demande et notre fonction n'est même pas appelée.</p>
+<h2>3. Envoyer une première journée</h2><p>Lancez le serveur comme dans la partie 1 :</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 1 sur 2">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>cd ~/assistant-perso
+source venv/bin/activate
+fastapi dev main.py --host 0.0.0.0</pre></div><p>Quand on tape une adresse dans un navigateur, il envoie toujours un <code>GET</code>. Il nous faut donc un autre moyen d'envoyer un <code>POST</code>, et on l'a déjà : la page de documentation. Sur le Pi, ouvrez <code>http://127.0.0.1:8000/docs</code>, cliquez sur la ligne verte <strong>POST /entrees</strong>, puis sur <strong>Try it out</strong>. Une zone de texte s'ouvre. Écrivez-y votre journée&nbsp;:</p><figure class="photo"><img src="../images/partie2-post.png" alt="Zone Request body de la page /docs, contenant une journée en JSON" width="720" height="400" loading="lazy"><figcaption class="diagram-caption">La date s'écrit année, mois, jour : 2026-12-28.</figcaption></figure><p>Cliquez sur <strong>Execute</strong>. Un peu plus bas, le serveur répond <code>200</code> et vous renvoie la journée telle qu'il l'a comprise :</p><figure class="photo"><img src="../images/partie2-reponse.png" alt="Réponse du serveur : code 200 et la même journée en JSON" width="720" height="350" loading="lazy"><figcaption class="diagram-caption">Le code 200 confirme que la journée est acceptée.</figcaption></figure><p>Pour la retrouver, ouvrez <code>http://127.0.0.1:8000/entrees</code>. Elle est là, entre crochets, parce que cette route renvoie une liste.</p><p>Si vous mettez 15 en satisfaction, le serveur répond <code>422</code> et précise : <code>Input should be less than or equal to 10</code>. C'est la règle « entre 0 et 10 » de <code>models.py</code> qui joue son rôle.</p><p>Il y a pourtant un problème. Arrêtez le serveur avec <kbd>Ctrl</kbd> + <kbd>C</kbd>, relancez-le, et rouvrez <code>/entrees</code> : la liste est vide. La journée n'existait qu'en mémoire. Il est temps d'écrire ce fichier.</p>
+<h2>4. Comment écrire les journées dans un fichier&nbsp;?</h2><p>On a besoin de deux outils livrés avec Python : <code>json</code>, pour transformer des données en texte, et <code>Path</code>, pour manipuler un fichier. Ajoutez-les tout en haut de <code>main.py</code> :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 2 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>import json
+from pathlib import Path</pre></div><p>Puis, juste sous <code>journal = {}</code>, ajoutez ceci :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 3 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>FICHIER = Path("journal.json")     # sur la carte microSD
+
+
+# De la mémoire vers le fichier
+def sauvegarder():
+    donnees = []
+    for entree in journal.values():
+        simple = entree.model_dump(mode="json")
+        donnees.append(simple)
+    texte = json.dumps(donnees, indent=2, ensure_ascii=False)
+    FICHIER.write_text(texte, encoding="utf-8")</pre></div><p>Cette fonction paraît longue, mais elle ne fait qu'une chose : transformer des objets Python en texte, parce qu'un fichier JSON n'est que du texte. Suivons une journée du début à la fin.</p><p>Au départ, c'est un objet Python, avec une vraie date :</p><div class="code-block" tabindex="0" role="region" aria-label="1. L&#x27;objet en mémoire">
+<span class="lang-label">1. L&#x27;objet en mémoire</span>
+<pre>EntreeJournaliere(jour=date(2026, 12, 28), satisfaction=8, ...)</pre></div><p><code>model_dump(mode="json")</code> en fait un dictionnaire simple. La date devient du texte, car le JSON ne connaît pas les dates :</p><div class="code-block" tabindex="0" role="region" aria-label="2. Après model_dump">
+<span class="lang-label">2. Après model_dump</span>
+<pre>{"jour": "2026-12-28", "satisfaction": 8, ...}</pre></div><p>La boucle répète cela pour chaque journée et les réunit dans la liste <code>donnees</code>. Ensuite, <code>json.dumps</code> transforme toute la liste en un seul texte, et <code>write_text</code> l'écrit dans le fichier. Les options <code>indent=2</code> et <code>ensure_ascii=False</code> ne changent pas les données : la première aère le texte, la seconde garde les accents.</p><p>Il reste à appeler cette fonction. Ajoutez une ligne dans <code>creer_entree</code>, juste après avoir rangé la journée :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 4 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre># Ajouter ou corriger une journée
+@app.post("/entrees")
+def creer_entree(entree: EntreeJournaliere):
+    journal[entree.jour] = entree
+    sauvegarder()
+    return entree</pre></div><p>Renvoyez une journée depuis <code>/docs</code>, puis regardez le fichier dans un second terminal :</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 2 sur 2">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>cat ~/assistant-perso/journal.json</pre></div><div class="code-block" tabindex="0" role="region" aria-label="Résultat, bloc 1 sur 2">
+<span class="lang-label">Résultat</span>
+<pre>[
+  {
+    "jour": "2026-12-28",
+    "satisfaction": 8,
+    "satisfaction_familiale": 9,
+    "temps_perdu_minutes": 20,
+    "temps_repos_minutes": 45,
+    "decisions_travail": [
+      "Publier la partie 2"
+    ]
+  }
+]</pre></div><p>Votre journée est maintenant écrite sur la carte. Vous pouvez aussi ouvrir le fichier dans VS Code. Le voici avec deux journées d'essai : chacune est entre accolades, et une virgule les sépare.</p><figure class="photo"><img style="max-width:631px;margin:0 auto" src="../images/partie2-journal-json.png" alt="Le fichier journal.json dans VS Code, avec deux journées datées du 27 et du 29 décembre 2026" width="486" height="422" loading="lazy"><figcaption class="diagram-caption">Le fichier journal.json ouvert dans VS Code, sur un PC.</figcaption></figure>
+<h2>5. Comment les retrouver après un redémarrage&nbsp;?</h2><p>Le fichier existe, mais personne ne le relit. Et c'est plus grave qu'il n'y paraît. Après un redémarrage, le journal en mémoire est vide. Si vous ajoutez une journée à ce moment-là, <code>sauvegarder()</code> réécrit le fichier avec cette seule journée, et toutes les autres sont perdues.</p><p>Il faut donc relire le fichier avant de faire quoi que ce soit d'autre. Ajoutez cette fonction sous <code>sauvegarder()</code>, sans oublier la dernière ligne :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 5 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre># Du fichier vers la mémoire
+def charger():
+    if not FICHIER.exists():
+        return
+    texte = FICHIER.read_text(encoding="utf-8")
+    donnees = json.loads(texte)
+    for simple in donnees:
+        entree = EntreeJournaliere.model_validate(simple)
+        journal[entree.jour] = entree
+    print("Journées chargées :", len(journal))
+
+
+charger()</pre></div><p>C'est le même chemin, en sens inverse. <code>read_text</code> lit le texte, <code>json.loads</code> le retransforme en liste, et <code>model_validate</code> recrée chaque objet en vérifiant de nouveau les règles.</p><p>Le <code>if</code> du début s'occupe du tout premier lancement : le fichier n'existe pas encore, alors la fonction s'arrête sans rien faire.</p><p>Quant à la dernière ligne, <code>charger()</code>, elle est collée à gauche, hors de toute fonction. Python l'exécute donc dès le lancement, avant que le serveur accepte la première demande.</p><p>Vérifions. Envoyez deux journées à des dates différentes, arrêtez le serveur et relancez-le. Vous devriez lire dans le terminal :</p><div class="code-block" tabindex="0" role="region" aria-label="Résultat, bloc 2 sur 2">
+<span class="lang-label">Résultat</span>
+<pre>Journées chargées : 2</pre></div><p>La ligne apparaît parfois deux fois en mode <code>dev</code>, ce n'est pas une erreur. Ouvrez <code>/entrees</code> : vos journées sont revenues. Vous pouvez éteindre le Pi, elles seront encore là demain.</p>
+<h2>6. Retrouver ou supprimer une journée</h2><p>On sait ajouter et tout lire. Il manque de quoi consulter une seule date, et supprimer une journée d'essai. Complétez d'abord cette ligne, en haut du fichier :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 6 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>from fastapi import FastAPI, HTTPException</pre></div><p>Puis ajoutez ces deux routes à la fin :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 7 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre># Lire une seule journée
+@app.get("/entrees/{jour}")
+def lire_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    return journal[jour]
+
+
+# Supprimer une journée
+@app.delete("/entrees/{jour}")
+def supprimer_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    del journal[jour]
+    sauvegarder()
+    return {"message": "Entrée supprimée"}</pre></div><p>Dans <code>/entrees/{jour}</code>, les accolades marquent la partie qui change. Si l'on demande <code>/entrees/2026-12-28</code>, la fonction reçoit cette date dans <code>jour</code>.</p><p>Mais que faire si cette date n'est pas dans le journal ? On répond <code>404</code>, le code qui veut dire « introuvable ». Le mot <code>raise</code> arrête la fonction à cet endroit, et les lignes suivantes ne sont pas exécutées.</p><p>Pour supprimer, <code>del</code> retire la journée de la mémoire, puis <code>sauvegarder()</code> met le fichier à jour. Sans ce second appel, la journée reviendrait au prochain démarrage.</p><p>Gardez bien <code>/entrees/exemple</code> au-dessus de <code>/entrees/{jour}</code>. FastAPI essaie les routes dans l'ordre du fichier. Dans l'autre sens, il essaierait de lire le mot «&nbsp;exemple&nbsp;» comme une date, et répondrait par une erreur <code>422</code>.</p><div class="defi"><p class="defi-t">Exercice&nbsp;: demander une date absente</p><p>Dans <code>/docs</code>, ouvrez <strong>DELETE /entrees/{jour}</strong>, cliquez sur <strong>Try it out</strong> et entrez une date où vous n'avez rien noté. Quel code le serveur renvoie-t-il, et pourquoi le fichier <code>journal.json</code> ne change-t-il pas&nbsp;?</p><details class="faq-item"><summary class="faq-question"><span>Voir la réponse</span></summary><div class="faq-answer-content"><p>Le serveur répond <code>404</code>, avec le message «&nbsp;Aucune entrée pour cette date&nbsp;». Le <code>raise</code> arrête la fonction avant <code>del</code> et <code>sauvegarder()</code>&nbsp;: le fichier n'est donc jamais réécrit.</p></div></details></div>
+<h2>7. Afficher le tout dans une page web</h2><p>L'API fonctionne, mais lire du JSON n'est pas très agréable. On va ajouter une page simple, qui montre les journées et l'adresse du serveur. Elle s'écrit en HTML (<em>HyperText Markup Language</em>), le langage des pages web.</p><h3>Pourquoi afficher l'adresse&nbsp;?</h3><p>Sur le Pi, on ouvre l'application avec <code>127.0.0.1</code>. Cette adresse veut dire « cette machine-ci ». Tapée sur votre téléphone, elle désignerait donc le téléphone, et rien ne s'ouvrirait. Il lui faut l'adresse du Pi sur le réseau, par exemple <code>10.0.0.182</code>.</p><p>Dans la partie 1, on la cherchait avec <code>hostname -I</code>. Or votre routeur peut en attribuer une nouvelle de temps en temps. Plutôt que de refaire la recherche, autant que la page l'indique elle-même : on l'ouvre sur le Pi, on lit l'adresse, on la tape sur le téléphone.</p><h3>Du côté de Python</h3><p>Ajoutez ces deux imports en haut de <code>main.py</code> :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 8 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>import socket
+from fastapi.responses import FileResponse</pre></div><p>Et ces deux routes à la fin :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 9 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre># Donner l'adresse du Raspberry Pi sur le réseau
+@app.get("/adresse")
+def lire_adresse():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as prise:
+        prise.connect(("8.8.8.8", 80))
+        ip = prise.getsockname()[0]
+    return {"ip": ip}
+
+
+# Afficher la page web
+@app.get("/")
+def afficher_page():
+    return FileResponse("index.html")</pre></div><p>La première route demande au Pi son adresse. Il peut en avoir plusieurs, une pour le Wi-Fi et une pour le câble, par exemple. On lui demande donc laquelle il utiliserait pour joindre <code>8.8.8.8</code>, une adresse connue sur Internet. Les mots <code>AF_INET</code> et <code>SOCK_DGRAM</code> désignent une connexion Internet toute simple, qui n'a pas besoin de réponse. C'est pourquoi, malgré le mot <code>connect</code>, rien n'est envoyé&nbsp;: le Pi choisit seulement le chemin. <code>getsockname()</code> donne alors l'adresse retenue, et <code>[0]</code> prend l'IP sans le port.</p><p>La seconde route est plus simple. Quand on ouvre l'adresse sans rien derrière, elle renvoie le fichier <code>index.html</code>.</p><h3>Du côté de la page</h3><p>Créez <code>index.html</code> à côté de <code>main.py</code> :</p><div class="code-block" tabindex="0" role="region" aria-label="HTML — index.html">
+<span class="lang-label">HTML — index.html</span>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Mon journal&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; }
+        #adresse { background: #e8f0fa; padding: 14px; border-radius: 8px; font-weight: bold; }
+        li { margin-bottom: 10px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mon journal&lt;/h1&gt;
+
+    &lt;p&gt;Pour ouvrir cette page sur un autre appareil :&lt;/p&gt;
+    &lt;p id="adresse"&gt;&lt;/p&gt;
+
+    &lt;h2&gt;Mes journées&lt;/h2&gt;
+    &lt;ul id="liste"&gt;&lt;/ul&gt;
+
+    &lt;script&gt;
+        // Demande l'adresse au serveur et l'affiche
+        async function afficherAdresse() {
+            const reponse = await fetch("/adresse");
+            const resultat = await reponse.json();
+            const zone = document.getElementById("adresse");
+            zone.textContent = "http://" + resultat.ip + ":" + location.port;
+        }
+
+        // Demande les journées au serveur et ajoute une ligne pour chacune
+        async function afficherJournees() {
+            const reponse = await fetch("/entrees");
+            const journees = await reponse.json();
+            const liste = document.getElementById("liste");
+            for (const journee of journees) {
+                const ligne = document.createElement("li");
+                ligne.textContent = journee.jour + " : " + journee.satisfaction + " / 10";
+                liste.appendChild(ligne);
+            }
+        }
+
+        afficherAdresse();
+        afficherJournees();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><p>Le haut du fichier prépare deux zones vides : <code>adresse</code> et <code>liste</code>. C'est le script, en bas, qui les remplit. Il s'exécute dans le navigateur, et non sur le Pi. Pour obtenir les données, il doit donc les demander au serveur, avec <code>fetch</code>.</p><p>Prenez <code>afficherAdresse</code>. Elle demande <code>/adresse</code>, attend la réponse (<code>await</code>), puis écrit le résultat dans la zone prévue. <code>location.port</code> ajoute le port de la page ouverte, ici 8000. <code>afficherJournees</code> fait la même chose avec <code>/entrees</code>, et crée une ligne pour chaque journée.</p><h3>Le résultat</h3><p>Sur le Pi, ouvrez <code>http://127.0.0.1:8000</code>. La page affiche l'adresse à utiliser ailleurs. Tapez-la sur votre téléphone, connecté au même Wi-Fi : vous retrouvez la même page et les mêmes journées, comme sur l'image du début.</p><p>Jetez aussi un œil au terminal. Chaque ligne est une demande reçue par le serveur, et elle commence par l'adresse de l'appareil qui l'a envoyée :</p><figure class="photo"><img style="max-width:517px;margin:0 auto" src="../images/partie2-terminal.png" alt="Journal du serveur : des demandes GET et POST venant de 10.0.0.200, puis de 127.0.0.1, presque toutes avec le code 200" width="398" height="258" loading="lazy"><figcaption class="diagram-caption">Le journal du serveur pendant un essai sur un PC. Les lignes /statistiques viennent de la partie 3.</figcaption></figure><p>Ici, <code>10.0.0.200</code> est un téléphone, et <code>127.0.0.1</code> est l'ordinateur qui fait tourner le serveur. Les deux ont envoyé une journée avec <code>POST</code>, et les deux lisent la même liste. Le seul <code>404</code> vient du navigateur, qui cherchait une icône pour l'onglet.</p><div class="warning-box"><p><strong>Restez sur votre réseau.</strong> L'application n'a pas de mot de passe : tout appareil de votre Wi-Fi peut lire, ajouter ou supprimer des journées. N'ouvrez pas le port 8000 de votre routeur vers Internet.</p></div>
+<h2>8. Le code complet, et comment le raccourcir</h2><p>Si un morceau n'est pas au bon endroit, comparez avec le fichier final :</p><details class="faq-item"><summary class="faq-question"><span>Voir <code>main.py</code> en entier</span></summary><div class="faq-answer-content"><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 10 sur 10">
+<span class="lang-label">Python — main.py</span>
+<pre>import json
+import socket
+from datetime import date
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+
+from models import EntreeJournaliere
+
+app = FastAPI()
+
+journal = {}                       # en mémoire : clé = date, valeur = journée
+FICHIER = Path("journal.json")     # sur la carte microSD
+
+
+# De la mémoire vers le fichier
+def sauvegarder():
+    donnees = []
+    for entree in journal.values():
+        simple = entree.model_dump(mode="json")
+        donnees.append(simple)
+    texte = json.dumps(donnees, indent=2, ensure_ascii=False)
+    FICHIER.write_text(texte, encoding="utf-8")
+
+
+# Du fichier vers la mémoire
+def charger():
+    if not FICHIER.exists():
+        return
+    texte = FICHIER.read_text(encoding="utf-8")
+    donnees = json.loads(texte)
+    for simple in donnees:
+        entree = EntreeJournaliere.model_validate(simple)
+        journal[entree.jour] = entree
+    print("Journées chargées :", len(journal))
+
+
+charger()
+
+
+# Montrer un exemple
+@app.get("/entrees/exemple")
+def lire_exemple():
+    return EntreeJournaliere(
+        jour=date.today(),
+        satisfaction=7,
+        satisfaction_familiale=8,
+        temps_perdu_minutes=30,
+        temps_repos_minutes=60,
+        decisions_travail=["Installer mon API sur le Pi"],
+    )
+
+
+# Ajouter ou corriger une journée
+@app.post("/entrees")
+def creer_entree(entree: EntreeJournaliere):
+    journal[entree.jour] = entree
+    sauvegarder()
+    return entree
+
+
+# Lire toutes les journées
+@app.get("/entrees")
+def lire_entrees():
+    return list(journal.values())
+
+
+# Lire une seule journée
+@app.get("/entrees/{jour}")
+def lire_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    return journal[jour]
+
+
+# Supprimer une journée
+@app.delete("/entrees/{jour}")
+def supprimer_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    del journal[jour]
+    sauvegarder()
+    return {"message": "Entrée supprimée"}
+
+
+# Donner l'adresse du Raspberry Pi sur le réseau
+@app.get("/adresse")
+def lire_adresse():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as prise:
+        prise.connect(("8.8.8.8", 80))
+        ip = prise.getsockname()[0]
+    return {"ip": ip}
+
+
+# Afficher la page web
+@app.get("/")
+def afficher_page():
+    return FileResponse("index.html")</pre></div></div></details><p>Vous l'avez peut-être remarqué, la vérification « cette date existe-t-elle ? » est écrite deux fois : une pour lire, une pour supprimer. On peut la mettre dans une fonction, et l'appeler aux deux endroits :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — version factorisée">
+<span class="lang-label">Python — version factorisée</span>
+<pre>def trouver(jour):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    return journal[jour]
+
+
+@app.get("/entrees/{jour}")
+def lire_entree(jour: date):
+    return trouver(jour)
+
+
+@app.delete("/entrees/{jour}")
+def supprimer_entree(jour: date):
+    trouver(jour)
+    del journal[jour]
+    sauvegarder()
+    return {"message": "Entrée supprimée"}</pre></div><p>L'application se comporte exactement de la même façon. L'avantage viendra plus tard : pour changer le message d'erreur, il n'y aura qu'une ligne à modifier, sans risque d'en oublier une.</p><p>Rien ne vous oblige à le faire tout de suite. Un code un peu répétitif que vous comprenez vaut mieux qu'un code très court que vous n'osez plus toucher.</p>
+<h2>Si quelque chose bloque</h2><ul class="morceaux"><li><strong>Le code <code>422</code> alors que tout semble correct.</strong> Regardez <code>loc</code> dans la réponse : il nomme le champ en cause. C'est souvent une virgule oubliée, ou une date écrite 28/12/2026 au lieu de 2026-12-28.</li><li><strong>Le fichier <code>journal.json</code> n'apparaît pas.</strong> Il est créé au premier ajout, dans le dossier d'où vous avez lancé le serveur. Placez-vous d'abord dans <code>~/assistant-perso</code>.</li><li><strong>La page s'ouvre, mais les zones restent vides.</strong> Appuyez sur <kbd>F12</kbd> et ouvrez l'onglet « Console » : l'erreur y est écrite. Vérifiez aussi que l'adresse commence par <code>http://</code>. Un double-clic sur le fichier l'ouvre sans passer par le serveur.</li><li><strong>La page affiche <code>Internal Server Error</code>.</strong> Le serveur ne trouve pas <code>index.html</code>. Le fichier doit être dans le même dossier que <code>main.py</code>, et le serveur doit être lancé depuis ce dossier.</li><li><strong>L'adresse ne s'affiche pas, mais les journées oui.</strong> Le Pi n'est sans doute connecté à aucun réseau.</li><li><strong>Le téléphone n'ouvre pas l'adresse affichée.</strong> Le serveur a probablement été lancé sans <code>--host 0.0.0.0</code>, ou le téléphone n'est pas sur le même Wi-Fi.</li></ul>
+<h2>Et ensuite&nbsp;?</h2><p>Le Pi garde maintenant vos journées et les affiche. Mais pour en ajouter une, il faut encore écrire du JSON dans <code>/docs</code>, et ce n'est pas ce qu'on a envie de faire tous les soirs. Dans la partie 3, la page aura un vrai formulaire, avec des boutons pour modifier et supprimer, et l'application démarrera toute seule avec le Pi :</p><figure class="photo"><img src="../images/partie3-ecran.png" alt="Écran du journal sur un téléphone : à gauche, les moyennes et la liste des journées avec les boutons Modifier et Supprimer ; à droite, le formulaire de saisie" width="1200" height="1185" loading="lazy"><figcaption class="diagram-caption">Aperçu de la partie 3 sur un téléphone, avec des données d'exemple.</figcaption></figure><p>La même page s'adapte à l'écran d'un ordinateur :</p><figure class="photo"><img style="max-width:767px;margin:0 auto" src="../images/partie3-ecran-pc.png" alt="Écran du journal sur un ordinateur : le bouton Ajouter une journée en haut, les moyennes et une première journée" width="590" height="550" loading="lazy"><figcaption class="diagram-caption">Le même écran sur un PC, avec des journées d'essai.</figcaption></figure><p>La partie 4 servira à analyser les semaines écoulées avec une IA existante.</p><p>Vous n'avez pas fait la partie 1&nbsp;? Elle explique le client, le serveur et l'installation de FastAPI&nbsp;: <a href="api-python-raspberry-pi-client-serveur.html">Créer une API Python avec FastAPI sur un Raspberry Pi</a>.</p><h2>Sources</h2>
+<ul class="feature-list"><li><a href="https://fastapi.tiangolo.com/tutorial/body/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: recevoir des données (corps de la requête)</li><li><a href="https://fastapi.tiangolo.com/tutorial/handling-errors/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: gérer les erreurs</li><li><a href="https://fastapi.tiangolo.com/advanced/custom-response/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: renvoyer un fichier avec <code>FileResponse</code></li><li><a href="https://docs.python.org/fr/3/library/json.html" target="_blank" rel="noopener">Python</a>&nbsp;: le module json</li><li><a href="https://docs.python.org/fr/3/library/socket.html" target="_blank" rel="noopener">Python</a>&nbsp;: le module socket</li><li><a href="https://www.raspberrypi.com/documentation/" target="_blank" rel="noopener">Raspberry Pi</a>&nbsp;: documentation officielle</li></ul><p>Pages consultées en décembre 2026.</p>
+    </div><!-- /article-full -->
+
+    <div class="cta-box">
+        <h3>Une question sur ce tutoriel ?</h3>
+        <p>Écrivez-moi, je lis tous les messages.</p>
+        <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Partie 2 - API Raspberry Pi - Ponts TI">goutas.hilal@gmail.com</a></p>
+    </div>
+
+    <div class="share-end">
+        <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
+        <div class="share-buttons">
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html"
+               target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager l'article sur LinkedIn (nouvel onglet)">
+                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                LinkedIn
+            </a>
+            <a href="mailto:?subject=Article Ponts TI - API Python sur Raspberry Pi, partie 2&amp;body=https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html"
+               class="share-btn share-email" aria-label="Partager par courriel">
+                <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                Courriel
+            </a>
+        </div>
+    </div>
+
+    <div class="related-box">
+        <h3>Articles liés</h3>
+        <a href="api-python-raspberry-pi-client-serveur.html" class="related-link">
+            <strong>Partie 1 : client, serveur et FastAPI</strong>
+            <span>Créer une API Python sur un Raspberry Pi</span>
+        </a>
+        <a href="ia-outils-programmation.html" class="related-link">
+            <strong>L'IA en TI</strong>
+            <span>Outils de programmation, Java et analyse de logs</span>
+        </a>
+        <a href="specialisation-vs-fondamentaux.html" class="related-link">
+            <strong>La course technologique</strong>
+            <span>Spécialisation ou fondamentaux&nbsp;?</span>
+        </a>
+        <a href="../lexique.html" class="related-link">
+            <strong>Lexique</strong>
+            <span>Les mots de l'informatique, expliqués simplement</span>
+        </a>
+    </div>
+
+</article>
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>Ponts TI</strong> — Aide bénévole emploi informatique Québec</p>
+        <p>Un projet bénévole de <strong>Hilal Goutas</strong> · Analyste informatique · Montréal, Québec</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;line-height:1.8;">
+            Ponts TI accompagne <strong>toute personne qui souhaite intégrer le marché de l'emploi en informatique au Québec</strong> :
+            nouveaux arrivants, PVTistes, personnes en reconversion, finissants et débutants en TI.
+        </p>
+        <p style="font-size:0.8rem;margin-top:0.75rem;">
+            <a href="../articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
+            <a href="../index.html#articles">Articles</a> ·
+            <a href="../ressources.html">Ressources</a> ·
+            <a href="../lexique.html">Lexique</a> ·
+            <a href="../index.html#faq">FAQ</a> ·
+            <a href="../index.html#contact">Contact</a> ·
+            <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
+        </p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">© 2026 Hilal Goutas — Projet bénévole</p>
+    </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Retour en haut de page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+
+<script>
+(function(){
+    const progress = document.getElementById('read-progress');
+    const backTop  = document.getElementById('backTop');
+    const nav      = document.querySelector('nav');
+    window.addEventListener('scroll', function(){
+        const s = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.width = (h > 0 ? (s/h*100) : 0) + '%';
+        if (backTop)  backTop.classList.toggle('visible', s > 400);
+        if (nav)      nav.classList.toggle('scrolled', s > 10);
+    }, {passive:true});
+    if (backTop) backTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')}); });
+})();
+</script>
+<script src="../js/lecture.js" defer></script>
+</body>
+</html>
