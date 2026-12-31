@@ -64,7 +64,7 @@
     "url": "https://pontsti.github.io/"
   },
   "datePublished": "2026-12-28",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-31",
   "url": "https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html",
   "inLanguage": "fr-CA",
   "keywords": [
@@ -500,7 +500,7 @@ def supprimer_entree(jour: date):
     sauvegarder()
     return {"message": "Entrée supprimée"}</pre></div><p>L'application se comporte exactement de la même façon. L'avantage viendra plus tard : pour changer le message d'erreur, il n'y aura qu'une ligne à modifier, sans risque d'en oublier une.</p><p>Rien ne vous oblige à le faire tout de suite. Un code un peu répétitif que vous comprenez vaut mieux qu'un code très court que vous n'osez plus toucher.</p>
 <h2>Si quelque chose bloque</h2><ul class="morceaux"><li><strong>Le code <code>422</code> alors que tout semble correct.</strong> Regardez <code>loc</code> dans la réponse : il nomme le champ en cause. C'est souvent une virgule oubliée, ou une date écrite 28/12/2026 au lieu de 2026-12-28.</li><li><strong>Le fichier <code>journal.json</code> n'apparaît pas.</strong> Il est créé au premier ajout, dans le dossier d'où vous avez lancé le serveur. Placez-vous d'abord dans <code>~/assistant-perso</code>.</li><li><strong>La page s'ouvre, mais les zones restent vides.</strong> Appuyez sur <kbd>F12</kbd> et ouvrez l'onglet « Console » : l'erreur y est écrite. Vérifiez aussi que l'adresse commence par <code>http://</code>. Un double-clic sur le fichier l'ouvre sans passer par le serveur.</li><li><strong>La page affiche <code>Internal Server Error</code>.</strong> Le serveur ne trouve pas <code>index.html</code>. Le fichier doit être dans le même dossier que <code>main.py</code>, et le serveur doit être lancé depuis ce dossier.</li><li><strong>L'adresse ne s'affiche pas, mais les journées oui.</strong> Le Pi n'est sans doute connecté à aucun réseau.</li><li><strong>Le téléphone n'ouvre pas l'adresse affichée.</strong> Le serveur a probablement été lancé sans <code>--host 0.0.0.0</code>, ou le téléphone n'est pas sur le même Wi-Fi.</li></ul>
-<h2>Et ensuite&nbsp;?</h2><p>Le Pi garde maintenant vos journées et les affiche. Mais pour en ajouter une, il faut encore écrire du JSON dans <code>/docs</code>, et ce n'est pas ce qu'on a envie de faire tous les soirs. Dans la partie 3, la page aura un vrai formulaire, avec des boutons pour modifier et supprimer, et l'application démarrera toute seule avec le Pi :</p><figure class="photo"><img src="../images/partie3-ecran.png" alt="Écran du journal sur un téléphone : à gauche, les moyennes et la liste des journées avec les boutons Modifier et Supprimer ; à droite, le formulaire de saisie" width="1200" height="1185" loading="lazy"><figcaption class="diagram-caption">Aperçu de la partie 3 sur un téléphone, avec des données d'exemple.</figcaption></figure><p>La même page s'adapte à l'écran d'un ordinateur :</p><figure class="photo"><img style="max-width:767px;margin:0 auto" src="../images/partie3-ecran-pc.png" alt="Écran du journal sur un ordinateur : le bouton Ajouter une journée en haut, les moyennes et une première journée" width="590" height="550" loading="lazy"><figcaption class="diagram-caption">Le même écran sur un PC, avec des journées d'essai.</figcaption></figure><p>La partie 4 servira à analyser les semaines écoulées avec une IA existante.</p><p>Vous n'avez pas fait la partie 1&nbsp;? Elle explique le client, le serveur et l'installation de FastAPI&nbsp;: <a href="api-python-raspberry-pi-client-serveur.html">Créer une API Python avec FastAPI sur un Raspberry Pi</a>.</p><h2>Sources</h2>
+<h2>Et ensuite&nbsp;?</h2><p>Le Pi garde maintenant vos journées et les affiche. Mais pour en ajouter une, il faut encore écrire du JSON dans <code>/docs</code>, et ce n'est pas ce qu'on a envie de faire tous les soirs. Dans la <a href="api-python-raspberry-pi-analyser-ia.html">partie 3</a>, la page aura un vrai formulaire, avec des boutons pour modifier et supprimer, et l'application démarrera toute seule avec le Pi :</p><figure class="photo"><img src="../images/partie3-ecran.png" alt="Écran du journal sur un téléphone : à gauche, les moyennes et la liste des journées avec les boutons Modifier et Supprimer ; à droite, le formulaire de saisie" width="1200" height="1185" loading="lazy"><figcaption class="diagram-caption">Aperçu de la partie 3 sur un téléphone, avec des données d'exemple.</figcaption></figure><p>La même page s'adapte à l'écran d'un ordinateur :</p><figure class="photo"><img style="max-width:767px;margin:0 auto" src="../images/partie3-ecran-pc.png" alt="Écran du journal sur un ordinateur : le bouton Ajouter une journée en haut, les moyennes et une première journée" width="590" height="550" loading="lazy"><figcaption class="diagram-caption">Le même écran sur un PC, avec des journées d'essai.</figcaption></figure><p>La partie 3 ajoute aussi un bouton qui demande à une IA existante, installée à la maison, de résumer la semaine.</p><p>Vous n'avez pas fait la partie 1&nbsp;? Elle explique le client, le serveur et l'installation de FastAPI&nbsp;: <a href="api-python-raspberry-pi-client-serveur.html">Créer une API Python avec FastAPI sur un Raspberry Pi</a>.</p><h2>Sources</h2>
 <ul class="feature-list"><li><a href="https://fastapi.tiangolo.com/tutorial/body/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: recevoir des données (corps de la requête)</li><li><a href="https://fastapi.tiangolo.com/tutorial/handling-errors/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: gérer les erreurs</li><li><a href="https://fastapi.tiangolo.com/advanced/custom-response/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: renvoyer un fichier avec <code>FileResponse</code></li><li><a href="https://docs.python.org/fr/3/library/json.html" target="_blank" rel="noopener">Python</a>&nbsp;: le module json</li><li><a href="https://docs.python.org/fr/3/library/socket.html" target="_blank" rel="noopener">Python</a>&nbsp;: le module socket</li><li><a href="https://www.raspberrypi.com/documentation/" target="_blank" rel="noopener">Raspberry Pi</a>&nbsp;: documentation officielle</li></ul><p>Pages consultées en décembre 2026.</p>
     </div><!-- /article-full -->
 
@@ -528,6 +528,10 @@ def supprimer_entree(jour: date):
 
     <div class="related-box">
         <h3>Articles liés</h3>
+        <a href="api-python-raspberry-pi-analyser-ia.html" class="related-link">
+            <strong>Partie 3 : saisir, démarrer tout seul, résumer avec une IA</strong>
+            <span>La dernière partie du tutoriel</span>
+        </a>
         <a href="api-python-raspberry-pi-client-serveur.html" class="related-link">
             <strong>Partie 1 : client, serveur et FastAPI</strong>
             <span>Créer une API Python sur un Raspberry Pi</span>
@@ -535,10 +539,6 @@ def supprimer_entree(jour: date):
         <a href="ia-outils-programmation.html" class="related-link">
             <strong>L'IA en TI</strong>
             <span>Outils de programmation, Java et analyse de logs</span>
-        </a>
-        <a href="specialisation-vs-fondamentaux.html" class="related-link">
-            <strong>La course technologique</strong>
-            <span>Spécialisation ou fondamentaux&nbsp;?</span>
         </a>
         <a href="../lexique.html" class="related-link">
             <strong>Lexique</strong>

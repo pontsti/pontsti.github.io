@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Thème choisi appliqué avant l'affichage : évite un flash de couleur -->
+    <script>try{if(localStorage.getItem("pt-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENPL52956"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MENPL52956');</script>
+
+    <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <title>Journal sur Raspberry Pi : résumer sa semaine avec une IA locale | Ponts TI</title>
+    <meta name="description" content="Partie 3 du tutoriel : une page de saisie, un démarrage automatique avec le Raspberry Pi et un résumé de la semaine par une IA installée à la maison.">
+    <meta name="author" content="Hilal Goutas">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html">
+    <link rel="sitemap" type="application/xml" href="https://pontsti.github.io/sitemap.xml">
+    <link rel="alternate" hreflang="fr-CA" href="https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html">
+    <link rel="alternate" hreflang="fr" href="https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html">
+    <link rel="alternate" hreflang="x-default" href="https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html">
+    <meta property="og:title" content="Journal sur Raspberry Pi : résumer sa semaine avec une IA locale | Ponts TI">
+    <meta property="og:description" content="Partie 3 du tutoriel : une page de saisie, un démarrage automatique avec le Raspberry Pi et un résumé de la semaine par une IA installée à la maison.">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:site_name" content="Ponts TI">
+    <meta property="og:image" content="https://pontsti.github.io/images/api-python-raspberry-pi-analyser-ia-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Illustration Ponts TI : Journal sur Raspberry Pi : résumer sa semaine avec une IA locale">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta property="article:author" content="Hilal Goutas">
+    <meta property="article:tag" content="Python">
+    <meta property="article:tag" content="IA">
+    <meta property="article:tag" content="Raspberry Pi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Journal sur Raspberry Pi : résumer sa semaine avec une IA locale | Ponts TI">
+    <meta name="twitter:description" content="Partie 3 du tutoriel : une page de saisie, un démarrage automatique avec le Raspberry Pi et un résumé de la semaine par une IA installée à la maison.">
+    <meta name="twitter:image" content="https://pontsti.github.io/images/api-python-raspberry-pi-analyser-ia-og.png">
+    <meta name="theme-color" content="#0d1b2a">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Journal sur Raspberry Pi : saisir, démarrer tout seul et résumer avec une IA locale",
+  "description": "Partie 3 du tutoriel : une page de saisie, un démarrage automatique avec le Raspberry Pi et un résumé de la semaine par une IA installée à la maison.",
+  "author": {
+    "@type": "Person",
+    "name": "Hilal Goutas",
+    "url": "https://pontsti.github.io/#apropos",
+    "sameAs": [
+      "https://www.linkedin.com/in/hilal-goutas-65a7383b/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ponts TI",
+    "url": "https://pontsti.github.io/"
+  },
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html",
+  "inLanguage": "fr-CA",
+  "keywords": [
+    "Raspberry Pi",
+    "FastAPI",
+    "Python",
+    "formulaire",
+    "fetch",
+    "systemd",
+    "service Linux",
+    "IA locale",
+    "Ollama",
+    "Gemma 3",
+    "modèle de langage",
+    "invite",
+    "tutoriel"
+  ],
+  "proficiencyLevel": "Beginner",
+  "image": "https://pontsti.github.io/images/api-python-raspberry-pi-analyser-ia-og.png",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Créer une API Python sur un Raspberry Pi"
+  }
+}
+    </script>
+
+    <!-- Fil d'Ariane pour les moteurs de recherche -->
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://pontsti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://pontsti.github.io/#articles"}, {"@type": "ListItem", "position": 3, "name": "API Python sur Raspberry Pi, partie 3", "item": "https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html"}]}
+    </script>
+
+    <link rel="stylesheet" href="../style.css">
+    <style>
+    #read-progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#1a5fb4,#5eead4); width:0%; z-index:9999; transition:width 0.1s linear; }
+    @media (prefers-reduced-motion: reduce) { #read-progress { transition:none; } }
+    .code-block { background:#0d1b2a; color:#e2e8f0; padding:1rem 1.25rem; border-radius:10px; font-family:'Fira Code','Cascadia Code','Consolas',monospace; font-size:0.875rem; line-height:1.75; margin:1.25rem 0; overflow-x:auto; border-left:3px solid #5eead4; }
+    .code-block .lang-label { display:block; margin-bottom:0.5rem; font-size:0.75rem; color:#5eead4; font-family:var(--font-body); font-weight:600; }
+    .code-block pre { margin:0; font-family:inherit; white-space:pre; }
+    .code-block:focus-visible { outline:3px solid #5eead4; outline-offset:2px; }
+    .table-scroll { position:relative; }
+    .compare-table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.95rem; }
+    .compare-table th { background:var(--bg-alt); padding:0.75rem 1rem; border:1px solid var(--border); text-align:left; font-weight:600; }
+    @media (max-width:480px){ .compare-table th, .compare-table td { padding:0.5rem 0.6rem; } .compare-table td a { overflow-wrap:anywhere; } }
+    .compare-table td { padding:0.75rem 1rem; border:1px solid var(--border); vertical-align:top; line-height:1.5; }
+        .morceaux { margin: 0.5rem 0 1.25rem; padding-left: 1.4rem; }
+        .morceaux li { margin-bottom: 0.5rem; }
+        .voir { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; margin: 1.25rem 0 2rem; }
+        .photo { margin: 1.75rem 0; }
+        .photo img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
+        .diagram-caption { text-align: center; color: var(--text-muted); margin-top: 0.5rem; }
+        kbd { border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+        .defi{border:1px solid var(--accent);border-radius:12px;padding:1rem 1.25rem .5rem;margin:1.75rem 0}.defi-t{font-weight:700;color:var(--accent);margin-bottom:.35rem}.defi details{margin-top:.75rem}
+    </style>
+</head>
+<body class="article-page">
+<div id="read-progress" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Aller au contenu</a>
+
+<header class="header">
+<div class="container">
+    <div class="logo">
+        <a href="../index.html" aria-label="Ponts TI — retour à l'accueil">
+            <svg class="logo-icon" viewBox="0 0 96 58" fill="none" aria-hidden="true" role="img">
+                <title>Journal sur Raspberry Pi : résumer sa semaine avec une IA locale | Ponts TI</title>
+                <path d="M6 48 Q48 8 90 48" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <line x1="6" y1="48" x2="90" y2="48" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="26" y1="32" x2="26" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="48" y1="16" x2="48" y2="48" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="70" y1="32" x2="70" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="48" cy="12" r="4" fill="#5eead4"/>
+            </svg>
+            <p class="site-title">Ponts <span>TI</span></p>
+        </a>
+    </div>
+    <p class="tagline-main">Trouver un emploi en informatique au Québec</p>
+    <p class="tagline-services">
+        <span>CV</span><span class="separator" aria-hidden="true">•</span>
+        <span>Entrevue</span><span class="separator" aria-hidden="true">•</span>
+        <span>Intégration</span><span class="dash" aria-hidden="true">—</span>
+        <span class="target">Pour tous les parcours</span>
+    </p>
+    <div class="header-actions">
+        <span class="badge">Bénévole</span>
+        <a href="https://www.linkedin.com/in/hilal-goutas-65a7383b/" target="_blank" rel="noopener" class="linkedin-link" aria-label="Profil LinkedIn de Hilal Goutas">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+        </a>
+    </div>
+</div>
+</header>
+
+<nav aria-label="Navigation principale">
+    <ul>
+            <li><a href="../index.html#apropos">À propos</a></li>
+            <li><a href="../index.html#articles" class="active" aria-current="page">Articles</a></li>
+            <li><a href="../articles/marche-ti-quebec-2026.html">Marché TI</a></li>
+            <li><a href="../ressources.html">Liens utiles</a></li>
+            <li><a href="../lexique.html">Lexique</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+</nav>
+
+<main id="main" class="container">
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a href="../index.html">Accueil</a><span aria-hidden="true">›</span>
+    <a href="../index.html#articles">Articles</a><span aria-hidden="true">›</span>
+    <strong>API Python sur Raspberry Pi, partie 3</strong>
+</nav>
+
+<article class="section">
+
+    <h1>Journal sur Raspberry Pi : saisir, démarrer tout seul et résumer avec une IA locale</h1>
+
+    <div class="article-meta">
+        <span>Par Hilal Goutas</span>
+        <time datetime="2026-12-31">Décembre 2026</time>
+        <span class="read-time">16 min</span><span>Partie 3 sur 3</span>
+    </div>
+
+    <div class="article-full">
+<p>Dans la <a href="api-python-raspberry-pi-enregistrer-donnees.html">partie 2</a>, le Raspberry Pi gardait nos journées, mais il fallait encore écrire du JSON pour en ajouter une. Dans cette dernière partie, on rend l'application agréable à utiliser, puis on ajoute un bouton qui demande à une IA de résumer la semaine. Cette IA tourne à la maison, sur un ordinateur du même réseau.</p><p>Au programme&nbsp;: une vraie page de saisie (étape 1), un démarrage automatique avec le Pi (étape 2), le choix et l'installation de l'IA (étapes 3 et 4), puis le lien entre les deux et la lecture du résumé (étapes 5 à 7).</p><figure class="photo"><img style="max-width:390px;margin:0 auto" src="../images/partie3-analyse.png" alt="Écran du journal sur un téléphone&nbsp;: les moyennes, le bouton Analyser ma semaine, puis une journée avec les boutons Modifier et Supprimer" width="780" height="1500" loading="lazy"><figcaption class="diagram-caption">L'application à la fin de cette partie, avec des données d'exemple.</figcaption></figure><div class="defi"><p class="defi-t">Soyons clairs dès le départ</p><p>Cette solution n'est pas parfaite, et elle tient en partie du bricolage. Une équipe professionnelle s'y prendrait autrement. Le but est ailleurs&nbsp;: traverser plusieurs notions dans un seul projet, une <strong>API REST</strong> (une façon d'organiser une API, expliquée à la fin), le <strong>réseau</strong> et l'<strong>IA</strong>, et voir comment elles se relient.</p></div><p>Je ne suis pas spécialiste de l'intelligence artificielle. Je partage ici ce que j'ai mis en place, étape par étape, et les raisons de mes choix. D'autres solutions existent, et certaines seront peut-être mieux adaptées à votre matériel.</p><h2>De quoi avez-vous besoin&nbsp;?</h2><ul class="morceaux"><li>le projet de la <a href="api-python-raspberry-pi-client-serveur.html">partie 1</a> et de la partie 2, qui fonctionne sur votre Raspberry Pi</li><li>pour l'IA, un ordinateur sous Windows allumé sur le même réseau. Le mien a 16 Go de mémoire vive</li><li>environ 8 Go libres sur cet ordinateur</li></ul><p>Si vous n'avez pas ce second ordinateur, les étapes 1 et 2 restent utiles seules&nbsp;: vous aurez un journal complet, sans l'analyse.</p>
+<h2>1. Saisir sa journée dans une vraie page</h2><p>La page de la partie 2 savait seulement afficher. Celle-ci permet aussi d'ajouter, de modifier et de supprimer une journée. Elle est plus longue, alors voici le fichier complet. Remplacez tout le contenu de votre <code>index.html</code> :</p><details class="faq-item"><summary class="faq-question"><span>Voir <code>index.html</code> en entier</span></summary><div class="faq-answer-content"><div class="code-block" tabindex="0" role="region" aria-label="HTML — index.html">
+<span class="lang-label">HTML — index.html</span>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Mon journal&lt;/title&gt;
+    &lt;style&gt;
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; background: #f3f5f7; color: #1f2933; max-width: 520px; margin: 0 auto; padding: 16px; }
+        h2 { margin-top: 32px; }
+
+        /* Les blocs blancs */
+        form, .carte { background: white; border: 1px solid #d9dfe5; border-radius: 12px; padding: 16px; }
+        .carte { margin-bottom: 12px; }
+        .carte p { margin: 6px 0; }
+
+        /* Le formulaire */
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        input, textarea { width: 100%; font: inherit; padding: 10px; margin-top: 6px; border: 1px solid #9aa5b1; border-radius: 8px; }
+        input[readonly] { background: #e9edf1; }
+
+        /* Les boutons */
+        button { font: inherit; font-weight: bold; min-height: 46px; padding: 10px 16px; border: 1px solid #9aa5b1; border-radius: 10px; background: white; color: #1f2933; cursor: pointer; }
+        button:hover { background: #e9edf1; }
+        button.principal { background: #1d5fa8; border-color: #1d5fa8; color: white; }
+        button.principal:hover { background: #174c87; }
+        button.danger { border-color: #b42318; color: #b42318; }
+        button.danger:hover { background: #fdecea; }
+        #ajouter, #analyser { width: 100%; }
+        #analyse { white-space: pre-line; margin-top: 12px; line-height: 1.5; }
+
+        /* Une rangée de boutons de même largeur */
+        .boutons { display: flex; gap: 10px; margin-top: 16px; }
+        .boutons button { flex: 1; }
+
+        #message { font-weight: bold; }
+
+        /* Seulement sur un petit écran (téléphone) */
+        @media (max-width: 600px) {
+            body { padding-bottom: 100px; }        /* place libre sous la dernière carte */
+            h1 { font-size: 26px; margin: 8px 0 16px; }
+            h2 { font-size: 20px; }
+            #ajouter { position: fixed; left: 16px; right: 16px; bottom: 16px; width: auto; min-height: 54px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mon journal&lt;/h1&gt;
+
+    &lt;button type="button" id="ajouter" class="principal"&gt;+ Ajouter une journée&lt;/button&gt;
+
+    &lt;form id="formulaire" hidden&gt;
+        &lt;h2 id="titre" style="margin-top: 0"&gt;Ajouter une journée&lt;/h2&gt;
+
+        &lt;label for="jour"&gt;Date&lt;/label&gt;
+        &lt;input type="date" id="jour" required&gt;
+
+        &lt;label for="satisfaction"&gt;Satisfaction (0 à 10)&lt;/label&gt;
+        &lt;input type="number" inputmode="numeric" id="satisfaction" min="0" max="10" required&gt;
+
+        &lt;label for="satisfaction_familiale"&gt;Satisfaction familiale (0 à 10)&lt;/label&gt;
+        &lt;input type="number" inputmode="numeric" id="satisfaction_familiale" min="0" max="10" required&gt;
+
+        &lt;label for="temps_perdu_minutes"&gt;Temps perdu (minutes)&lt;/label&gt;
+        &lt;input type="number" inputmode="numeric" id="temps_perdu_minutes" min="0" required&gt;
+
+        &lt;label for="temps_repos_minutes"&gt;Temps de repos (minutes)&lt;/label&gt;
+        &lt;input type="number" inputmode="numeric" id="temps_repos_minutes" min="0" required&gt;
+
+        &lt;label for="decisions_travail"&gt;Décisions au travail (une par ligne)&lt;/label&gt;
+        &lt;textarea id="decisions_travail" rows="3"&gt;&lt;/textarea&gt;
+
+        &lt;div class="boutons"&gt;
+            &lt;button type="submit" class="principal"&gt;Enregistrer&lt;/button&gt;
+            &lt;button type="button" id="annuler"&gt;Annuler&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+
+    &lt;p id="message"&gt;&lt;/p&gt;
+
+    &lt;h2&gt;Mes moyennes&lt;/h2&gt;
+    &lt;div id="statistiques" class="carte"&gt;&lt;/div&gt;
+
+    &lt;h2&gt;Ma semaine&lt;/h2&gt;
+    &lt;button type="button" id="analyser"&gt;✨ Analyser ma semaine&lt;/button&gt;
+    &lt;p id="analyse" class="carte" hidden&gt;&lt;/p&gt;
+
+    &lt;h2&gt;Mes journées&lt;/h2&gt;
+    &lt;div id="liste"&gt;&lt;/div&gt;
+
+    &lt;h2&gt;Adresse de ce serveur&lt;/h2&gt;
+    &lt;p id="adresse" class="carte"&gt;&lt;/p&gt;
+
+    &lt;script&gt;
+        // ---------- Les éléments de la page ----------
+        const formulaire = document.getElementById("formulaire");
+        const message = document.getElementById("message");
+        const titre = document.getElementById("titre");
+        const annuler = document.getElementById("annuler");
+        const ajouter = document.getElementById("ajouter");
+
+        // ---------- Petites fonctions utiles ----------
+
+        // Lit une case
+        function valeur(id) {
+            return document.getElementById(id).value;
+        }
+
+        // Écrit dans une case (l'inverse de valeur)
+        function remplir(id, contenu) {
+            document.getElementById(id).value = contenu;
+        }
+
+        // "2026-12-28" devient "lundi 28 décembre 2026"
+        function dateLisible(jour) {
+            return new Date(jour + "T00:00").toLocaleDateString("fr-CA",
+                { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        }
+
+        // Crée une ligne de texte dans une carte
+        function ajouterTexte(carte, texte) {
+            const p = document.createElement("p");
+            p.textContent = texte;
+            carte.appendChild(p);
+        }
+
+        // Crée un bouton dans une rangée
+        function ajouterBouton(rangee, texte, style, action) {
+            const bouton = document.createElement("button");
+            bouton.textContent = texte;
+            bouton.className = style;
+            bouton.addEventListener("click", action);
+            rangee.appendChild(bouton);
+        }
+
+        // ---------- LIRE ----------
+
+        async function afficherStatistiques() {
+            const reponse = await fetch("/statistiques");
+            const stats = await reponse.json();
+            const zone = document.getElementById("statistiques");
+
+            if (stats.nombre_jours === 0) {
+                zone.textContent = "Aucune journée pour l'instant.";
+                return;
+            }
+
+            zone.textContent = "";
+            ajouterTexte(zone, "Journées : " + stats.nombre_jours);
+            ajouterTexte(zone, "Satisfaction : " + stats.satisfaction_moyenne + " / 10");
+            ajouterTexte(zone, "Repos : " + stats.repos_moyen_minutes + " min");
+        }
+
+        async function afficherJournees() {
+            const reponse = await fetch("/entrees");
+            const journees = await reponse.json();
+            const liste = document.getElementById("liste");
+
+            liste.textContent = "";
+            journees.sort((a, b) =&gt; b.jour.localeCompare(a.jour));   // la plus récente en haut
+
+            for (const journee of journees) {
+                const carte = document.createElement("div");
+                carte.className = "carte";
+
+                const date = document.createElement("strong");
+                date.textContent = dateLisible(journee.jour);
+                carte.appendChild(date);
+
+                ajouterTexte(carte, "Satisfaction : " + journee.satisfaction + " / 10");
+                ajouterTexte(carte, "Famille : " + journee.satisfaction_familiale + " / 10");
+                ajouterTexte(carte, "Temps perdu : " + journee.temps_perdu_minutes + " min");
+                ajouterTexte(carte, "Repos : " + journee.temps_repos_minutes + " min");
+                if (journee.decisions_travail.length &gt; 0) {
+                    ajouterTexte(carte, "Décisions : " + journee.decisions_travail.join(", "));
+                }
+
+                const rangee = document.createElement("div");
+                rangee.className = "boutons";
+                ajouterBouton(rangee, "✏️ Modifier", "", () =&gt; modifierJournee(journee));
+                ajouterBouton(rangee, "🗑️ Supprimer", "danger", () =&gt; supprimerJournee(journee.jour));
+                carte.appendChild(rangee);
+
+                liste.appendChild(carte);
+            }
+        }
+
+        async function afficherAdresse() {
+            const reponse = await fetch("/adresse");
+            const resultat = await reponse.json();
+            const zone = document.getElementById("adresse");
+
+            if (resultat.ip === null) {
+                zone.textContent = "Pas de réseau.";
+                return;
+            }
+            zone.textContent = "http://" + resultat.ip + ":" + location.port;
+        }
+
+        // ---------- ANALYSER avec l'IA ----------
+
+        const analyser = document.getElementById("analyser");
+        const analyse = document.getElementById("analyse");
+
+        analyser.addEventListener("click", async () =&gt; {
+            analyser.disabled = true;                        // évite un deuxième clic
+            analyse.hidden = false;
+            analyse.textContent = "L'IA réfléchit, cela peut prendre une minute ou plus...";
+
+            try {
+                const reponse = await fetch("/analyse");
+                const resultat = await reponse.json();
+                analyse.textContent = reponse.ok ? resultat.resume : resultat.detail;
+            } catch (erreur) {
+                analyse.textContent = "Serveur injoignable.";
+            }
+
+            analyser.disabled = false;
+        });
+
+        // ---------- MONTRER et CACHER le formulaire ----------
+
+        function ouvrirFormulaire() {
+            formulaire.hidden = false;
+            ajouter.hidden = true;
+            message.textContent = "";
+            formulaire.scrollIntoView();
+        }
+
+        // Vide le formulaire, le cache, et remet le bouton Ajouter
+        function fermerFormulaire() {
+            formulaire.reset();
+            document.getElementById("jour").readOnly = false;
+            titre.textContent = "Ajouter une journée";
+            formulaire.hidden = true;
+            ajouter.hidden = false;
+        }
+
+        ajouter.addEventListener("click", ouvrirFormulaire);
+        annuler.addEventListener("click", fermerFormulaire);
+
+        // ---------- MODIFIER ----------
+
+        // Recopie une journée dans le formulaire
+        function modifierJournee(journee) {
+            remplir("jour", journee.jour);
+            remplir("satisfaction", journee.satisfaction);
+            remplir("satisfaction_familiale", journee.satisfaction_familiale);
+            remplir("temps_perdu_minutes", journee.temps_perdu_minutes);
+            remplir("temps_repos_minutes", journee.temps_repos_minutes);
+            remplir("decisions_travail", journee.decisions_travail.join("\n"));
+
+            document.getElementById("jour").readOnly = true;   // la date est la clé : on la bloque
+            titre.textContent = "Modifier : " + dateLisible(journee.jour);
+            ouvrirFormulaire();
+        }
+
+        // ---------- SUPPRIMER ----------
+
+        async function supprimerJournee(jour) {
+            if (!confirm("Supprimer la journée du " + dateLisible(jour) + " ?")) {
+                return;
+            }
+
+            const reponse = await fetch("/entrees/" + jour, { method: "DELETE" });
+            message.textContent = reponse.ok ? "Journée supprimée." : "Erreur, code " + reponse.status;
+
+            fermerFormulaire();
+            afficherStatistiques();
+            afficherJournees();
+        }
+
+        // ---------- AJOUTER ou enregistrer une modification ----------
+
+        formulaire.addEventListener("submit", async (evenement) =&gt; {
+            evenement.preventDefault();
+            message.textContent = "Envoi en cours...";
+
+            const entree = {
+                jour: valeur("jour"),
+                satisfaction: Number(valeur("satisfaction")),
+                satisfaction_familiale: Number(valeur("satisfaction_familiale")),
+                temps_perdu_minutes: Number(valeur("temps_perdu_minutes")),
+                temps_repos_minutes: Number(valeur("temps_repos_minutes")),
+                decisions_travail: valeur("decisions_travail").split("\n").filter(ligne =&gt; ligne.trim() !== "")
+            };
+
+            try {
+                const reponse = await fetch("/entrees", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(entree)
+                });
+
+                if (reponse.ok) {
+                    message.textContent = "Journée enregistrée.";
+                    fermerFormulaire();
+                    afficherStatistiques();
+                    afficherJournees();
+                } else {
+                    message.textContent = "Refusé, code " + reponse.status;
+                }
+            } catch (erreur) {
+                message.textContent = "Serveur injoignable.";
+            }
+        });
+
+        // ---------- À l'ouverture de la page ----------
+        afficherStatistiques();
+        afficherJournees();
+        afficherAdresse();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></div></details><p>Et voici le <code>main.py</code> qui va avec. Il reprend celui de la partie 2, avec trois ajouts&nbsp;: les moyennes, le texte préparé pour l'IA et l'analyse.</p><details class="faq-item"><summary class="faq-question"><span>Voir <code>main.py</code> en entier</span></summary><div class="faq-answer-content"><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 1 sur 4">
+<span class="lang-label">Python — main.py</span>
+<pre>import json
+import socket
+from datetime import date
+from pathlib import Path
+
+import httpx
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, PlainTextResponse
+
+from models import EntreeJournaliere
+
+app = FastAPI()
+
+journal = {}                       # [MÉMOIRE] clé = date, valeur = entrée
+FICHIER = Path("journal.json")     # [DISQUE]
+ADRESSE_IA = "http://10.0.0.x:11434/api/generate"     # à remplacer par l'adresse de votre PC
+
+
+# Mémoire → disque
+def sauvegarder():
+    donnees = []
+    for entree in journal.values():
+        simple = entree.model_dump(mode="json")
+        donnees.append(simple)
+    texte = json.dumps(donnees, indent=2, ensure_ascii=False)
+    FICHIER.write_text(texte, encoding="utf-8")
+
+
+# Disque → mémoire, une seule fois au démarrage
+def charger():
+    print("Fichier :", FICHIER.absolute())
+    if not FICHIER.exists():
+        return
+    texte = FICHIER.read_text(encoding="utf-8")
+    donnees = json.loads(texte)
+    for simple in donnees:
+        entree = EntreeJournaliere.model_validate(simple)
+        journal[entree.jour] = entree
+    print("Entrées chargées :", len(journal))
+
+
+charger()
+
+
+# Afficher la page
+@app.get("/")
+def afficher_page():
+    return FileResponse("index.html")
+
+
+# Montrer un exemple
+@app.get("/entrees/exemple")
+def lire_exemple():
+    return EntreeJournaliere(
+        jour=date.today(),
+        satisfaction=7,
+        satisfaction_familiale=8,
+        temps_perdu_minutes=30,
+        temps_repos_minutes=60,
+        decisions_travail=["Installer mon API sur le Pi"],
+    )
+
+
+# Ajouter ou corriger une journée      ← bouton Enregistrer
+@app.post("/entrees")
+def creer_entree(entree: EntreeJournaliere):
+    journal[entree.jour] = entree
+    sauvegarder()
+    return entree
+
+
+# Lire toutes les journées             ← afficherJournees()
+@app.get("/entrees")
+def lire_entrees():
+    return list(journal.values())
+
+
+# Lire une seule journée
+@app.get("/entrees/{jour}")
+def lire_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    return journal[jour]
+
+
+# Supprimer une journée                ← bouton Supprimer
+@app.delete("/entrees/{jour}")
+def supprimer_entree(jour: date):
+    if jour not in journal:
+        raise HTTPException(status_code=404, detail="Aucune entrée pour cette date")
+    del journal[jour]
+    sauvegarder()
+    return {"message": "Entrée supprimée"}
+
+
+# Calculer des moyennes                ← afficherStatistiques()
+@app.get("/statistiques")
+def lire_statistiques():
+    nombre = len(journal)
+    if nombre == 0:
+        return {"nombre_jours": 0}
+
+    total_satisfaction = 0
+    total_repos = 0
+    for entree in journal.values():
+        total_satisfaction = total_satisfaction + entree.satisfaction
+        total_repos = total_repos + entree.temps_repos_minutes
+
+    return {
+        "nombre_jours": nombre,
+        "satisfaction_moyenne": round(total_satisfaction / nombre, 1),
+        "repos_moyen_minutes": round(total_repos / nombre),
+    }
+
+
+# Donner l'adresse IP de cet ordinateur ← afficherAdresse()
+@app.get("/adresse")
+def lire_adresse():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as prise:
+            prise.connect(("8.8.8.8", 80))       # choisit la carte réseau, n'envoie rien
+            return {"ip": prise.getsockname()[0]}
+    except OSError:                              # pas de réseau
+        return {"ip": None}
+
+
+# Ce qu'on demande à l'IA
+CONSIGNE = """Tu lis le journal quotidien d'une personne.
+Résume ces journées en français, en quatre phrases maximum, sans mise en forme.
+Décris seulement ce qui est écrit. N'invente rien et n'affirme aucune cause.
+Ne donne pas de conseil médical.
+
+Voici les journées :
+"""
+
+
+# Préparer le texte complet qui sera envoyé à l'IA
+@app.get("/texte-ia", response_class=PlainTextResponse)
+def preparer_texte():
+    lignes = []
+    for jour in sorted(journal)[-7:]:            # les 7 dernières journées notées
+        entree = journal[jour]
+        # La liste des décisions devient un seul texte
+        decisions = ", ".join(entree.decisions_travail)
+        # La journée devient une phrase
+        ligne = f"{entree.jour} : satisfaction {entree.satisfaction}/10, repos {entree.temps_repos_minutes} min, temps perdu {entree.temps_perdu_minutes} min, décisions : {decisions}"
+        lignes.append(ligne)
+    return CONSIGNE + "\n".join(lignes)
+
+
+# Demander un résumé à l'IA du PC       ← bouton Analyser
+@app.get("/analyse")
+def analyser():
+    if len(journal) == 0:
+        return {"resume": "Aucune journée à analyser pour l'instant."}
+
+    try:
+        reponse = httpx.post(
+            ADRESSE_IA,
+            json={"model": "gemma3:4b", "prompt": preparer_texte(), "stream": False},
+            timeout=httpx.Timeout(300, connect=5),   # 5 s pour joindre le PC, 5 min pour répondre
+        )
+        reponse.raise_for_status()                   # signale une erreur d'Ollama
+    except httpx.HTTPError as erreur:
+        raise HTTPException(status_code=503, detail=f"L'IA ne répond pas : {erreur}")
+
+    return {"resume": reponse.json()["response"]}</pre></div></div></details><p>Il n'est pas nécessaire de tout comprendre d'un coup. Le passage le plus important est celui qui envoie le formulaire :</p><div class="code-block" tabindex="0" role="region" aria-label="JavaScript — index.html">
+<span class="lang-label">JavaScript — index.html</span>
+<pre>const reponse = await fetch("/entrees", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(entree)
+});</pre></div><p>C'est exactement ce que vous faisiez à la main dans <code>/docs</code>. <code>fetch</code> envoie une demande au serveur, <code>method: "POST"</code> précise qu'on ajoute quelque chose, et <code>JSON.stringify</code> transforme la journée en texte JSON.</p><p>Le mot <code>await</code> veut dire « attends ». Le serveur met un court instant à répondre, et la page ne doit pas annoncer « Journée enregistrée » avant de le savoir. Pendant cette attente, la page reste utilisable.</p><p>Le bouton <strong>Modifier</strong> recopie la journée dans le formulaire. Quand vous enregistrez, la même date est renvoyée, et l'ancienne version est remplacée. C'est le comportement du dictionnaire vu dans la partie 2, donc il n'y a rien à ajouter côté serveur.</p><p>Lancez le serveur comme d'habitude et ajoutez une journée depuis votre téléphone. Le bouton d'analyse affichera une erreur pour l'instant&nbsp;: c'est normal, l'IA n'est pas encore installée.</p>
+<h2>2. Comment faire démarrer l'application toute seule&nbsp;?</h2><p>Pour l'instant, l'application dépend d'un terminal ouvert. Si on le ferme, elle s'arrête. Or un journal qu'il faut relancer chaque soir risque d'être vite abandonné.</p><p>La solution s'appelle un <strong>service</strong>&nbsp;: un programme que Linux lance lui-même au démarrage et qui tourne en arrière-plan. L'outil qui s'en charge, <code>systemd</code>, est déjà présent sur Raspberry Pi OS. Il lui faut seulement une fiche qui décrit quoi lancer, où, et avec quel compte.</p><p>Arrêtez d'abord le serveur avec <kbd>Ctrl</kbd> + <kbd>C</kbd>, car deux programmes ne peuvent pas utiliser le port 8000 en même temps. Créez ensuite la fiche avec <code>nano</code>, l'éditeur de texte du terminal&nbsp;:</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 1 sur 4">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>sudo nano /etc/systemd/system/journal.service</pre></div><p>Collez-y ce texte, en remplaçant <code>VOTRE_NOM</code> aux trois endroits. La commande <code>whoami</code> vous donne ce nom.</p><div class="code-block" tabindex="0" role="region" aria-label="journal.service">
+<span class="lang-label">journal.service</span>
+<pre>[Unit]
+Description=Mon journal quotidien
+After=network.target
+
+[Service]
+User=VOTRE_NOM
+WorkingDirectory=/home/VOTRE_NOM/assistant-perso
+ExecStart=/home/VOTRE_NOM/assistant-perso/venv/bin/fastapi run main.py --host 0.0.0.0
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</pre></div><p>Enregistrez avec <kbd>Ctrl</kbd> + <kbd>O</kbd>, puis <kbd>Entrée</kbd>, et quittez avec <kbd>Ctrl</kbd> + <kbd>X</kbd>.</p><p>Cette fiche remplace les commandes que vous tapiez jusqu'ici :</p><div class="table-scroll" tabindex="0" role="region" aria-label="Ce que la fiche remplace"><table class="compare-table"><thead><tr><th scope="col">Avant, dans le terminal</th><th scope="col">Maintenant, dans la fiche</th></tr></thead><tbody><tr><td><code>cd ~/assistant-perso</code></td><td><code>WorkingDirectory</code></td></tr><tr><td><code>source venv/bin/activate</code></td><td>le chemin complet vers <code>venv</code>, dans <code>ExecStart</code></td></tr><tr><td><code>fastapi dev main.py</code></td><td><code>fastapi run main.py</code>, dans <code>ExecStart</code></td></tr></tbody></table></div><p>On passe de <code>dev</code> à <code>run</code>, car l'application n'est plus en cours d'écriture. La ligne <code>User</code> la lance avec votre compte plutôt qu'en administrateur&nbsp;: si elle contient une faille, les dégâts possibles sont plus limités. Enfin, <code>Restart=on-failure</code> la relance si elle s'arrête sur une erreur.</p><p>Il reste à faire lire la fiche à Linux et à activer le service :</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 2 sur 4">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>sudo systemctl daemon-reload
+sudo systemctl enable --now journal
+systemctl status journal</pre></div><p><code>enable</code> l'active à chaque démarrage, et <code>--now</code> le lance aussi tout de suite. La dernière commande doit afficher <code>active (running)</code>. Appuyez sur <kbd>q</kbd> pour sortir.</p><p>Pour vérifier vraiment, redémarrez le Pi avec <code>sudo reboot</code>. Attendez une ou deux minutes, puis ouvrez la page sur votre téléphone, sans rien lancer. Vos journées doivent être là.</p><div class="defi"><p class="defi-t">À retenir pour la suite</p><p>Avec <code>run</code>, le serveur ne redémarre plus quand vous modifiez <code>main.py</code>. Après chaque changement, lancez <code>sudo systemctl restart journal</code>.</p></div>
+<h2>3. Quelle IA choisir, et où la faire tourner&nbsp;?</h2><h3>Pourquoi une IA déjà entraînée&nbsp;?</h3><p>Je me suis d'abord demandé s'il fallait créer ma propre IA. Pour ce projet, la réponse est non. Un modèle qui écrit correctement en français est entraîné sur d'immenses quantités de textes, avec des machines qu'un particulier n'a pas. Mes quelques journées n'auraient rien pu lui apprendre d'utile.</p><p>On utilise donc un <strong>modèle de langage</strong> déjà entraîné&nbsp;: un gros fichier capable de produire du texte à partir d'une demande. On ne lui apprend rien de nouveau. On lui donne les journées à lire, et on lui demande un résumé. C'est moins ambitieux que de créer une IA, mais c'est une compétence utile&nbsp;: savoir l'intégrer dans une application, et connaître ses limites.</p><h3>À la maison ou en ligne&nbsp;?</h3><p>Reste à choisir où ce modèle fonctionne. Deux solutions sont possibles.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Modèle à la maison ou service en ligne"><table class="compare-table"><thead><tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col">Modèle à la maison</th><th scope="col">Service en ligne</th></tr></thead><tbody><tr><td>Vos données</td><td>restent sur votre réseau</td><td>sont envoyées à une entreprise</td></tr><tr><td>Matériel</td><td>un ordinateur assez puissant, allumé</td><td>aucun en particulier</td></tr><tr><td>Coût</td><td>pas d'abonnement, mais du matériel et de l'électricité</td><td>souvent selon l'usage</td></tr><tr><td>Qualité du texte</td><td>correcte avec un petit modèle, mais plus limitée</td><td>en général meilleure avec les grands modèles</td></tr></tbody></table></div><p>Pour un journal personnel, j'ai choisi la première. J'utilise <strong>Ollama</strong>, un programme gratuit qui télécharge un modèle et le fait répondre. Sa documentation indique que ses développeurs ne voient pas les demandes faites à un modèle local (FAQ d'Ollama, consultée en décembre 2026).</p><h3>Mon Raspberry Pi 4 n'est pas assez puissant</h3><p>J'aurais aimé tout garder sur le Pi. Deux obstacles m'en ont empêché.</p><p>Le premier est le système. Mon Pi utilise un Linux 32 bits, et la documentation d'Ollama ne propose, pour Linux, que des versions 64 bits (amd64 et ARM64, deux familles de processeurs). J'aurais pu réinstaller un système 64 bits, mais cela n'aurait pas réglé le second problème.</p><p>Le second est la puissance. Pour écrire chaque mot, un modèle fait des milliards de calculs. Un Raspberry Pi 4 est prévu pour de petites tâches, et il n'a pas de carte graphique adaptée à ce travail. Un essai publié sur une carte équipée du même processeur, avec 8 Go de mémoire, donne une idée de l'attente pour une question simple (A. McGlashan et L. Weng, juin 2025) :</p><div class="table-scroll" tabindex="0" role="region" aria-label="Temps de réponse sur une carte Raspberry Pi"><table class="compare-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Temps de réponse mesuré</th></tr></thead><tbody><tr><td><code>gemma3:1b</code>, le plus petit des deux</td><td>environ 2 minutes</td></tr><tr><td><code>gemma3:4b</code>, celui utilisé ici</td><td>environ 8 minutes et demie</td></tr></tbody></table></div><p>J'ai donc partagé le travail. Le Pi, toujours allumé, garde le journal et affiche la page. L'ordinateur, plus puissant, fait tourner l'IA quand on en a besoin. L'inconvénient est réel&nbsp;: si l'ordinateur est éteint, l'analyse ne fonctionne pas. Le reste du journal, lui, continue.</p>
+<h2>4. Installer l'IA sur l'ordinateur</h2><p>Sur le PC, téléchargez Ollama depuis <a href="https://ollama.com/download" target="_blank" rel="noopener">son site officiel</a> et installez-le. Ouvrez ensuite un nouveau PowerShell, le terminal de Windows&nbsp;:</p><div class="code-block" tabindex="0" role="region" aria-label="PowerShell — sur le PC">
+<span class="lang-label">PowerShell — sur le PC</span>
+<pre>ollama run gemma3:4b</pre></div><p>La première fois, cette commande télécharge le modèle, un fichier de 3,4 Go selon la page d'Ollama (décembre 2026). Quand <code>&gt;&gt;&gt;</code> apparaît, posez une question en français pour vérifier qu'il répond. Tapez <code>/bye</code> pour quitter.</p><p>Évitez PowerShell ISE, l'éditeur de scripts de Windows. J'y ai obtenu une suite de signes illisibles, alors que tout fonctionnait dans un terminal normal.</p><h3>Autoriser le Raspberry Pi à lui parler</h3><p>Par défaut, Ollama n'accepte que les demandes venant de son propre ordinateur. C'est la même situation qu'avec notre serveur dans la partie 1, avant <code>--host 0.0.0.0</code>. Ici, le réglage passe par une <strong>variable d'environnement</strong>, une valeur que Windows transmet aux programmes à leur démarrage :</p><ol class="morceaux"><li>Quittez Ollama, avec son icône près de l'horloge.</li><li>Cherchez « variables d'environnement » dans Windows et ouvrez celles de votre compte.</li><li>Créez la variable <code>OLLAMA_HOST</code>, avec la valeur <code>0.0.0.0:11434</code>.</li><li>Relancez Ollama depuis le menu Démarrer. Si le pare-feu pose une question, acceptez pour les réseaux privés seulement.</li></ol><p>Trouvez ensuite l'adresse du PC avec <code>ipconfig</code>, à la ligne «&nbsp;Adresse IPv4&nbsp;» (la version la plus courante des adresses IP). Puis, <strong>depuis le Pi</strong>, vérifiez le chemin avec <code>curl</code>, un outil qui envoie une demande web depuis le terminal&nbsp;:</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 3 sur 4">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>curl -m 5 http://10.0.0.x:11434</pre></div><div class="code-block" tabindex="0" role="region" aria-label="Résultat, bloc 1 sur 2">
+<span class="lang-label">Résultat</span>
+<pre>Ollama is running</pre></div><p>Prenez le temps de faire ce test. Tant que cette phrase n'apparaît pas, le bouton de la page ne peut pas fonctionner.</p><div class="warning-box"><p><strong>Ce que ce réglage ouvre.</strong> Les appareils de votre réseau peuvent maintenant utiliser cette IA sans mot de passe. Ne le faites que sur un réseau de confiance, et n'ouvrez ni le port 11434 ni le port 8000 sur votre routeur. Pour revenir en arrière, supprimez la variable et relancez Ollama.</p></div>
+<h2>5. Que va lire l'IA&nbsp;?</h2><p>L'IA ne connaît pas votre journal. Elle lit seulement le texte qu'on lui envoie, qu'on appelle une <strong>invite</strong> (<em>prompt</em>). Le nôtre contient deux choses&nbsp;: une consigne, puis les journées.</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 2 sur 4">
+<span class="lang-label">Python — main.py</span>
+<pre># Ce qu'on demande à l'IA
+CONSIGNE = """Tu lis le journal quotidien d'une personne.
+Résume ces journées en français, en quatre phrases maximum, sans mise en forme.
+Décris seulement ce qui est écrit. N'invente rien et n'affirme aucune cause.
+Ne donne pas de conseil médical.
+
+Voici les journées :
+"""
+
+
+# Préparer le texte complet qui sera envoyé à l'IA
+@app.get("/texte-ia", response_class=PlainTextResponse)
+def preparer_texte():
+    lignes = []
+    for jour in sorted(journal)[-7:]:            # les 7 dernières journées notées
+        entree = journal[jour]
+        # La liste des décisions devient un seul texte
+        decisions = ", ".join(entree.decisions_travail)
+        # La journée devient une phrase
+        ligne = f"{entree.jour} : satisfaction {entree.satisfaction}/10, repos {entree.temps_repos_minutes} min, temps perdu {entree.temps_perdu_minutes} min, décisions : {decisions}"
+        lignes.append(ligne)
+    return CONSIGNE + "\n".join(lignes)</pre></div><p>La fonction prend les sept dernières journées notées et écrit une phrase pour chacune. Le <code>f</code> placé devant le texte demande à Python de remplacer chaque accolade par sa valeur&nbsp;: <code>{entree.satisfaction}/10</code> devient <code>8/10</code>.</p><p>Vous pouvez voir le résultat à l'adresse <code>/texte-ia</code>. C'est utile pour savoir précisément ce qui est transmis&nbsp;:</p><div class="code-block" tabindex="0" role="region" aria-label="Résultat, bloc 2 sur 2">
+<span class="lang-label">Résultat</span>
+<pre>Tu lis le journal quotidien d'une personne.
+...
+Voici les journées :
+2026-12-28 : satisfaction 8/10, repos 45 min, temps perdu 20 min, décisions : Publier la partie 2</pre></div><p>La consigne compte beaucoup. Un modèle de langage peut écrire une erreur avec assurance. Il peut aussi présenter un hasard comme une cause&nbsp;: « vous étiez satisfait parce que vous vous êtes reposé ». On lui demande donc de décrire, sans expliquer. Cela réduit le risque, sans le supprimer.</p><p>Pour la même raison, les moyennes affichées dans la page sont calculées par Python, et non par l'IA.</p><div class="defi"><p class="defi-t">Exercice&nbsp;: que voit vraiment l'IA&nbsp;?</p><p>Ouvrez <code>/texte-ia</code> et comparez avec le formulaire. Une des informations que vous saisissez chaque soir n'est jamais envoyée à l'IA. Laquelle, et comment l'ajouter&nbsp;?</p><details class="faq-item"><summary class="faq-question"><span>Voir la réponse</span></summary><div class="faq-answer-content"><p>La satisfaction familiale. La phrase construite par <code>preparer_texte()</code> ne la contient pas. Pour l'ajouter, insérez <code>famille {entree.satisfaction_familiale}/10,</code> dans le texte qui commence par <code>f"</code>, puis relancez le service. L'IA ne peut résumer que ce qu'on lui donne à lire.</p></div></details></div>
+<h2>6. Relier le Raspberry Pi et l'IA</h2><p>Dans <code>main.py</code>, remplacez d'abord l'adresse par celle de votre PC :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 3 sur 4">
+<span class="lang-label">Python — main.py</span>
+<pre>ADRESSE_IA = "http://10.0.0.x:11434/api/generate"</pre></div><p>Voici la route qui fait le lien :</p><div class="code-block" tabindex="0" role="region" aria-label="Python — main.py, bloc 4 sur 4">
+<span class="lang-label">Python — main.py</span>
+<pre># Demander un résumé à l'IA du PC       ← bouton Analyser
+@app.get("/analyse")
+def analyser():
+    if len(journal) == 0:
+        return {"resume": "Aucune journée à analyser pour l'instant."}
+
+    try:
+        reponse = httpx.post(
+            ADRESSE_IA,
+            json={"model": "gemma3:4b", "prompt": preparer_texte(), "stream": False},
+            timeout=httpx.Timeout(300, connect=5),   # 5 s pour joindre le PC, 5 min pour répondre
+        )
+        reponse.raise_for_status()                   # signale une erreur d'Ollama
+    except httpx.HTTPError as erreur:
+        raise HTTPException(status_code=503, detail=f"L'IA ne répond pas : {erreur}")
+
+    return {"resume": reponse.json()["response"]}</pre></div><p><code>httpx</code> joue en Python le rôle de <code>fetch</code> dans la page&nbsp;: il envoie une demande et attend la réponse. Il a été installé avec FastAPI. Le Pi change donc de rôle un instant. Il est le serveur de votre téléphone, et devient le client de l'IA :</p><div class="code-block" tabindex="0" role="region" aria-label="Le trajet">
+<span class="lang-label">Le trajet</span>
+<pre>téléphone  →  Raspberry Pi  →  PC (Ollama)
+téléphone  ←  Raspberry Pi  ←  résumé</pre></div><p>Trois détails méritent une explication :</p><ul class="morceaux"><li><code>stream: False</code> demande la réponse en une seule fois, au lieu de petits morceaux.</li><li><code>timeout</code> accorde 5 secondes pour joindre le PC, et jusqu'à 5 minutes pour recevoir le texte. Si le PC est éteint, on le sait donc rapidement.</li><li><code>try</code> et <code>except</code> interceptent les pannes. La page affiche alors la cause, au lieu de rester muette.</li></ul><p>Relancez le service, puis touchez <strong>Analyser ma semaine</strong> sur votre téléphone :</p><div class="code-block" tabindex="0" role="region" aria-label="Terminal du Raspberry Pi, bloc 4 sur 4">
+<span class="lang-label">Terminal du Raspberry Pi</span>
+<pre>sudo systemctl restart journal</pre></div><p>La première réponse peut prendre une minute ou plus, le temps que le modèle se charge en mémoire.</p>
+<h2>7. Peut-on faire confiance au résumé&nbsp;?</h2><p>Comparez toujours le premier résumé avec vos vraies journées. Les notes sont-elles exactes ? L'IA a-t-elle ajouté quelque chose que vous n'avez pas écrit ? Si oui, modifiez la consigne et réessayez.</p><ul class="morceaux"><li><strong>Avec deux ou trois journées, l'analyse n'apprend presque rien.</strong> Il faut au moins une ou deux semaines de saisies pour qu'elle devienne intéressante.</li><li><strong>Deux choses qui arrivent ensemble ne sont pas forcément liées.</strong> Le résumé peut vous donner une piste à observer, pas une preuve.</li><li><strong>Ce n'est pas un outil de santé.</strong> Si vos journées sont difficiles, un professionnel ou une personne de confiance vous aidera mieux qu'un programme.</li></ul>
+<h2>Si quelque chose bloque</h2><ul class="morceaux"><li><strong>La page affiche <code>timed out</code>.</strong> Le Pi n'arrive pas à joindre le PC. Vérifiez que le PC est allumé, que son adresse n'a pas changé et que le pare-feu autorise Ollama sur le réseau privé.</li><li><strong>La page affiche <code>Connection refused</code>.</strong> Le PC répond, mais Ollama est arrêté ou n'a pas lu <code>OLLAMA_HOST</code>. Quittez-le et relancez-le.</li><li><strong>La page affiche une erreur <code>404</code> venant de l'IA.</strong> Le nom du modèle est sans doute différent. <code>ollama list</code>, sur le PC, affiche ceux qui sont installés.</li><li><strong>Le service affiche <code>failed</code> juste après son activation.</strong> Le serveur lancé à la main tourne peut-être encore et occupe le port 8000. Fermez-le avec <kbd>Ctrl</kbd> + <kbd>C</kbd>, puis lancez <code>sudo systemctl restart journal</code>.</li><li><strong>Le service affiche <code>failed</code>.</strong> La commande <code>journalctl -u journal -n 20</code> montre ses derniers messages. La cause se trouve en général à la fin.</li><li><strong>Tout marchait hier, et plus aujourd'hui.</strong> Le routeur a peut-être donné une nouvelle adresse au Pi ou au PC. Beaucoup de routeurs permettent de réserver une adresse fixe à un appareil.</li></ul>
+<h2>Du bricolage, mais du bricolage utile</h2><p>Il faut être honnête sur le résultat. L'application n'a pas de mot de passe. Les données tiennent dans un simple fichier. L'IA dépend d'un second ordinateur, et des adresses écrites dans le code peuvent changer. Pour un usage professionnel, tout cela serait à revoir.</p><p>Mais l'objectif n'était pas de créer un produit fini. C'était de passer par plusieurs notions, et de les voir travailler ensemble :</p><div class="table-scroll" tabindex="0" role="region" aria-label="Les notions traversées par le projet"><table class="compare-table"><thead><tr><th scope="col">Notion</th><th scope="col">Où on l'a rencontrée</th></tr></thead><tbody><tr><td><strong>API REST</strong></td><td>des adresses comme <code>/entrees</code>, et des méthodes pour lire, ajouter ou supprimer</td></tr><tr><td><strong>Réseau</strong></td><td>adresses IP, ports, pare-feu, et trois appareils qui communiquent</td></tr><tr><td><strong>Linux</strong></td><td>le service qui démarre avec le Pi</td></tr><tr><td><strong>IA</strong></td><td>un modèle déjà entraîné, une consigne, et la vérification de ses réponses</td></tr></tbody></table></div><p>Une <strong>API REST</strong> est une façon courante d'organiser une API&nbsp;: chaque adresse désigne une chose, ici une journée, et la méthode HTTP dit quoi en faire. REST vient de l'anglais <em>REpresentational State Transfer</em>. La nôtre s'en inspire, sans en respecter toutes les règles. Par exemple, la correction d'une journée passerait normalement par <code>PUT</code>, la méthode qui sert à remplacer une chose existante.</p><h2>Ce que ce projet m'a appris</h2><p>Ce que je retiens surtout, c'est la méthode&nbsp;: ajouter une seule chose à la fois, et vérifier qu'elle fonctionne avant de passer à la suivante. Beaucoup de mes blocages venaient d'un détail, comme une mauvaise adresse ou un fichier qui n'était pas le bon.</p><p>Si vous êtes en reconversion ou à la recherche d'un premier emploi en TI, un projet de ce genre peut vous donner quelque chose de concret à montrer et à expliquer. Je ne peux pas vous promettre qu'il fera la différence auprès d'un employeur&nbsp;: c'est mon opinion, pas une donnée. Mais pouvoir raconter un problème rencontré, et la façon dont vous l'avez résolu, est un bon point de départ pour une conversation.</p><h3>Pour aller plus loin</h3><ul class="morceaux"><li>ajouter un mot de passe, la protection qui manque encore à cette application</li><li>remplacer le fichier JSON par une base de données</li><li>suivre les versions du code avec Git</li></ul><h2>Sources</h2>
+<ul class="feature-list"><li><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama, FAQ</a>&nbsp;: accès par le réseau et confidentialité (consultée en décembre 2026)</li><li><a href="https://docs.ollama.com/linux" target="_blank" rel="noopener">Ollama, Linux</a>&nbsp;: versions proposées (consultée en décembre 2026)</li><li><a href="https://ollama.com/library/gemma3" target="_blank" rel="noopener">Ollama, Gemma 3</a>&nbsp;: taille du modèle (consultée en décembre 2026)</li><li><a href="https://austin006.github.io/3d_printed_quad/software/ollama" target="_blank" rel="noopener">A. McGlashan et L. Weng</a>&nbsp;: temps de réponse mesurés sur Raspberry Pi Compute Module 4 (juin 2025)</li><li><a href="https://docs.ollama.com/api/generate" target="_blank" rel="noopener">Ollama, API</a>&nbsp;: envoyer une demande à un modèle (consultée en décembre 2026)</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" target="_blank" rel="noopener">systemd</a>&nbsp;: la fiche d'un service, <code>systemd.service</code> (consultée en décembre 2026)</li><li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI</a>&nbsp;: documentation officielle (consultée en décembre 2026)</li></ul>
+    </div><!-- /article-full -->
+
+    <div class="cta-box">
+        <h3>Vous êtes bloqué à une étape ?</h3>
+        <p>Écrivez-moi en décrivant ce que vous voyez à l'écran. Je lis tous les messages, et vos questions m'aident à améliorer ces articles.</p>
+        <p><a href="mailto:goutas.hilal@gmail.com?subject=Question - Partie 3 - API Raspberry Pi - Ponts TI">goutas.hilal@gmail.com</a></p>
+    </div>
+
+    <div class="share-end">
+        <p class="share-title">Cet article peut aider quelqu'un ? Partagez-le :</p>
+        <div class="share-buttons">
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html"
+               target="_blank" rel="noopener" class="share-btn share-linkedin" aria-label="Partager l'article sur LinkedIn (nouvel onglet)">
+                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                LinkedIn
+            </a>
+            <a href="mailto:?subject=Article Ponts TI - API Python sur Raspberry Pi, partie 3&amp;body=https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html"
+               class="share-btn share-email" aria-label="Partager par courriel">
+                <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                Courriel
+            </a>
+        </div>
+    </div>
+
+    <div class="related-box">
+        <h3>Articles liés</h3>
+        <a href="api-python-raspberry-pi-enregistrer-donnees.html" class="related-link">
+            <strong>Partie 2 : recevoir et enregistrer</strong>
+            <span>POST, fichier JSON et page web sur le Raspberry Pi</span>
+        </a>
+        <a href="api-python-raspberry-pi-client-serveur.html" class="related-link">
+            <strong>Partie 1 : client, serveur et FastAPI</strong>
+            <span>Créer une API Python sur un Raspberry Pi</span>
+        </a>
+        <a href="ia-outils-programmation.html" class="related-link">
+            <strong>L'IA en TI</strong>
+            <span>Outils de programmation, Java et analyse de logs</span>
+        </a>
+        <a href="../lexique.html" class="related-link">
+            <strong>Lexique</strong>
+            <span>Les mots de l'informatique, expliqués simplement</span>
+        </a>
+    </div>
+
+</article>
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>Ponts TI</strong> — Aide bénévole emploi informatique Québec</p>
+        <p>Un projet bénévole de <strong>Hilal Goutas</strong> · Analyste informatique · Montréal, Québec</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;line-height:1.8;">
+            Ponts TI accompagne <strong>toute personne qui souhaite intégrer le marché de l'emploi en informatique au Québec</strong> :
+            nouveaux arrivants, PVTistes, personnes en reconversion, finissants et débutants en TI.
+        </p>
+        <p style="font-size:0.8rem;margin-top:0.75rem;">
+            <a href="../articles/marche-ti-quebec-2026.html">Marché TI Québec 2026</a> ·
+            <a href="../index.html#articles">Articles</a> ·
+            <a href="../ressources.html">Ressources</a> ·
+            <a href="../lexique.html">Lexique</a> ·
+            <a href="../index.html#faq">FAQ</a> ·
+            <a href="../index.html#contact">Contact</a> ·
+            <a href="../engagements.html">Nos engagements (charte et accessibilité)</a>
+        </p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">© 2026 Hilal Goutas — Projet bénévole</p>
+    </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Retour en haut de page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+
+<script>
+(function(){
+    const progress = document.getElementById('read-progress');
+    const backTop  = document.getElementById('backTop');
+    const nav      = document.querySelector('nav');
+    window.addEventListener('scroll', function(){
+        const s = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.width = (h > 0 ? (s/h*100) : 0) + '%';
+        if (backTop)  backTop.classList.toggle('visible', s > 400);
+        if (nav)      nav.classList.toggle('scrolled', s > 10);
+    }, {passive:true});
+    if (backTop) backTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')}); });
+})();
+</script>
+<script src="../js/lecture.js" defer></script>
+</body>
+</html>
