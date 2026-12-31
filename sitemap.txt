@@ -24,3 +24,4 @@ https://pontsti.github.io/engagements.html
 https://pontsti.github.io/articles/handicap-emploi-ti-quebec.html
 https://pontsti.github.io/articles/api-python-raspberry-pi-client-serveur.html
 https://pontsti.github.io/articles/api-python-raspberry-pi-enregistrer-donnees.html
+https://pontsti.github.io/articles/api-python-raspberry-pi-analyser-ia.html
